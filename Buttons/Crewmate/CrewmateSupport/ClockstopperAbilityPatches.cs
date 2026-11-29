@@ -19,9 +19,12 @@ public static class ClockstopperAbilityPatches
             return;
         }
 
+        // Only sync cooldown for AbilityButton mode (button visible)
+        if (OptionGroupSingleton<ClockstopperAbilityOptions>.Instance.TriggerMode.Value != ClockstopperTriggerMode.AbilityButton)
+            return;
+
         var clockstopperButton = CustomButtonSingleton<ClockstopperButton>.Instance;
         var rewindButton = CustomButtonSingleton<TimeLordRewindButton>.Instance;
         clockstopperButton.SetTimer(rewindButton.Cooldown + rewindButton.EffectDuration);
-        ClockstopperButton.GrantRewindCharge();
     }
 }
