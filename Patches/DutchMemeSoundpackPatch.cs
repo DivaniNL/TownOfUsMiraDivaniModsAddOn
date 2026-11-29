@@ -32,12 +32,6 @@ public static class DutchMemeSoundpackPatch
                         priority = Priority.Last
                     });
             }
-            var hudUpdate = AccessTools.Method(typeof(HudManager), nameof(HudManager.Update));
-            if (hudUpdate != null)
-            {
-                harmony.Patch(hudUpdate,
-                    postfix: new HarmonyMethod(typeof(DutchMemeSoundpackPatch), nameof(PollDoorsPostfix)));
-            }
         }
         catch (Exception ex)
         {

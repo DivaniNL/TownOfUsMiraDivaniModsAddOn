@@ -45,9 +45,7 @@ internal static class RetributionistCursePatches
         }
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void ForceDisableButtonsPostfix()
+    public static void UpdateCursedButtons()
     {
         var local = PlayerControl.LocalPlayer;
         if (local == null || local.gameObject == null || local.Data?.Role == null

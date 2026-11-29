@@ -38,16 +38,7 @@ public static class UseButtonOverridePatch
         ApplyOverride();
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPriority(Priority.Last)]
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix()
-    {
-        PortalManager.UpdatePortalOutlines();
-
-        ApplyOverride();
-    }
-
+    
     [HarmonyPatch(typeof(UseButton), nameof(UseButton.SetTarget))]
     [HarmonyPriority(Priority.Last)]
     [HarmonyPostfix]
@@ -162,7 +153,7 @@ public static class UseButtonOverridePatch
         return true;
     }
 
-    private static void ApplyOverride()
+    public static void ApplyOverride()
     {
         if (!_active && !UsePortalButton.ShouldDriveUseButton())
         {

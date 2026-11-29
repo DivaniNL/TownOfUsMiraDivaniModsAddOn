@@ -258,12 +258,3 @@ public static class BearTrapPatch
     }
 }
 
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-public static class BearTrapHudPatch
-{
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix()
-    {
-        BearTrapPatch.UpdateReportButtonVisibility();
-    }
-}

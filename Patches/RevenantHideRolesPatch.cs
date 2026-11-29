@@ -6,12 +6,9 @@ using TownOfUs.Utilities;
 
 namespace DivaniMods.Patches;
 
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-internal static class RevenantHideRolesPatch
+public static class RevenantHideRolesPatch
 {
-    [HarmonyPostfix]
-    [HarmonyPriority(Priority.Last)]
-    public static void Postfix()
+    public static void UpdateHiddenRoles()
     {
         if (PlayerControl.LocalPlayer?.Data?.Role is not RevenantRole)
         {

@@ -8,11 +8,9 @@ using UnityEngine;
 
 namespace DivaniMods.Patches;
 
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
 public static class MoleVentTimeLimitPatch
 {
-    [HarmonyPostfix]
-    public static void Postfix()
+    public static void UpdateVentTimer()
     {
         var player = PlayerControl.LocalPlayer;
         if (player == null || player.Data == null || ShipStatus.Instance == null)

@@ -41,9 +41,7 @@ public static class SentinelPatch
         _flashActive = false;
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudManagerUpdate(HudManager __instance)
+    public static void UpdateBeacons()
     {
         var localPlayer = PlayerControl.LocalPlayer;
         if (localPlayer == null || localPlayer.Data == null) return;

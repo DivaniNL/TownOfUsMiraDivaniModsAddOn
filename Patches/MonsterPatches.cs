@@ -247,9 +247,7 @@ public static class MonsterPatches
     }
     private static bool wasEatenLastFrame;
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix()
+    public static void UpdateMonsterHud()
     {
         var isEaten = IsLocalPlayerEaten();
 

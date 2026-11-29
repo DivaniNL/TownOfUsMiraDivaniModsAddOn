@@ -6,11 +6,9 @@ using UnityEngine;
 
 namespace DivaniMods.Patches;
 
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-internal static class RevenantOutlinePatch
+public static class RevenantOutlinePatch
 {
-    [HarmonyPostfix]
-    public static void Postfix()
+    public static void UpdateOutlines()
     {
         if (RevenantRole.ActiveCount == 0)
         {

@@ -350,12 +350,3 @@ public static class InnocentPatch
     }
 }
 
-[HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-public static class InnocentReportHudPatch
-{
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix()
-    {
-        InnocentPatch.UpdateReportButtonGreyout();
-    }
-}

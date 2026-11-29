@@ -75,9 +75,7 @@ public static class RoundChatManager
         _chatHiddenForMonster = false;
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudUpdatePostfix()
+    public static void UpdateChat()
     {
         if (!HudManager.InstanceExists)
         {

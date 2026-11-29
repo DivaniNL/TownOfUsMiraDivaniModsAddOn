@@ -16,7 +16,7 @@ using UnityEngine;
 
 namespace DivaniMods.Buttons.Crewmate.CrewmateSupport;
 
-public sealed class ClockstopperButton : TownOfUsRoleButton<TimeLordRole>
+public sealed class ClockstopperButton : TownOfUsButton
 {
     public static ClockstopperButton? Instance { get; private set; }
 
@@ -31,6 +31,7 @@ public sealed class ClockstopperButton : TownOfUsRoleButton<TimeLordRole>
         Math.Clamp(OptionGroupSingleton<TimeLordOptions>.Instance.RewindCooldown + TownOfUsButton.MapCooldown, 5f, 120f);
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ResetButton;
     public override int MaxUses => Options.UnlimitedUses ? -1 : (int)Options.MaxCharges.Value;
+    public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
 
     private static ClockstopperAbilityOptions Options => OptionGroupSingleton<ClockstopperAbilityOptions>.Instance;
 
