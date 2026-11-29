@@ -33,8 +33,13 @@
 
 
   <ItemGroup>
-    <EmbeddedResource Include="Resources\**\*" Exclude="Resources\Headers\**" />
+    <EmbeddedResource Include="Resources\**\*" Exclude="Resources\Headers\**;Resources\divanimods-bundle-android.bundle;Resources\divanimods-bundle-win.bundle" />
+    <EmbeddedResource Include="Resources\divanimods-bundle-android.bundle" Condition="'$(DivaniPlatform)' == '' or '$(DivaniPlatform)' == 'All' or '$(DivaniPlatform)' == 'Android'" />
+    <EmbeddedResource Include="Resources\divanimods-bundle-win.bundle" Condition="'$(DivaniPlatform)' == '' or '$(DivaniPlatform)' == 'All' or '$(DivaniPlatform)' == 'Windows'" />
   </ItemGroup>
-   
 
+  <Target Name="ValidateDivaniPlatform" BeforeTargets="PrepareForBuild"
+          Condition="'$(DivaniPlatform)' != '' and '$(DivaniPlatform)' != 'All' and '$(DivaniPlatform)' != 'Android' and '$(DivaniPlatform)' != 'Windows'">
+    <Error Text="DivaniPlatform must be All, Android, or Windows." />
+  </Target>
 </Project>

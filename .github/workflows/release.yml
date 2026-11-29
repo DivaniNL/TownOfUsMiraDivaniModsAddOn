@@ -110,20 +110,45 @@ jobs:
         run: |
           dotnet build DivaniMods.csproj `
             --configuration Release `
-            --no-restore
+            --no-restore `
+            -p:DivaniPlatform=Windows `
+            -p:IntermediateOutputPath=obj/Release/net6.0/Windows/ `
+            -p:BaseOutputPath=bin/Windows/
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Verify DLL
+          dotnet build DivaniMods.csproj `
+            --configuration Release `
+            --no-restore `
+            -p:DivaniPlatform=Android `
+            -p:IntermediateOutputPath=obj/Release/net6.0/Android/ `
+            -p:BaseOutputPath=bin/Android/
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify platform DLLs
         shell: pwsh
         run: |
-          $dll = "bin\Release\net6.0\DivaniMods.dll"
-
-          if (!(Test-Path $dll)) {
-            Write-Error "DivaniMods.dll was not found!"
-            exit 1
+          $expectedBundles = @{
+            "Windows" = "DivaniMods.Resources.divanimods-bundle-win.bundle"
+            "Android" = "DivaniMods.Resources.divanimods-bundle-android.bundle"
           }
 
-          Write-Host "DLL successfully built:"
-          Get-Item $dll
+          foreach ($platform in $expectedBundles.Keys) {
+            $dll = "bin\$platform\Release\net6.0\DivaniMods.dll"
+            if (!(Test-Path $dll)) {
+              Write-Error "Expected DLL was not built: $dll"
+              exit 1
+            }
+
+            $assembly = [Reflection.Assembly]::LoadFile((Resolve-Path $dll).Path)
+            $resources = @($assembly.GetManifestResourceNames() | Where-Object { $_ -match 'divanimods-bundle-(android|win)\.bundle$' })
+            if ($resources.Count -ne 1 -or $resources[0] -ne $expectedBundles[$platform]) {
+              Write-Error "Expected only $($expectedBundles[$platform]) in $dll; found: $($resources -join ', ')"
+              exit 1
+            }
+
+            Write-Host "$platform DLL successfully built:"
+            Get-Item $dll
+          }
 
       - name: Create Official Latest Release
         env:
@@ -143,7 +168,8 @@ jobs:
           }
 
           gh release create $tag `
-            "bin\Release\net6.0\DivaniMods.dll" `
+            "bin\Windows\Release\net6.0\DivaniMods.dll#DivaniMods-Windows.dll" `
+            "bin\Android\Release\net6.0\DivaniMods.dll#DivaniMods-Android.dll" `
             --repo $env:REPOSITORY `
             --target $env:SHA `
             --title $env:RELEASE_TITLE `
