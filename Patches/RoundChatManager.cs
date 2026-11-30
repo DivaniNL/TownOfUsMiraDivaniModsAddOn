@@ -75,9 +75,7 @@ public static class RoundChatManager
         _chatHiddenForMonster = false;
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudUpdatePostfix()
+    public static void UpdateChat()
     {
         if (!HudManager.InstanceExists)
         {
@@ -95,8 +93,11 @@ public static class RoundChatManager
                     chatWhileEaten.Close();
                 }
 
-                chatWhileEaten.SetVisible(false);
-                chatWhileEaten.gameObject.SetActive(false);
+                if (chatWhileEaten.gameObject.activeSelf)
+                {
+                    chatWhileEaten.SetVisible(false);
+                    chatWhileEaten.gameObject.SetActive(false);
+                }
             }
 
             UpdateStatusText(false, false);

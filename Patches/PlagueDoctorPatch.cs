@@ -90,9 +90,7 @@ public static class PlagueDoctorPatch
         PlagueDoctorRole.ClearAndReload();
     }
 
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudManagerUpdate(HudManager __instance)
+    public static void UpdateStatus()
     {
         var localPlayer = PlayerControl.LocalPlayer;
         if (localPlayer == null || localPlayer.Data == null) return;

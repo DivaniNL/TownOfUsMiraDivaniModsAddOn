@@ -193,13 +193,13 @@ public static class FragBombState
         _tickRunning = false;
     }
 
-    private static void Tick()
+    public static void Tick()
     {
         var inMeeting = MeetingHud.Instance || ExileController.Instance;
         var rewinding = TownOfUs.Modules.TimeLordRewindSystem.IsRewinding;
 
         if (!inMeeting && rewinding &&
-            OptionGroupSingleton<FragOptions>.Instance.OnTimelordRewind.Value == (int)FragRewindBehavior.Rewind)
+            OptionGroupSingleton<FragOptions>.Instance.OnTimelordRewind.Value == FragRewindBehavior.Rewind)
         {
             if (!IsArmed)
             {
@@ -503,19 +503,7 @@ public static class FragBombState
 [HarmonyPatch]
 public static class FragBombPatches
 {
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix(HudManager __instance)
-    {
-        FragBombButton.UpdateVisuals();
-        FragGiveBombButton.UpdateVisuals();
-
-        if (FragBombState.LocalFragShouldBlockKill() && __instance.KillButton != null)
-        {
-            __instance.KillButton.SetDisabled();
-        }
-    }
-
+    
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
     [HarmonyPostfix]
     public static void MeetingStartPostfix()
@@ -565,5 +553,16 @@ public static class FragBombPatches
         FragBombState.Clear();
         FragBombState.DestroyHud();
         FragGiveBombButton.StartCooldown();
+    }
+
+    [HarmonyPatch(typeof(KillButton), nameof(KillButton.DoClick))]
+    [HarmonyPrefix]
+    public static bool KillButtonPrefix()
+    {
+        if (FragBombState.LocalFragShouldBlockKill())
+        {
+            return false;
+        }
+        return true;
     }
 }

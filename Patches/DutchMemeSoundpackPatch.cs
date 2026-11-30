@@ -32,12 +32,6 @@ public static class DutchMemeSoundpackPatch
                         priority = Priority.Last
                     });
             }
-            var hudUpdate = AccessTools.Method(typeof(HudManager), nameof(HudManager.Update));
-            if (hudUpdate != null)
-            {
-                harmony.Patch(hudUpdate,
-                    postfix: new HarmonyMethod(typeof(DutchMemeSoundpackPatch), nameof(PollDoorsPostfix)));
-            }
         }
         catch (Exception ex)
         {
@@ -195,8 +189,9 @@ public static class DutchMemeSoundpackPatch
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                DivaniPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping property {prop.Name}: {ex.Message}");
             }
         }
 
@@ -218,8 +213,9 @@ public static class DutchMemeSoundpackPatch
                     didSwap = true;
                 }
             }
-            catch
+            catch (Exception ex)
             {
+                DivaniPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping field {field.Name}: {ex.Message}");
             }
         }
 

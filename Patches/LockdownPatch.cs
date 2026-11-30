@@ -76,6 +76,25 @@ public static class LockdownPatch
         return false;
     }
 
+    private static void SyncLockdownTimer()
+    {
+        if (LockdownButton.IsLockdownActive && LockdownButton.LockdownTimeRemaining > 0)
+        {
+            var text = MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Timer.LockdownActive");
+            DivaniTimers.Set(
+                TimerId,
+                $"<b><color=#ff4444>{text}</color></b>  <color=#FFAA33>{Mathf.CeilToInt(LockdownButton.LockdownTimeRemaining)}s</color>",
+                GetDeadlockRoleIcon(),
+                LockdownButton.LockdownTimeRemaining,
+                useLocalTimeDelta: false,
+                priority: TimerPriority);
+        }
+        else
+        {
+            DivaniTimers.Remove(TimerId);
+        }
+    }
+
     [HarmonyPatch(typeof(DoorConsole), nameof(DoorConsole.CanUse))]
     [HarmonyPrefix]
     public static bool DoorConsoleCanUsePrefix(
@@ -158,55 +177,15 @@ public static class LockdownPatch
         return false;
     }
     
-    [HarmonyPatch(typeof(HudManager), nameof(HudManager.Update))]
-    [HarmonyPostfix]
-    public static void HudManagerUpdatePostfix(HudManager __instance)
-    {
-        if (__instance == null) return;
         
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || localPlayer.Data == null) return;
-
-        var role = localPlayer.Data.Role;
-        if (role == null) return;
-
-        UpdateLockdownButtonTimer();
-
-        if (role.IsImpostor)
-        {
-            DivaniTimers.Remove(TimerId);
-            return;
-        }
-        
-        bool inMeeting = MeetingHud.Instance || ExileController.Instance;
-        
-        if (LockdownButton.IsLockdownActive && LockdownButton.LockdownTimeRemaining > 0 && !inMeeting)
-        {
-            var text = MiraLocaleManager.Get(
-                "DivaniMods.Role.Deadlock.Timer.Lockdown");
-
-            DivaniTimers.Set(
-                TimerId,
-                $"<b><color=#CC3333>{text}</color></b>",
-                GetDeadlockRoleIcon(),
-                Mathf.Max(0f, LockdownButton.LockdownTimeRemaining),
-                useLocalTimeDelta: false,
-                priority: TimerPriority);
-        }
-        else
-        {
-            DivaniTimers.Remove(TimerId);
-        }
-    }
-    
-    private static void UpdateLockdownButtonTimer()
+    public static void UpdateLockdownButtonTimer()
     {
         var instance = LockdownButton.Instance;
         if (instance == null) return;
-        
+
         var button = instance.Button;
         if (button == null) return;
-        
+
         if (LockdownButton.IsLockdownActive && LockdownButton.LockdownTimeRemaining > 0)
         {
             button.buttonLabelText.color = new Color(1f, 0.3f, 0.3f);
@@ -215,6 +194,8 @@ public static class LockdownPatch
         {
             button.buttonLabelText.color = Color.white;
         }
+
+        SyncLockdownTimer();
     }
     
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]

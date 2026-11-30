@@ -6,6 +6,10 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [Windows, Android]
 
     steps:
       - name: Checkout dev branch
@@ -22,10 +26,30 @@ jobs:
         run: dotnet restore DivaniMods.csproj
 
       - name: Build DLL
-        run: dotnet build DivaniMods.csproj --configuration Release --no-restore
+        run: dotnet build DivaniMods.csproj --configuration Release --no-restore -p:DivaniPlatform=${{ matrix.platform }} -p:IntermediateOutputPath=obj/Release/net6.0/${{ matrix.platform }}/ -p:BaseOutputPath=bin/${{ matrix.platform }}/
+
+      - name: Verify platform build
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        shell: pwsh
+        run: |
+          $dll = "bin\$($env:PLATFORM)\Release\net6.0\DivaniMods.dll"
+          if (!(Test-Path $dll)) {
+            Write-Error "Expected DLL was not built: $dll"
+            exit 1
+          }
+
+          $assembly = [Reflection.Assembly]::LoadFile((Resolve-Path $dll).Path)
+          $resources = @($assembly.GetManifestResourceNames() | Where-Object { $_ -match 'divanimods-bundle-(android|win)\.bundle$' })
+          $expectedBundle = if ($env:PLATFORM -eq "Android") { "DivaniMods.Resources.divanimods-bundle-android.bundle" } else { "DivaniMods.Resources.divanimods-bundle-win.bundle" }
+
+          if ($resources.Count -ne 1 -or $resources[0] -ne $expectedBundle) {
+            Write-Error "Expected only $expectedBundle in $dll; found: $($resources -join ', ')"
+            exit 1
+          }
 
       - name: Upload DLL
         uses: actions/upload-artifact@v4
         with:
-          name: DivaniMods
-          path: '**/DivaniMods.dll'
+          name: DivaniMods-${{ matrix.platform }}
+          path: bin/${{ matrix.platform }}/Release/net6.0/DivaniMods.dll
