@@ -32,15 +32,15 @@ public class DivaniPlugin : BasePlugin, IMiraPlugin
         $"<b><color={DivaniCreditsColorPatch.CreditsColor}>DM</color></b>";
 
     public const string Id = "com.divani.mods";
-    public const string Version = "1.4.1-dev";
+    public const string Version = "1.4.2";
     public static DivaniPlugin Instance { get; private set; } = null!;
     public new ManualLogSource Log => base.Log;
-    
+
     public Harmony Harmony { get; } = new(Id);
     public string OptionsTitleText => "Divani Mods";
-    
+
     public ConfigFile GetConfigFile() => Config;
-    
+
     public override void Load()
     {
         Instance = this;
