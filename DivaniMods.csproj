@@ -5,10 +5,10 @@
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    
+
     <AssemblyName>DivaniMods</AssemblyName>
     <RootNamespace>DivaniMods</RootNamespace>
-    <Version>1.4.1</Version>
+    <Version>1.4.2</Version>
     <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
     <NoWarn>$(NoWarn);NU1605</NoWarn>
     <DefaultItemExcludes>$(DefaultItemExcludes);TownOfUs\**\*;TouMiraRolesExtension\**\*;TheOtherRolesGMIA-main\**\*;.specstory\**\*</DefaultItemExcludes>
@@ -30,7 +30,6 @@
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime"/>
     <PackageReference Include="PerfectComms.Api" Version="4.1.7.1" PrivateAssets="all" />
   </ItemGroup>
-
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\**\*" Exclude="Resources\Headers\**;Resources\divanimods-bundle-android.bundle;Resources\divanimods-bundle-win.bundle" />
