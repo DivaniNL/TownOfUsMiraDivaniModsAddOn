@@ -167,9 +167,14 @@ jobs:
             exit 1
           }
 
+          $windowsAsset = "bin\Windows\Release\net6.0\DivaniMods-Windows.dll"
+          $androidAsset = "bin\Android\Release\net6.0\DivaniMods-Android.dll"
+          Copy-Item "bin\Windows\Release\net6.0\DivaniMods.dll" $windowsAsset -ErrorAction Stop
+          Copy-Item "bin\Android\Release\net6.0\DivaniMods.dll" $androidAsset -ErrorAction Stop
+
           gh release create $tag `
-            "bin\Windows\Release\net6.0\DivaniMods.dll#DivaniMods-Windows.dll" `
-            "bin\Android\Release\net6.0\DivaniMods.dll#DivaniMods-Android.dll" `
+            $windowsAsset `
+            $androidAsset `
             --repo $env:REPOSITORY `
             --target $env:SHA `
             --title $env:RELEASE_TITLE `
