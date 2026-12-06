@@ -56,7 +56,7 @@ public static class DivaniUpdateManager
                 }
                 catch (Exception ex)
                 {
-                    DivaniPlugin.Instance?.Log.LogWarning($"DivaniUpdateManager [{cb.Name}]: {ex.Message}");
+                    DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniUpdateManager [{cb.Name}]: {ex.Message}");
                 }
             }
         }

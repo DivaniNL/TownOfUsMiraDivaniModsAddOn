@@ -1,58 +1,64 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralKilling;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralKilling;
 
-public class WatcherOptions : AbstractRoleOptionGroup<WatcherRole>
+public sealed class WatcherOptions : AbstractOptionGroup<WatcherRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Watcher", "Watcher");
 
-    public ModdedNumberOption GreenLightMinDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.GreenLightMinDuration"), 2f, 1f, 15f, 1f, MiraNumberSuffixes.Seconds, "0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.GreenLightMinDuration", 1f, 15f, 1f, MiraNumberSuffixes.Seconds)]
+    public float GreenLightMinDuration { get; set; } = 2f;
 
-    public ModdedNumberOption GreenLightMaxDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.GreenLightMaxDuration"), 10f, 1f, 15f, 1f, MiraNumberSuffixes.Seconds, "0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.GreenLightMaxDuration", 1f, 15f, 1f, MiraNumberSuffixes.Seconds)]
+    public float GreenLightMaxDuration { get; set; } = 10f;
 
-    public ModdedNumberOption RedLightDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.RedLightDuration"), 4f, 2f, 8f, 0.5f, MiraNumberSuffixes.Seconds, "0.0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightDuration", 2f, 8f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float RedLightDuration { get; set; } = 4f;
 
-    public ModdedNumberOption RedLightGracePeriod { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.RedLightGracePeriod"), 0.4f, 0f, 1.5f, 0.1f, MiraNumberSuffixes.Seconds, "0.0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightGracePeriod", 0f, 1.5f, 0.1f, MiraNumberSuffixes.Seconds)]
+    public float RedLightGracePeriod { get; set; } = 0.4f;
 
-    public ModdedNumberOption RedLightGreenLightLoops { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.RedLightGreenLightLoops"), 2f, 1f, 4f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightGreenLightLoops", 1f, 4f, 1f, MiraNumberSuffixes.None)]
+    public float RedLightGreenLightLoops { get; set; } = 2f;
 
-    public ModdedNumberOption KillCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.KillCooldown"), 25f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds, "0.0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.KillCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float KillCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption WatchCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.WatchCooldown"), 25f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds, "0.0");
+    [ModdedNumberOption("DivaniMods.Options.Watcher.WatchCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float WatchCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption InitialWatchCharges { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.InitialWatchCharges"), 0f, 0f, 5f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Watcher.InitialWatchCharges", 0f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float InitialWatchCharges { get; set; }
 
-    public ModdedNumberOption KillsPerExtraCharge { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Watcher.KillsPerExtraCharge"), 3f, 1f, 5f, 1f, MiraNumberSuffixes.None);
-    public ModdedToggleOption InstantKillOnMovement { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.InstantKillOnMovement"), true);
+    [ModdedNumberOption("DivaniMods.Options.Watcher.KillsPerExtraCharge", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float KillsPerExtraCharge { get; set; } = 3f;
 
-    public ModdedToggleOption LinkWatchKillCooldown { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.LinkWatchKillCooldown"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.InstantKillOnMovement")]
+    public bool InstantKillOnMovement { get; set; } = true;
 
-    public ModdedToggleOption KillsDuringLightsCount { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.KillsDuringLightsCount"), false)
-        {
-            Visible = () => !OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown.Value
-        };
+    [ModdedToggleOption("DivaniMods.Options.Watcher.LinkWatchKillCooldown")]
+    public bool LinkWatchKillCooldown { get; set; } = true;
 
-    public ModdedToggleOption GunshotSoundOnDeath { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.GunshotSoundOnDeath"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.KillsDuringLightsCount")]
+    public bool KillsDuringLightsCount { get; set; }
 
-    public ModdedToggleOption BlockSabotage { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.BlockSabotage"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.GunshotSoundOnDeath")]
+    public bool GunshotSoundOnDeath { get; set; } = true;
 
-    public ModdedToggleOption DisableEmergencyButton { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.DisableEmergencyButton"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.BlockSabotage")]
+    public bool BlockSabotage { get; set; } = true;
 
-    public ModdedToggleOption GhostwalkersMustFreeze { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.GhostwalkersMustFreeze"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.DisableEmergencyButton")]
+    public bool DisableEmergencyButton { get; set; } = true;
 
-    public ModdedToggleOption CanVent { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Watcher.CanVent"), true);
+    [ModdedToggleOption("DivaniMods.Options.Watcher.GhostwalkersMustFreeze")]
+    public bool GhostwalkersMustFreeze { get; set; } = true;
+
+    [ModdedToggleOption("DivaniMods.Options.Watcher.CanVent")]
+    public bool CanVent { get; set; } = true;
 }

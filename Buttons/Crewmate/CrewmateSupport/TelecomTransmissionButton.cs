@@ -14,7 +14,7 @@ namespace DivaniMods.Buttons.Crewmate.CrewmateSupport;
 public sealed class TelecomTransmissionButton : TownOfUsTargetButton<PlayerControl>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Telecom.Ability.Transmit");
-    public override float Cooldown => (float)OptionGroupSingleton<TelecomOptions>.Instance.TransmissionCooldown.Value;
+    public override float Cooldown => (float)OptionGroupSingleton<TelecomOptions>.Instance.TransmissionCooldown;
     public override float EffectDuration => Delay;
     public override bool HasEffect => Delay > 0f;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.TelecomTransmissionButton;
@@ -25,7 +25,7 @@ public sealed class TelecomTransmissionButton : TownOfUsTargetButton<PlayerContr
 
     private PlayerControl? _pendingTarget;
 
-    private static float Delay => (float)OptionGroupSingleton<TelecomOptions>.Instance.TransmissionDelay.Value;
+    private static float Delay => (float)OptionGroupSingleton<TelecomOptions>.Instance.TransmissionDelay;
 
     private static bool MidRoundMode =>
         OptionGroupSingleton<TelecomOptions>.Instance.TargetSelection.Value ==

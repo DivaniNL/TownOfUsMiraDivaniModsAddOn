@@ -5,7 +5,7 @@ using MiraAPI.Utilities;
 using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralEvil;
 using DivaniMods.Roles.Neutral.NeutralEvil;
 using TownOfUs.Assets;
 using TownOfUs.Buttons;
@@ -19,7 +19,7 @@ namespace DivaniMods.Buttons.Neutral.NeutralEvil;
 public sealed class TauntButton : TownOfUsTargetButton<PlayerControl>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Innocent.Ability.Taunt");
-    public override float Cooldown => OptionGroupSingleton<InnocentOptions>.Instance.TauntCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<InnocentOptions>.Instance.TauntCooldown;
     public override float EffectDuration => 0f;
     public override int MaxUses => 0;
     public override LoadableAsset<Sprite> Sprite => TouNeutAssets.JesterHauntSprite;
@@ -60,29 +60,21 @@ public sealed class TauntButton : TownOfUsTargetButton<PlayerControl>
             return false;
         }
 
-        return target != PlayerControl.LocalPlayer;
+        return true;
     }
 
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.Data == null || player.Data.IsDead)
-        {
-            return false;
-        }
-
-        if (player.Data.Role is not InnocentRole || !CanTauntThisRound)
-        {
-            return false;
-        }
-
-        return base.CanUse();
+        return player?.Data?.Role is InnocentRole && !player.Data.IsDead &&
+               CanTauntThisRound && base.CanUse();
     }
 
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Target == null || player.Data?.Role is not InnocentRole)
+        if (player?.Data?.Role is not InnocentRole || player.Data.IsDead || Target == null ||
+            !IsTargetValid(Target))
         {
             return;
         }
@@ -101,24 +93,24 @@ public sealed class TauntButton : TownOfUsTargetButton<PlayerControl>
 
         var killer = PlayerControl.AllPlayerControls.ToArray()
             .FirstOrDefault(player => player != null && player.PlayerId == killerId);
-        if (killer == null || killer.Data == null || killer.Data.IsDead || innocent.Data.IsDead)
+        if (killer?.Data == null || killer.Data.IsDead || innocent.Data.IsDead)
         {
             return;
         }
 
         role.PendingTauntKillerId = killerId;
-
-        if (AmongUsClient.Instance.AmHost)
+        if (!AmongUsClient.Instance.AmHost)
         {
-            var breakShields = OptionGroupSingleton<InnocentOptions>.Instance.TauntBreaksShields;
-
-            killer.RpcSpecialMurder(
-                innocent,
-                MeetingCheck.OutsideMeeting,
-                isIndirect: breakShields,
-                ignoreShield: breakShields,
-                resetKillTimer: false,
-                causeOfDeath: "TalkedTrash");
+            return;
         }
+
+        var breakShields = OptionGroupSingleton<InnocentOptions>.Instance.TauntBreaksShields;
+        killer.RpcSpecialMurder(
+            innocent,
+            MeetingCheck.OutsideMeeting,
+            isIndirect: breakShields,
+            ignoreShield: breakShields,
+            resetKillTimer: false,
+            causeOfDeath: "TalkedTrash");
     }
 }

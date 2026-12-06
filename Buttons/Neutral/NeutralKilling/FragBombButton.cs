@@ -5,7 +5,7 @@ using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Patches;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using TownOfUs.Buttons;
@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace DivaniMods.Buttons.Neutral.NeutralKilling;
 
-public class FragBombButton : TownOfUsTargetButton<PlayerControl>
+public sealed class FragBombButton : TownOfUsTargetButton<PlayerControl>
 {
     public static FragBombButton? Instance { get; private set; }
 
@@ -58,37 +58,40 @@ public class FragBombButton : TownOfUsTargetButton<PlayerControl>
 
         if (!FragBombState.IsHolder(localPlayer.PlayerId)) return false;
         if (!FragBombState.IsArmed) return false;
-        if (FragBombState.IsImmune(target.PlayerId)) return false;
 
         return true;
     }
 
     public override bool CanUse()
     {
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || localPlayer.Data == null || localPlayer.Data.IsDead) return false;
-
-        if (!FragBombState.IsHolder(localPlayer.PlayerId)) return false;
-        if (!FragBombState.IsArmed) return false;
-
-        return base.CanUse();
+        var player = PlayerControl.LocalPlayer;
+        return player?.Data is { IsDead: false } &&
+               FragBombState.IsHolder(player.PlayerId) &&
+               FragBombState.IsArmed &&
+               base.CanUse();
     }
 
     protected override void OnClick()
     {
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || Target == null) return;
-        if (!IsTargetValid(Target)) return;
+        var player = PlayerControl.LocalPlayer;
+        var target = Target;
+        if (player == null || target == null || !IsTargetValid(target))
+        {
+            return;
+        }
 
         FragBombState.PlayGivePassSoundLocal();
-        RpcPassBomb(localPlayer, Target.PlayerId, localPlayer.PlayerId, 0f, 0f);
+        RpcPassBomb(player, target.PlayerId, player.PlayerId, 0f, 0f);
         ResetTarget();
     }
 
     public static void UpdateVisuals()
     {
         var instance = Instance;
-        if (instance?.Button == null) return;
+        if (instance?.Button == null)
+        {
+            return;
+        }
 
         if (MeetingHud.Instance || ExileController.Instance)
         {
@@ -96,20 +99,8 @@ public class FragBombButton : TownOfUsTargetButton<PlayerControl>
             return;
         }
 
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null) return;
-
-        instance.OverrideName("PASS FRAG");
-
-        if (FragBombState.IsHolder(localPlayer.PlayerId) && FragBombState.IsArmed)
-        {
-            instance.Button.buttonLabelText.text = "PASS FRAG";
-            instance.Button.buttonLabelText.color = Color.white;
-        }
-        else
-        {
-            instance.Button.buttonLabelText.color = Color.white;
-        }
+        instance.OverrideName(instance.Name);
+        instance.Button.buttonLabelText.color = Color.white;
     }
 
     [MethodRpc((uint)DivaniRpcCalls.FragPassBomb)]

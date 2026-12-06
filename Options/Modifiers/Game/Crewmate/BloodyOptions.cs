@@ -5,10 +5,10 @@ using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using DivaniMods.Modifiers.Game.Crewmate;
-using TownOfUs.Options;
+using TownOfUs.Modules.Localization;
 using UnityEngine;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Modifiers.Game.Crewmate;
 
 public sealed class BloodyOptions : AbstractTouModifierOptionGroup<BloodyModifier>
 {
@@ -24,38 +24,28 @@ public sealed class BloodyOptions : AbstractTouModifierOptionGroup<BloodyModifie
         MiraLocaleManager.Get("DivaniMods.Options.Bloody.FootprintMode"),
         BloodyPrintMode.Distance);
 
-    public ModdedNumberOption FootprintIntervalDistance { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Bloody.FootprintIntervalDistance"),
-        0.5f, 0.25f, 3f, 0.5f, MiraNumberSuffixes.None)
-    {
-        Visible = () =>
-            OptionGroupSingleton<BloodyOptions>.Instance.FootprintMode.Value is BloodyPrintMode.Distance
-    };
+    [ModdedNumberOption("DivaniMods.Options.Bloody.FootprintIntervalDistance", 0.25f, 3f, 0.5f, MiraNumberSuffixes.None)]
+    public float FootprintIntervalDistance { get; set; } = 0.5f;
 
-    public ModdedNumberOption FootprintIntervalTime { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Bloody.FootprintIntervalTime"),
-        4f, 0.5f, 6f, 0.5f, MiraNumberSuffixes.Seconds)
-    {
-        Visible = () =>
-            OptionGroupSingleton<BloodyOptions>.Instance.FootprintMode.Value is BloodyPrintMode.Time
-    };
+    [ModdedNumberOption("DivaniMods.Options.Bloody.FootprintIntervalTime", 0.5f, 6f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float FootprintIntervalTime { get; set; } = 4f;
 
     public float FootprintInterval =>
         FootprintMode.Value is BloodyPrintMode.Distance
-            ? FootprintIntervalDistance.Value
-            : FootprintIntervalTime.Value;
+            ? FootprintIntervalDistance
+            : FootprintIntervalTime;
 
-    public ModdedNumberOption FootprintSize { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Bloody.FootprintSize"), 4f, 1f, 10f, 1f, MiraNumberSuffixes.Multiplier);
+    [ModdedNumberOption("DivaniMods.Options.Bloody.FootprintSize", 1f, 10f, 1f, MiraNumberSuffixes.Multiplier)]
+    public float FootprintSize { get; set; } = 4f;
 
-    public ModdedNumberOption SingleFootprintFadeSeconds { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Bloody.SingleFootprintFade"), 4f, 1f, 15f, 0.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Bloody.SingleFootprintFade", 1f, 15f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float SingleFootprintFadeSeconds { get; set; } = 4f;
 
-    public ModdedNumberOption KillerTrailDurationSeconds { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Bloody.FootprintDuration"), 4f, 1f, 15f, 1f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Bloody.FootprintDuration", 1f, 15f, 1f, MiraNumberSuffixes.Seconds)]
+    public float KillerTrailDurationSeconds { get; set; } = 4f;
 
     [ModdedToggleOption("DivaniMods.Options.Bloody.ShowFootprintVent")]
-    public bool ShowFootprintVent { get; set; } = false;
+    public bool ShowFootprintVent { get; set; }
 }
 
 public enum BloodyPrintMode

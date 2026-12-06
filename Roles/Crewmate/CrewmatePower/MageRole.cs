@@ -1,6 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
-using System.Collections.Generic;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Modifiers;
@@ -11,7 +9,7 @@ using Reactor.Networking.Attributes;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Crewmate.CrewmatePower;
 using DivaniMods.Modules;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 using DivaniMods.Interfaces;
 using TownOfUs.Modifiers.Game.Alliance;
 using TownOfUs.Modules.Wiki;
@@ -33,7 +31,6 @@ public sealed class MageRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
     public static readonly Color MageColor = new Color32(0x15, 0x86, 0xA2, 255);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mage", "Mage");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mage.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Mage.MedDescription");
@@ -60,7 +57,8 @@ public sealed class MageRole(IntPtr cppPtr)
             return MiraLocaleManager.Get("DivaniMods.Role.Mage.LongDescription");
         }
     }
-    public Color RoleColor => MageColor;
+
+    public Color RoleColor => MageRole.MageColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -111,9 +109,9 @@ public sealed class MageRole(IntPtr cppPtr)
 
         var spells = CustomButtonSingleton<MageSpellButton>.Instance;
         var opts = OptionGroupSingleton<MageOptions>.Instance;
-        spells.ShockShieldUsesLeft = (int)opts.MaxShockShieldUses.Value == 0 ? -1 : (int)opts.MaxShockShieldUses.Value;
-        spells.EnergizeUsesLeft = (int)opts.MaxEnergizeUses.Value == 0 ? -1 : (int)opts.MaxEnergizeUses.Value;
-        spells.IllusionUsesLeft = (int)opts.MaxIllusionUses.Value == 0 ? -1 : (int)opts.MaxIllusionUses.Value;
+        spells.ShockShieldUsesLeft = (int)opts.MaxShockShieldUses == 0 ? -1 : (int)opts.MaxShockShieldUses;
+        spells.EnergizeUsesLeft = (int)opts.MaxEnergizeUses == 0 ? -1 : (int)opts.MaxEnergizeUses;
+        spells.IllusionUsesLeft = (int)opts.MaxIllusionUses == 0 ? -1 : (int)opts.MaxIllusionUses;
 
         spells.OverrideName(MageSpellButton.SpellNames[(int)spells.CurrentSpell]);
     }
@@ -141,8 +139,9 @@ public sealed class MageRole(IntPtr cppPtr)
         }
         if (mage.AmOwner)
         {
+            var colorHex = ColorUtility.ToHtmlStringRGB(MageRole.MageColor);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                $"<b><color=#1586a2>Energized {target.Data?.PlayerName}</color></b>",
+                $"<b><color=#{colorHex}>Energized {target.Data?.PlayerName}</color></b>",
                 Color.white,
                 new Vector3(0f, 1f, -20f),
                 spr: DivaniAssets.MageIcon.LoadAsset());
@@ -179,7 +178,7 @@ public sealed class MageRole(IntPtr cppPtr)
 
             if ((EnergizeTiming)opts.EnergizeApplyTiming.Value == EnergizeTiming.AfterDelay)
             {
-                MageEnergize.ApplyAfterDelay(target, isBuff, opts.EnergizeDelay.Value);
+                MageEnergize.ApplyAfterDelay(target, isBuff, opts.EnergizeDelay);
             }
             else
             {
@@ -200,8 +199,9 @@ public sealed class MageRole(IntPtr cppPtr)
         if (mage != null && mage.AmOwner)
         {
             var targetName = shielded?.Data?.PlayerName ?? "your target";
+            var colorHex = ColorUtility.ToHtmlStringRGB(MageRole.MageColor);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                $"<b><color=#1586a2>Your Shock Shield on {targetName} struck an attacker!</color></b>",
+                $"<b><color=#{colorHex}>Your Shock Shield on {targetName} struck an attacker!</color></b>",
                 Color.white,
                 new Vector3(0f, 1f, -20f),
                 spr: DivaniAssets.MageIcon.LoadAsset());

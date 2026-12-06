@@ -5,6 +5,7 @@ using MiraAPI.Events.Vanilla.Gameplay;
 using DivaniMods.Utilities;
 using DivaniMods.Patches;
 using DivaniMods.Buttons.Crewmate.CrewmateProtective;
+using DivaniMods.Modules;
 using DivaniMods.Buttons.Neutral.NeutralKilling;
 using DivaniMods.Buttons.Crewmate.CrewmateSupport;
 

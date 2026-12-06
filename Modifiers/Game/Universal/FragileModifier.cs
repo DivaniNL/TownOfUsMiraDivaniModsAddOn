@@ -29,7 +29,7 @@ public class FragileModifier : UniversalGameModifier, IWikiDiscoverable
     
     public override string GetDescription()
     {
-        var chance = OptionGroupSingleton<FragileOptions>.Instance.ChanceToBreak.Value;
+        var chance = OptionGroupSingleton<FragileOptions>.Instance.ChanceToBreak;
 
         return MiraLocaleManager.Get("DivaniMods.Modifier.Fragile.Description")
             .Replace("<chance>", chance.ToString("0"));

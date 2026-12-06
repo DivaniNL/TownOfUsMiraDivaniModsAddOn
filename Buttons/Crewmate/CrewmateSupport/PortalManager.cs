@@ -158,7 +158,7 @@ public static class PortalManager
 
     public static void SyncPortalButtonCooldowns()
     {
-        var cd = MiraAPI.GameOptions.OptionGroupSingleton<Options.PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+        var cd = MiraAPI.GameOptions.OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
         TrySetButtonTimer<UsePortalButton>(cd);
         TrySetButtonTimer<PortalTeleportButton1>(cd);
         TrySetButtonTimer<PortalTeleportButton2>(cd);
@@ -176,7 +176,7 @@ public static class PortalManager
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"PortalManager: failed to set button timer for {typeof(T).Name}: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"PortalManager: failed to set button timer for {typeof(T).Name}: {ex.Message}");
         }
     }
     
@@ -284,7 +284,7 @@ public static class PortalManager
         var player = PlayerControl.LocalPlayer;
         var usable = player != null && player.Data != null && !player.Data.IsDead
             && BothPortalsPlaced
-            && !(MiraAPI.GameOptions.OptionGroupSingleton<Options.PortalmakerOptions>.Instance.EnableAfterFirstMeeting && !PortalsUnlocked);
+            && !(MiraAPI.GameOptions.OptionGroupSingleton<PortalmakerOptions>.Instance.EnableAfterFirstMeeting && !PortalsUnlocked);
 
         if (!usable)
         {
@@ -398,7 +398,7 @@ public static class PortalManager
         if (!PlayerCooldowns.TryGetValue(playerId, out float lastUse))
             return true;
         
-        return Time.time - lastUse >= MiraAPI.GameOptions.OptionGroupSingleton<Options.PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+        return Time.time - lastUse >= MiraAPI.GameOptions.OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
     }
     
     public static void SetPlayerCooldown(byte playerId)
@@ -411,7 +411,7 @@ public static class PortalManager
         if (!PlayerCooldowns.TryGetValue(playerId, out float lastUse))
             return 0f;
         
-        float cooldown = MiraAPI.GameOptions.OptionGroupSingleton<Options.PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+        float cooldown = MiraAPI.GameOptions.OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
         float remaining = cooldown - (Time.time - lastUse);
         return remaining > 0 ? remaining : 0f;
     }

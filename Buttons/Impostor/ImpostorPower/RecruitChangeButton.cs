@@ -7,7 +7,7 @@ using MiraAPI.Utilities.Assets;
 using Reactor.Utilities.Extensions;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Impostor.ImpostorPower;
 using DivaniMods.Roles.Impostor.ImpostorPower;
 using TownOfUs.Assets;
 using TownOfUs.Buttons;
@@ -58,130 +58,73 @@ public sealed class RecruitChangeButton : TownOfUsRoleButton<RecruitRole>
             return;
         }
 
-        if (Role.RandomRole == null || blocked.Contains((ushort)Role.RandomRole.Role))
+        var menu = TraitorSelectionMinigame.Create();
+        menu.Open(Role.ChosenRoles, role =>
         {
-            Role.RandomRole = Role.ChosenRoles.Random();
-        }
-
-        if (!Minigame.Instance)
-        {
-            var recruitMenu = TraitorSelectionMinigame.Create();
-            recruitMenu.Open(
-                Role.ChosenRoles,
-                role =>
-                {
-                    Role.SelectedRole = role;
-                    Role.UpdateRole();
-                    recruitMenu.Close();
-                },
-                Role.RandomRole?.Role
-            );
-        }
+            if (role != null)
+            {
+                Role.SelectedRole = role;
+                Role.UpdateRole();
+                menu.Close();
+            }
+        });
     }
 
-    private void BuildChoices(List<ushort> blocked)
+    private List<ushort> GetUnavailableRoles()
     {
-        var excluded = MiscUtils.AllRegisteredRoles
-            .Where(x => x is ISpawnChange { NoSpawn: true } || x.Role is RoleTypes.Impostor || x.IsDead ||
-                        x is ITownOfUsRole { RoleAlignment: RoleAlignment.ImpostorPower })
-            .Select(x => x.Role).ToList();
-        var impRoles = MiscUtils.GetRolesToAssign(ModdedRoleTeams.Impostor, x => !excluded.Contains(x.Role))
-            .Select(x => x.RoleType).ToList();
-        impRoles.RemoveAll(blocked.Contains);
-
-        var roleList = MiscUtils.GetPotentialRoles()
-            .Where(role => role is not ITraitorIgnore ignore || !ignore.IsIgnored)
-            .Where(role => impRoles.Contains((ushort)role.Role))
-            .Where(role => role is not TraitorRole and not RecruitRole)
-            .ToList();
-
-        if (TutorialManager.InstanceExists)
-        {
-            impRoles = MiscUtils.GetRegisteredRoles(ModdedRoleTeams.Impostor)
-                .Where(x => !excluded.Contains(x.Role))
-                .Select(x => (ushort)x.Role).ToList();
-            impRoles.RemoveAll(blocked.Contains);
-            roleList = MiscUtils.AllRegisteredRoles
-                .Where(role => role is not ITraitorIgnore ignore || !ignore.IsIgnored)
-                .Where(role => impRoles.Contains((ushort)role.Role))
-                .Where(role => role is not TraitorRole and not RecruitRole)
-                .ToList();
-        }
-
-        if (roleList.Count == 0)
-        {
-            return;
-        }
-
-        roleList.Shuffle();
-        roleList.Shuffle();
-        var random = roleList.Random();
-        roleList.Shuffle();
-
-        for (var i = 0; i < 3; i++)
-        {
-            var selected = roleList.Random();
-            if (selected == null)
-            {
-                continue;
-            }
-
-            Role.ChosenRoles.Add(selected);
-            roleList.Remove(selected);
-        }
-
-        Role.RandomRole = random;
-    }
-
-    private static List<ushort> GetUnavailableRoles()
-    {
-        var taken = new Dictionary<ushort, int>();
-        foreach (var player in PlayerControl.AllPlayerControls)
-        {
-            if (player == null || player.Data == null || player.AmOwner)
-            {
-                continue;
-            }
-
-            var role = player.Data.IsDead ? player.GetRoleWhenAlive() : player.Data.Role;
-            if (!role || !role.IsImpostor)
-            {
-                continue;
-            }
-
-            var roleId = (ushort)role.Role;
-            taken[roleId] = taken.TryGetValue(roleId, out var count) ? count + 1 : 1;
-        }
-
-        var removeExisting = OptionGroupSingleton<RecruiterOptions>.Instance.RemoveExistingRoles;
         var blocked = new List<ushort>();
 
-        foreach (var entry in taken)
+        foreach (var customRole in CustomRoleManager.AllRoles.Where(r => r is ICustomRole))
         {
-            if (removeExisting)
+            if (customRole is not ICustomRole { Team: ModdedRoleTeams.Crewmate } touRole)
             {
-                blocked.Add(entry.Key);
                 continue;
             }
 
-            if (RoleManager.Instance.GetRole((RoleTypes)entry.Key) is ICustomRole custom &&
-                custom.Configuration.MaxRoleCount > 0 && entry.Value >= custom.Configuration.MaxRoleCount)
+            if (touRole.GetCount() is not int cap || cap == 0)
             {
-                blocked.Add(entry.Key);
+                continue;
+            }
+
+            var aliveWithRole = PlayerControl.AllPlayerControls.ToArray()
+                .Count(p => p != null && p.Data?.Role != null && p.Data.Role.Role == customRole.Role &&
+                            !p.HasDied() && p != PlayerControl.LocalPlayer);
+
+            if (aliveWithRole >= cap)
+            {
+                blocked.Add((ushort)customRole.Role);
             }
         }
 
         return blocked;
     }
 
-    private static void ShowNoRolesNotification()
+    private void BuildChoices(List<ushort> blocked)
     {
-        var text = MiraLocaleManager.Get("DivaniMods.Notification.NoImpostorRolesAvailable");
-        var notif = MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-            $"<b>{text}</b>",
+        foreach (var customRole in CustomRoleManager.AllRoles.Where(r => r is ICustomRole))
+        {
+            if (customRole is not ICustomRole { Team: ModdedRoleTeams.Crewmate } touRole)
+            {
+                continue;
+            }
+
+            if (blocked.Contains((ushort)customRole.Role))
+            {
+                continue;
+            }
+
+            Role.ChosenRoles.Add(customRole);
+        }
+    }
+
+    private void ShowNoRolesNotification()
+    {
+        var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+        MiraAPI.Utilities.Helpers.CreateAndShowNotification(
+            $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Recruit.Notification.NoRolesAvailable")}</color></b>",
             Color.white,
             new Vector3(0f, 1f, -20f),
-            spr: DivaniAssets.RecruiterIcon.LoadAsset());
-        notif.AdjustNotification();
+            spr: DivaniAssets.RecruitIcon.LoadAsset());
     }
+
 }

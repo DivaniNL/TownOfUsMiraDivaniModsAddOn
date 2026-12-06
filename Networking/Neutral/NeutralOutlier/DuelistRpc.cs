@@ -113,7 +113,7 @@ public static class DuelistRpc
 
             case DuelOutcome.OpponentWon:
                 DuelManager.AddLoss(duelist.PlayerId);
-                var lossesToDie = (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsLostToDie.Value;
+                var lossesToDie = (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsLostToDie;
                 if (DuelManager.GetLosses(duelist.PlayerId) >= lossesToDie)
                 {
                     DuelManager.SanctionKill(opponent.PlayerId, duelist.PlayerId);

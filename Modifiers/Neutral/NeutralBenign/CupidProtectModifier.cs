@@ -15,7 +15,7 @@ namespace DivaniMods.Modifiers.Neutral.NeutralBenign;
 
 public sealed class CupidProtectModifier(PlayerControl cupid) : BaseShieldModifier
 {
-    public override float Duration => OptionGroupSingleton<CupidOptions>.Instance.ProtectDuration.Value;
+    public override float Duration => OptionGroupSingleton<CupidOptions>.Instance.ProtectDuration;
     public override string ModifierName => MiraLocaleManager.Get("DivaniMods.Modifier.CupidProtect", "Protected");
     public override LoadableAsset<Sprite>? ModifierIcon => DivaniAssets.CupidIcon;
     public override string ShieldDescription => MiraLocaleManager.Get("DivaniMods.Modifier.CupidProtect.ShieldDescription");

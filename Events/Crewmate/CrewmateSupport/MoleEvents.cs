@@ -60,7 +60,7 @@ public static class MoleEvents
             LastUseTaskId = @event.Task.Id;
         }
 
-        var needed = (int)opt.TasksPerVent.Value;
+        var needed = (int)opt.TasksPerVent;
         if (needed <= 0 || ActiveTaskCount < needed)
         {
             return;

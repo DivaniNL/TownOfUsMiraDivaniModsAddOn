@@ -38,7 +38,7 @@ public class ShuffleModifier : UniversalGameModifier, IWikiDiscoverable, IButton
         {
             if (_usesRemaining < 0)
             {
-                _usesRemaining = (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses.Value;
+                _usesRemaining = (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses;
             }
             return _usesRemaining;
         }
@@ -74,6 +74,6 @@ public string GetAdvancedDescription() =>
     
     public override void OnActivate()
     {
-        _usesRemaining = (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses.Value;
+        _usesRemaining = (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses;
     }
 }

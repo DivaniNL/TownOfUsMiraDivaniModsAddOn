@@ -44,7 +44,7 @@ public static class FragileInteraction
 
         if (Time.frameCount == _lastFragileKillFrame && target.PlayerId == _lastFragileKillVictimId)
             return false;
-        var chanceToBreak = OptionGroupSingleton<FragileOptions>.Instance.ChanceToBreak.Value;
+        var chanceToBreak = OptionGroupSingleton<FragileOptions>.Instance.ChanceToBreak;
         var randNum = UnityEngine.Random.Range(0f, 100f);
         if (chanceToBreak < 100f && randNum >= chanceToBreak)
         {
@@ -81,7 +81,7 @@ public static class FragileInteraction
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Fragile: break sfx failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Fragile: break sfx failed: {ex.Message}");
         }
     }
 
@@ -143,7 +143,7 @@ public static class FragileTownOfUsButtonPatch
             var assembly = Assembly.Load("TownOfUsMira");
             if (assembly == null)
             {
-                DivaniPlugin.Instance.Log.LogWarning("Fragile: TownOfUsMira assembly not found; only Mira buttons will trigger Fragile.");
+                DivaniModsPlugin.Instance.Log.LogWarning("Fragile: TownOfUsMira assembly not found; only Mira buttons will trigger Fragile.");
                 return;
             }
 
@@ -195,7 +195,7 @@ public static class FragileTownOfUsButtonPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"Fragile: TownOfUs button patch init failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogError($"Fragile: TownOfUs button patch init failed: {ex.Message}");
         }
     }
 

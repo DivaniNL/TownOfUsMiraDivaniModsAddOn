@@ -24,11 +24,11 @@ public sealed class UAVButton : TownOfUsButton
     public override ButtonLocation Location => ButtonLocation.BottomLeft;
 
     public override float Cooldown =>
-        Math.Clamp(OptionGroupSingleton<UAVOptions>.Instance.UavCooldown.Value + MapCooldown, 5f, 120f);
+        Math.Clamp(OptionGroupSingleton<UAVOptions>.Instance.UavCooldown + MapCooldown, 5f, 120f);
 
-    public override float EffectDuration => OptionGroupSingleton<UAVOptions>.Instance.UavDuration.Value;
+    public override float EffectDuration => OptionGroupSingleton<UAVOptions>.Instance.UavDuration;
 
-    public override int MaxUses => (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses;
 
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.UavButton;
 
@@ -159,7 +159,7 @@ public sealed class UAVButton : TownOfUsButton
         }
 
         var opts = OptionGroupSingleton<UAVOptions>.Instance;
-        var duration = opts.UavDuration.Value;
+        var duration = opts.UavDuration;
 
         if (local.PlayerId == caller.PlayerId)
         {
@@ -216,7 +216,7 @@ public sealed class UAVButton : TownOfUsButton
             var modifier = local.GetModifier<UAVModifier>();
             if (modifier != null)
             {
-                var cooldown = button?.Cooldown ?? OptionGroupSingleton<UAVOptions>.Instance.UavCooldown.Value;
+                var cooldown = button?.Cooldown ?? OptionGroupSingleton<UAVOptions>.Instance.UavCooldown;
                 modifier.CooldownReadyAt = Time.time + cooldown;
             }
 
@@ -286,7 +286,7 @@ public sealed class UAVButton : TownOfUsButton
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"UAV: sfx failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"UAV: sfx failed: {ex.Message}");
         }
     }
 

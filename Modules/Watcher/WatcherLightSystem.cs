@@ -14,6 +14,7 @@ using DivaniMods.Modifiers;
 using DivaniMods.Modifiers.Neutral.NeutralOutlier;
 using DivaniMods.Networking.Neutral.NeutralKilling;
 using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using DivaniMods.Utilities;
 using TownOfUs.Extensions;
@@ -60,6 +61,11 @@ public static class WatcherLightSystem
 
     public static bool IsActive => _active;
 
+    public static bool IsPlayerWatched(byte playerId)
+    {
+        return PlayerById(playerId)?.HasModifier<WatcherWatchedModifier>() == true;
+    }
+
     public static void RegisterManualKill(byte victimId)
     {
         ManualKills.Add(victimId);
@@ -87,7 +93,7 @@ public static class WatcherLightSystem
 
     public static bool BlocksSabotage(PlayerControl player)
     {
-        return Options.BlockSabotage.Value && IsActive && IsAffected(player);
+        return Options.BlockSabotage && IsActive && IsAffected(player);
     }
 
     public static void Start(byte watcherId, float greenDuration, float redDuration, float grace, int loops)
@@ -113,7 +119,7 @@ public static class WatcherLightSystem
 
     private static void CloseOpenEmergency()
     {
-        if (!Options.DisableEmergencyButton.Value)
+        if (!Options.DisableEmergencyButton)
         {
             return;
         }
@@ -150,7 +156,7 @@ public static class WatcherLightSystem
             return;
         }
 
-        if (Options.InstantKillOnMovement.Value)
+        if (Options.InstantKillOnMovement)
         {
             Coroutines.Start(CoInstantKill(playerId));
         }
@@ -325,7 +331,7 @@ public static class WatcherLightSystem
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"WatcherLightSystem.Tick: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"WatcherLightSystem.Tick: {ex.Message}");
             Stop();
         }
     }
@@ -411,7 +417,7 @@ public static class WatcherLightSystem
 
     private static void PlayKillFeedback(PlayerControl victim)
     {
-        if (Options.InstantKillOnMovement.Value)
+        if (Options.InstantKillOnMovement)
         {
             PlayGunshot();
         }
@@ -500,7 +506,7 @@ public static class WatcherLightSystem
             return true;
         }
 
-        return Options.GhostwalkersMustFreeze.Value && player.Data?.Role is IGhostRole { Caught: false };
+        return Options.GhostwalkersMustFreeze && player.Data?.Role is IGhostRole { Caught: false };
     }
 
     private const string SwoopModifierName = "Swooped";
@@ -548,7 +554,7 @@ public static class WatcherLightSystem
         {
             ShowExemptNotification(MiraLocaleManager.Get("DivaniMods.Role.Watcher.Notification.DuelExempt"));
         }
-        else if (me.HasDied() && !Options.GhostwalkersMustFreeze.Value && me.Data?.Role is IGhostRole)
+        else if (me.HasDied() && !Options.GhostwalkersMustFreeze && me.Data?.Role is IGhostRole)
         {
             ShowExemptNotification(MiraLocaleManager.Get("DivaniMods.Role.Watcher.Notification.GhostExempt"));
         }
@@ -614,7 +620,7 @@ public static class WatcherLightSystem
         var button = CustomButtonSingleton<WatcherWatchButton>.Instance;
         button?.SetTimer(button.Cooldown);
 
-        if (Options.LinkWatchKillCooldown.Value)
+        if (Options.LinkWatchKillCooldown)
         {
             var kill = CustomButtonSingleton<WatcherKillButton>.Instance;
             if (kill != null)
@@ -675,7 +681,7 @@ public static class WatcherLightSystem
 
     private static void PlayGunshot()
     {
-        if (Options.GunshotSoundOnDeath.Value)
+        if (Options.GunshotSoundOnDeath)
         {
             PlaySound(DivaniAssets.WatcherShootSound.LoadAsset());
         }

@@ -95,7 +95,7 @@ public static class TimeLordDuelGuardPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"TimeLordDuelGuardPatch: HostScheduler failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"TimeLordDuelGuardPatch: HostScheduler failed: {ex.Message}");
         }
     }
 
@@ -114,7 +114,7 @@ public static class TimeLordDuelGuardPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"TimeLordDuelGuardPatch: ClearLocalRewindHistory failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"TimeLordDuelGuardPatch: ClearLocalRewindHistory failed: {ex.Message}");
         }
     }
 

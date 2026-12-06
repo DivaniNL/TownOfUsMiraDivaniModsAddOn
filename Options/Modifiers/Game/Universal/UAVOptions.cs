@@ -1,12 +1,12 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Modifiers.Game.Universal;
-using TownOfUs.Options;
+using TownOfUs.Modules.Localization;
 using UnityEngine;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Modifiers.Game.Universal;
 
 public enum UAVRevealMode
 {
@@ -14,43 +14,40 @@ public enum UAVRevealMode
     Sweeping,
 }
 
-public class UAVOptions : AbstractTouModifierOptionGroup<UAVModifier>
+public sealed class UAVOptions : AbstractTouModifierOptionGroup<UAVModifier>
 {
     public override Func<bool> GroupVisible => () => RoleOptions.IsClassicRoleAssignment;
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Modifier.UAV", "UAV");
     public override Color GroupColor => UAVModifier.UavColor;
     public override uint GroupPriority => 39;
 
-    public ModdedNumberOption UavUses { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.Uses"), 1f, 1f, 3f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.UAV.Uses", 1f, 3f, 1f, MiraNumberSuffixes.None)]
+    public float UavUses { get; set; } = 1f;
 
-    public ModdedNumberOption UavDuration { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.Duration"), 30f, 10f, 45f, 5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.UAV.Duration", 10f, 45f, 5f, MiraNumberSuffixes.Seconds)]
+    public float UavDuration { get; set; } = 30f;
 
-    public ModdedNumberOption UavCooldown { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.Cooldown"), 30f, 15f, 60f, 5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.UAV.Cooldown", 15f, 60f, 5f, MiraNumberSuffixes.Seconds)]
+    public float UavCooldown { get; set; } = 30f;
 
-    public ModdedToggleOption ShowPlayerColorsOption { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.ShowPlayerColors"), false);
+    [ModdedToggleOption("DivaniMods.Options.UAV.ShowPlayerColors")]
+    public bool ShowPlayerColorsOption { get; set; }
 
-    public ModdedToggleOption NotifyOthersOption { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.NotifyOthers"), true);
+    [ModdedToggleOption("DivaniMods.Options.UAV.NotifyOthers")]
+    public bool NotifyOthersOption { get; set; } = true;
 
-    public ModdedToggleOption FriendliesShareVisionOption { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.FriendliesShareVision"), true);
+    [ModdedToggleOption("DivaniMods.Options.UAV.FriendliesShareVision")]
+    public bool FriendliesShareVisionOption { get; set; } = true;
 
-    public ModdedEnumOption<UAVRevealMode> RevealMode { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.RevealMode"), UAVRevealMode.Constant);
+    public ModdedEnumOption<UAVRevealMode> RevealMode { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.UAV.RevealMode"), UAVRevealMode.Constant);
 
-    public ModdedNumberOption RadarSweepInterval { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.UAV.RadarSweepInterval"), 1f, 0.5f, 5f, 0.5f, MiraNumberSuffixes.Seconds)
-        {
-            Visible = () => OptionGroupSingleton<UAVOptions>.Instance.RevealMode.Value == UAVRevealMode.Sweeping
-        };
+    [ModdedNumberOption("DivaniMods.Options.UAV.RadarSweepInterval", 0.5f, 5f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float RadarSweepInterval { get; set; } = 1f;
 
-    public bool ShowPlayerColors => ShowPlayerColorsOption.Value;
-    public bool NotifyOthers => NotifyOthersOption.Value;
-    public bool FriendliesShareVision => FriendliesShareVisionOption.Value;
+    public bool ShowPlayerColors => ShowPlayerColorsOption;
+    public bool NotifyOthers => NotifyOthersOption;
+    public bool FriendliesShareVision => FriendliesShareVisionOption;
     public bool Sweeping => RevealMode.Value == UAVRevealMode.Sweeping;
-    public float SweepInterval => RadarSweepInterval.Value;
+    public float SweepInterval => RadarSweepInterval;
 }

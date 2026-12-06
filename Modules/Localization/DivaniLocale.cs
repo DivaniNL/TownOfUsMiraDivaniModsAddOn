@@ -6,6 +6,6 @@ public static class DivaniLocale
 {
     public static void Register()
     {
-        MiraLocaleManager.Register(DivaniPlugin.Id);
+        MiraLocaleManager.Register(DivaniModsPlugin.Id);
     }
 }

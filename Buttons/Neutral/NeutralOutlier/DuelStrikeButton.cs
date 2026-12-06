@@ -29,10 +29,12 @@ public sealed class DuelStrikeButton : TownOfUsTargetButton<PlayerControl>, IKil
         var lp = PlayerControl.LocalPlayer;
         return lp != null && !lp.HasDied() && lp.HasModifier<DuelModifier>();
     }
+
     public void SetDiseasedTimer(float multiplier)
     {
         SetTimer(Cooldown * multiplier);
     }
+
     public override PlayerControl? GetTarget()
     {
         var lp = PlayerControl.LocalPlayer;
@@ -58,51 +60,32 @@ public sealed class DuelStrikeButton : TownOfUsTargetButton<PlayerControl>, IKil
             return target.PlayerId == mod.OpponentId &&
                    Vector2.Distance(lp.GetTruePosition(), target.GetTruePosition()) <= Distance;
         }
+
         return false;
-    }
-
-    public override void FixedUpdateHandler(PlayerControl playerControl)
-    {
-        base.FixedUpdateHandler(playerControl);
-
-        var newTarget = GetTarget();
-        if (newTarget != Target)
-        {
-            SetOutline(false);
-        }
-        Target = IsTargetValid(newTarget) ? newTarget : null;
-        SetOutline(true);
     }
 
     public override void SetOutline(bool active)
     {
-        if (Target != null && !PlayerControl.LocalPlayer.HasDied())
+        var player = PlayerControl.LocalPlayer;
+        if (Target != null && player != null && !player.HasDied())
         {
-            Target.cosmetics.currentBodySprite.BodySprite.SetOutline(active ? DuelistRole.DuelistColor : null);
+            Target.cosmetics.currentBodySprite.BodySprite.SetOutline(
+                active ? DuelistRole.DuelistColor : null);
         }
     }
 
     public override bool CanUse()
     {
-        var lp = PlayerControl.LocalPlayer;
-        if (lp == null || lp.HasDied())
-        {
-            return false;
-        }
-        if (HudManager.Instance.Chat.IsOpenOrOpening || MeetingHud.Instance)
-        {
-            return false;
-        }
-        if (!lp.CanMove)
-        {
-            return false;
-        }
-
-        if (DuelManager.HasStruck(lp.PlayerId) || DuelManager.IsResolved(lp.PlayerId))
-        {
-            return false;
-        }
-        return Target != null && Timer <= 0;
+        var player = PlayerControl.LocalPlayer;
+        return player != null &&
+               !player.HasDied() &&
+               !HudManager.Instance.Chat.IsOpenOrOpening &&
+               !MeetingHud.Instance &&
+               player.CanMove &&
+               !DuelManager.HasStruck(player.PlayerId) &&
+               !DuelManager.IsResolved(player.PlayerId) &&
+               Target != null &&
+               Timer <= 0f;
     }
 
     public override void ClickHandler()
@@ -111,21 +94,20 @@ public sealed class DuelStrikeButton : TownOfUsTargetButton<PlayerControl>, IKil
         {
             return;
         }
+
         OnClick();
         Timer = Cooldown;
     }
 
     protected override void OnClick()
     {
-        var lp = PlayerControl.LocalPlayer;
-        if (Target == null || lp == null)
+        var player = PlayerControl.LocalPlayer;
+        var target = Target;
+        if (player != null && target != null &&
+            !DuelManager.HasStruck(player.PlayerId) &&
+            !DuelManager.IsResolved(player.PlayerId))
         {
-            return;
+            DuelistRpc.RpcDuelStrike(player, target.PlayerId);
         }
-        if (DuelManager.HasStruck(lp.PlayerId) || DuelManager.IsResolved(lp.PlayerId))
-        {
-            return;
-        }
-        DuelistRpc.RpcDuelStrike(lp, Target.PlayerId);
     }
 }

@@ -10,7 +10,7 @@ using Reactor.Utilities;
 using Reactor.Utilities.Extensions;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Crewmate.CrewmatePower;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 using DivaniMods.Interfaces;
 using TownOfUs;
 using TownOfUs.Extensions;
@@ -26,8 +26,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniCrewRole, IWikiDiscoverable, IDoomable
 {
     public static readonly Color WorkhorseColor = new Color32(0x92, 0xD4, 0xDA, 255);
-
-    private static string ColoredName => $"{WorkhorseColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Workhorse")}</color>";
+    private static string ColoredName => $"{WorkhorseRole.WorkhorseColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Workhorse")}</color>";
 
     public bool IsPowerCrew => OptionGroupSingleton<WorkhorseOptions>.Instance.ContinuesGame;
 
@@ -35,7 +34,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.LongDescription");
-    public Color RoleColor => WorkhorseColor;
+    public Color RoleColor => WorkhorseRole.WorkhorseColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -99,13 +98,13 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     {
         if (Player.AmOwner)
         {
-            Coroutines.Start(MiscUtils.CoFlash(WorkhorseColor, alpha: 0.5f));
+            Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
             ShowNotification(MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Notification.SecondList"));
         }
         else if (OptionGroupSingleton<WorkhorseOptions>.Instance.NotifyEvilsOnFirstList &&
                  IsRevealTarget(PlayerControl.LocalPlayer))
         {
-            Coroutines.Start(MiscUtils.CoFlash(WorkhorseColor, alpha: 0.5f));
+            Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
             ShowNotification(MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Notification.FirstListFinished").Replace("<role>", ColoredName));
         }
     }
@@ -121,7 +120,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
         }
 
         var remaining = SecondListTaskIds.Count(id => Player.Data?.FindTaskById(id)?.Complete != true);
-        if (remaining > (int)OptionGroupSingleton<WorkhorseOptions>.Instance.ExtraTasksLeftWhenRevealed.Value)
+        if (remaining > (int)OptionGroupSingleton<WorkhorseOptions>.Instance.ExtraTasksLeftWhenRevealed)
         {
             return;
         }
@@ -158,11 +157,11 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     {
         Player.AddModifier<WorkhorseRevealModifier>();
         PlayerNameColor.Set(Player);
-        Coroutines.Start(MiscUtils.CoFlash(WorkhorseColor, alpha: 0.5f));
+        Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
 
         if (!IsAlliedWithEvils)
         {
-            RevealArrow = MiscUtils.CreateArrow(Player.transform, WorkhorseColor);
+            RevealArrow = MiscUtils.CreateArrow(Player.transform, WorkhorseRole.WorkhorseColor);
         }
 
         ShowNotification(IsEvilTarget(PlayerControl.LocalPlayer)
@@ -172,7 +171,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
 
     private void RevealOpponents()
     {
-        Coroutines.Start(MiscUtils.CoFlash(WorkhorseColor, alpha: 0.5f));
+        Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
 
         if (IsAlliedWithEvils)
         {
@@ -274,9 +273,9 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
             .Select(x => x!.TaskType)
             .ToHashSet();
 
-        ids.AddRange(PickTasks(ship.CommonTasks, (int)options.ExtraCommonTasks.Value, usedTypes));
-        ids.AddRange(PickTasks(ship.ShortTasks, (int)options.ExtraShortTasks.Value, usedTypes));
-        ids.AddRange(PickTasks(ship.LongTasks, (int)options.ExtraLongTasks.Value, usedTypes));
+        ids.AddRange(PickTasks(ship.CommonTasks, (int)options.ExtraCommonTasks, usedTypes));
+        ids.AddRange(PickTasks(ship.ShortTasks, (int)options.ExtraShortTasks, usedTypes));
+        ids.AddRange(PickTasks(ship.LongTasks, (int)options.ExtraLongTasks, usedTypes));
 
         return ids;
     }

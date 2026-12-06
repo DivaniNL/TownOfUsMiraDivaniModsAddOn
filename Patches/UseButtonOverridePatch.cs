@@ -209,7 +209,7 @@ public static class UseButtonOverridePatch
 
         if (portalCooldown > 0f)
         {
-            var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+            var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
             useButton.SetCoolDown(portalCooldown, maxCooldown);
         }
         else

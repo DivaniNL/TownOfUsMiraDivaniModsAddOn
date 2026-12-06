@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Crewmate.CrewmateProtective;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Crewmate.CrewmateProtective;
 
 public enum DomesmithVisibility
 {
@@ -14,31 +15,32 @@ public enum DomesmithVisibility
     Everyone,
 }
 
-public class DomesmithOptions : AbstractRoleOptionGroup<DomesmithRole>
+public sealed class DomesmithOptions : AbstractOptionGroup<DomesmithRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Domesmith", "Domesmith");
 
-    public ModdedNumberOption Charges { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Domesmith.Charges"), 2f, 1f, 5f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.Charges", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float Charges { get; set; } = 2f;
 
-    public ModdedNumberOption UsesPerTasks { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Domesmith.UsesPerTasks"), 3f, 0f, 15f, 1f, "Off", "#",
-        MiraNumberSuffixes.None, "0");
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.UsesPerTasks", 0f, 15f, 1f, "0", "Off", MiraNumberSuffixes.None)]
+    public float UsesPerTasks { get; set; } = 3f;
 
-    public ModdedNumberOption DomeSize { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Domesmith.DomeSize"), 0.25f, 0.05f, 1f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00");
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.DomeSize", 0.05f, 1f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
+    public float DomeSize { get; set; } = 0.25f;
 
-    public ModdedNumberOption PlaceDomeCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Domesmith.PlaceDomeCooldown"), 25f, 5f, 60f, 5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.PlaceDomeCooldown", 5f, 60f, 5f, MiraNumberSuffixes.Seconds)]
+    public float PlaceDomeCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption PlaceDomeDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Domesmith.PlaceDomeDuration"), 3f, 0f, 10f, 0.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.PlaceDomeDuration", 0f, 10f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float PlaceDomeDuration { get; set; } = 3f;
 
-    public ModdedNumberOption ActiveSeconds { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Domesmith.ActiveSeconds"), 10f, 2f, 30f, 2f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.ActiveSeconds", 2f, 30f, 2f, MiraNumberSuffixes.Seconds)]
+    public float ActiveSeconds { get; set; } = 10f;
 
-    public ModdedToggleOption AllowCrewmateKillsInDome { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Domesmith.AllowCrewmateKillsInDome"), false);
+    [ModdedToggleOption("DivaniMods.Options.Domesmith.AllowCrewmateKillsInDome")]
+    public bool AllowCrewmateKillsInDome { get; set; }
 
-    public ModdedEnumOption<DomesmithVisibility> SeenBy { get; } = new(
+    public ModdedEnumOption<DomesmithVisibility> SeenBy { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Domesmith.SeenBy"),
         DomesmithVisibility.Domesmith);
 }

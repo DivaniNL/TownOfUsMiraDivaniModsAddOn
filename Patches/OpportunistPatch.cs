@@ -66,7 +66,7 @@ public static class OpportunistPatch
         evt.Cancel();
 
         if (opp.WildcardUsed || opp.WildcardActiveThisMeeting ||
-            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard.Value)
+            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard)
         {
             return;
         }
@@ -152,7 +152,7 @@ public static class OpportunistPatch
                 votesAdded += CountVotesOnTarget(KnightedEvents.ExtraKnightVotes, oppId, oppTarget);
             }
 
-            var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting.Value;
+            var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
             votesAdded = System.Math.Min(votesAdded, maxPerMeeting);
 
             if (votesAdded == 0)
@@ -325,7 +325,7 @@ public static class OpportunistPatch
             return;
         }
 
-        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
+        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
 
         foreach (var opp in OpportunistRole.ActiveOpportunists.Values)
         {

@@ -1,49 +1,52 @@
+using System.Globalization;
 using BepInEx;
 using BepInEx.Configuration;
-using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
+using MiraAPI;
 using MiraAPI.PluginLoading;
+using MiraAPI.Translation;
 using Reactor;
 using Reactor.Networking;
 using Reactor.Networking.Attributes;
+using Reactor.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Modules.Localization;
 using DivaniMods.Patches;
 using DivaniMods.Patches.WinConditions;
-using DivaniMods.Utilities;
 using MiraAPI.Roles;
 using TownOfUs.Patches;
+using DivaniMods.Utilities;
 
 namespace DivaniMods;
 
-[BepInPlugin(Id, "Divani Mods", Version)]
+[BepInAutoPlugin("com.divani.mods", "Divani Mods", "2.0.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency(ReactorPlugin.Id)]
-[BepInDependency("mira.api")]
-[BepInDependency("auavengers.tou.mira", BepInDependency.DependencyFlags.SoftDependency)]
-[BepInDependency(
-    "com.edgetel.perfectcomms",
-    BepInDependency.DependencyFlags.SoftDependency)]
+[BepInDependency(MiraApiPlugin.Id)]
+[BepInDependency(TownOfUsPlugin.Id)]
+[BepInDependency("com.edgetel.perfectcomms", BepInDependency.DependencyFlags.SoftDependency)]
 [ReactorModFlags(ModFlags.RequireOnAllClients)]
-public class DivaniPlugin : BasePlugin, IMiraPlugin
+public partial class DivaniModsPlugin : BasePlugin, IMiraPlugin
 {
-    public string GetAbbreviatedModName() =>
-        $"<b><color={DivaniCreditsColorPatch.CreditsColor}>DM</color></b>";
+    public static DivaniModsPlugin Instance { get; private set; } = null!;
 
-    public const string Id = "com.divani.mods";
-    public const string Version = "1.4.2";
-    public static DivaniPlugin Instance { get; private set; } = null!;
-    public new ManualLogSource Log => base.Log;
+    public static CultureInfo Culture => TownOfUs.TownOfUsPlugin.Culture;
 
-    public Harmony Harmony { get; } = new(Id);
+    public static bool IsDevBuild => false;
+
     public string OptionsTitleText => "Divani Mods";
 
     public ConfigFile GetConfigFile() => Config;
 
+    public Harmony Harmony { get; } = new(Id);
+
     public override void Load()
     {
         Instance = this;
+        ReactorCredits.Register("Divani Mods", Version, IsDevBuild, ReactorCredits.AlwaysShow);
+        DivaniLocale.Register();
+
         Harmony.PatchAll();
         FragileTownOfUsButtonPatch.Initialize(Harmony);
         NullifiedPatch.Initialize(Harmony);
@@ -51,15 +54,14 @@ public class DivaniPlugin : BasePlugin, IMiraPlugin
         DutchMemeSoundpackPatch.Register(Harmony);
         VersionDisplay.Register();
         DivaniModAnnouncementPatch.EnsureLoaded();
-        DivaniLocale.Register();
-        // DivaniWikiTermsPatch.RegisterLocale();
+
         WinConditionRegistry.Register(new BetrayerWinCondition());
         WinConditionRegistry.Register(new ThiefQuotaDrawWinCondition());
         WinConditionRegistry.Register(new InnocentLoverWinCondition());
-        Log.LogInfo($"Divani Mods v{Version} loaded successfully!");
-        if (!IL2CPPChainloader.Instance.Plugins.ContainsKey(
-                "com.edgetel.perfectcomms"))
+
+        if (!IL2CPPChainloader.Instance.Plugins.ContainsKey("com.edgetel.perfectcomms"))
             return;
+
         PerfectCommsVoiceIntegration.Register();
     }
 }

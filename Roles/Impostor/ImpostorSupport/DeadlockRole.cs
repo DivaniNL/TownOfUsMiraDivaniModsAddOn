@@ -1,6 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
-using AmongUs.GameOptions;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;

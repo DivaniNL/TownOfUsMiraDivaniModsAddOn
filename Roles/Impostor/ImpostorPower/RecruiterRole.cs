@@ -1,5 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
 using AmongUs.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Patches.Stubs;
@@ -72,7 +71,7 @@ public sealed class RecruiterRole(IntPtr cppPtr)
     [HideFromIl2Cpp] public List<RoleBehaviour> ChosenRoles { get; } = [];
     [HideFromIl2Cpp] public RoleBehaviour? RandomRole { get; set; }
     [HideFromIl2Cpp] public RoleBehaviour? SelectedRole { get; set; }
-    
+
     private MeetingMenu? _meetingMenu;
     private byte _localSelectedId = 255;
 

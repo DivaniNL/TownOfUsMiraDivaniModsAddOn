@@ -13,7 +13,7 @@ using Reactor.Utilities.Extensions;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Crewmate.CrewmateSupport;
 using DivaniMods.Modules.Monster;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 using DivaniMods.Interfaces;
 using TownOfUs;
 using TownOfUs.Assets;
@@ -35,12 +35,11 @@ public sealed class TelecomRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
     public static readonly Color TelecomColor = new Color32(0x8E, 0xEF, 0xFF, 255);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Telecom", "Telecom");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.LongDescription");
-    public Color RoleColor => TelecomColor;
+    public Color RoleColor => TelecomRole.TelecomColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 
@@ -85,12 +84,12 @@ public sealed class TelecomRole(IntPtr cppPtr)
         {
             var transmittingText = MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.Transmitting")
                 .Replace("<player>", target.Data.PlayerName);
-            sb.AppendLine($"{RoleColor.ToTextColor()}<b>{transmittingText}</b></color>");
+            sb.AppendLine($"{TelecomRole.TelecomColor.ToTextColor()}<b>{transmittingText}</b></color>");
         }
         else
         {
-             sb.AppendLine($"{RoleColor.ToTextColor()}<b>{MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.NoActiveTransmission")}</b></color>");
-    }
+             sb.AppendLine($"{TelecomRole.TelecomColor.ToTextColor()}<b>{MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.NoActiveTransmission")}</b></color>");
+        }
 
         return sb;
     }
@@ -113,7 +112,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
                 DivaniAssets.TelecomTransmissionMeeting,
                 DivaniAssets.TelecomTransmissionMeeting,
                 IsExempt,
-                activeColor: TelecomColor,
+                activeColor: TelecomRole.TelecomColor,
                 disabledColor: Color.gray,
                 hoverColor: Color.white)
             {
@@ -336,7 +335,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
             return;
         }
 
-        var anonymous = OptionGroupSingleton<TelecomOptions>.Instance.Anonymous.Value;
+        var anonymous = OptionGroupSingleton<TelecomOptions>.Instance.Anonymous;
 
         var hideSender = anonymous && mod.AmTelecom && local != sender;
         var basePlayer = hideSender ? local.Data : sender.Data;
@@ -353,7 +352,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
 
         MiscUtils.AddTeamChat(
             basePlayer,
-            $"<color=#{TelecomColor.ToHtmlStringRGBA()}>{chatName}</color>",
+            $"<color=#{TelecomRole.TelecomColor.ToHtmlStringRGBA()}>{chatName}</color>",
             text, blackoutText: false, bubbleType: BubbleType.None, onLeft: !sender.AmOwner);
 
         chat.messageSound = originalSound;

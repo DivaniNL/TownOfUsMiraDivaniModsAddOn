@@ -7,7 +7,7 @@ namespace DivaniMods.Patches;
 public static class DivaniCreditsColorPatch
 {
     public const string CreditsColor = "#FF9B00";
-    private const string CreditsLabel = "Divani Mods " + DivaniPlugin.Version;
+    private static readonly string CreditsLabel = $"Divani Mods {DivaniModsPlugin.Version}";
 
     private static void Postfix(ref string? __result)
     {

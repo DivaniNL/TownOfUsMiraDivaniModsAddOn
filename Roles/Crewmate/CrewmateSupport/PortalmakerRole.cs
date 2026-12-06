@@ -1,10 +1,9 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
 using MiraAPI.GameOptions;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 using DivaniMods.Interfaces;
 using TownOfUs.Extensions;
 using TownOfUs.Modules.Wiki;

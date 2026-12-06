@@ -16,7 +16,7 @@ public sealed class UAVActiveModifier : BaseModifier
 
     public override void OnActivate()
     {
-        _activeUntil = Time.time + OptionGroupSingleton<UAVOptions>.Instance.UavDuration.Value;
+        _activeUntil = Time.time + OptionGroupSingleton<UAVOptions>.Instance.UavDuration;
     }
 
     public override void FixedUpdate()

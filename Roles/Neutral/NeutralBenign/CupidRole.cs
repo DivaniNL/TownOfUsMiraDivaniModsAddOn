@@ -16,7 +16,7 @@ using DivaniMods.Assets;
 using DivaniMods.Events.Neutral.NeutralBenign;
 using DivaniMods.Modifiers.Game.Alliance;
 using DivaniMods.Modifiers.Neutral.NeutralBenign;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralBenign;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Interfaces;
@@ -36,7 +36,6 @@ public sealed class CupidRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant, IUnlovable
 {
     public static readonly Color CupidColor = new Color32(222, 125, 127, 255);
-
     [HideFromIl2Cpp] public List<byte> ProvisionalTargets { get; } = new();
     public bool Finalized { get; set; }
     public PlayerControl? LoverOne { get; set; }
@@ -50,7 +49,7 @@ public sealed class CupidRole(IntPtr cppPtr)
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Cupid.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Cupid.LongDescription");
 
-    public Color RoleColor => CupidColor;
+    public Color RoleColor => CupidRole.CupidColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralBenign;
 
@@ -155,7 +154,7 @@ public sealed class CupidRole(IntPtr cppPtr)
             .Replace("<player2>", couple[1].Data.PlayerName);
 
         var notif = Helpers.CreateAndShowNotification(
-            $"<b>{CupidColor.ToTextColor()}{message}</color></b>",
+            $"<b>{CupidRole.CupidColor.ToTextColor()}{message}</color></b>",
             Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.CupidIcon.LoadAsset());
         notif.AdjustNotification();
     }
@@ -251,7 +250,7 @@ public sealed class CupidRole(IntPtr cppPtr)
 
         if (!Finalized)
         {
-            stringB.Append($"\n<b>{CupidColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Cupid.Tab.ProvisionalLovers")}</color></b>");
+            stringB.Append($"\n<b>{CupidRole.CupidColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Cupid.Tab.ProvisionalLovers")}</color></b>");
             foreach (var id in ProvisionalTargets)
             {
                 var plr = MiscUtils.PlayerById(id);
@@ -264,7 +263,7 @@ public sealed class CupidRole(IntPtr cppPtr)
         }
 
         var cupidKnowsRoles = OptionGroupSingleton<CupidOptions>.Instance.CupidKnowsLoverRoles;
-        stringB.Append($"\n<b>{CupidColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Cupid.Tab.Lovers")}</color></b>");
+        stringB.Append($"\n<b>{CupidRole.CupidColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Cupid.Tab.Lovers")}</color></b>");
         foreach (var lover in GetCurrentCouple())
         {
             if (lover == null)
@@ -342,7 +341,7 @@ public sealed class CupidRole(IntPtr cppPtr)
         var loverTwo = MiscUtils.PlayerById(loverTwoId);
         if (loverOne == null || loverTwo == null)
         {
-            DivaniPlugin.Instance.Log.LogError("Cupid RpcFinalizeLovers - lover missing");
+            DivaniModsPlugin.Instance.Log.LogError("Cupid RpcFinalizeLovers - lover missing");
             return;
         }
 
@@ -382,7 +381,7 @@ public sealed class CupidRole(IntPtr cppPtr)
                 .Replace("<player2>", loverTwo.Data.PlayerName);
 
             var notif = Helpers.CreateAndShowNotification(
-                $"<b>{CupidColor.ToTextColor()}{message}</color></b>",
+                $"<b>{CupidRole.CupidColor.ToTextColor()}{message}</color></b>",
                 Color.white,
                 new Vector3(0f, 1f, -20f),
                 spr: DivaniAssets.CupidIcon.LoadAsset());

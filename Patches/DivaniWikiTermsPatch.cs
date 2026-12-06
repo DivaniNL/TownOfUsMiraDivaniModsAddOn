@@ -45,11 +45,7 @@ public static class DivaniWikiTermsPatch
     //     english.TryAdd(TitleKey, "DivaniMods Symbols");
     //     english.TryAdd(DescKey,
     //         "These symbols are the custom symbols from DivaniMods. " +
-    //         $"\n• Infected players (Plague Doctor) are marked with <b>{PlagueDoctorRole.PlagueDoctorColor.ToTextColor()}µ</color></b> " +
-    //         $"\n• Taunted killers (Innocent) are marked with <b>{InnocentRole.InnocentColor.ToTextColor()}⊕</color></b>" +
     //         $"\n• Players marked by the Locator are shown with <b>{LocatorRole.LocatorColor.ToTextColor()}※</color></b>" +
-    //         $"\n• Provisional lovers (Cupid) are marked with <b>{CupidRole.CupidColor.ToTextColor()}♡</color></b>" +
-    //         $"\n• Lovers (Cupid) are marked with <b>{CupidRole.CupidColor.ToTextColor()}♥</color></b>"
     //     );
     // }
 }

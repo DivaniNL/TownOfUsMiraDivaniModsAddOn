@@ -39,7 +39,7 @@ public static class CupidLoverReviveEvents
     [RegisterEvent]
     public static void OnPlayerRevive(PlayerReviveEvent evt)
     {
-        if (!OptionGroupSingleton<CupidOptions>.Instance.CupidRevivedOnLoversRevive.Value ||
+        if (!OptionGroupSingleton<CupidOptions>.Instance.CupidRevivedOnLoversRevive ||
             !OptionGroupSingleton<LoversOptions>.Instance.BothLoversDie)
         {
             return;

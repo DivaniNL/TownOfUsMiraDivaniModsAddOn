@@ -9,7 +9,7 @@ using MiraAPI.Roles;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
@@ -28,13 +28,12 @@ public sealed class ThiefRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
     public static readonly Color ThiefColor = new Color(0.5f, 0.3f, 0.1f);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Thief", "Thief");
     public string LocaleKey => "Thief";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.LongDescription");
-    public Color RoleColor => ThiefColor;
+    public Color RoleColor => ThiefRole.ThiefColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -76,7 +75,7 @@ public sealed class ThiefRole(IntPtr cppPtr)
         OptionsScreenshot = DivaniAssets.ThiefBanner,
         IntroSound = DivaniAssets.ThiefIntroSound,
         MaxRoleCount = 1,
-        CanUseVent = OptionGroupSingleton<ThiefOptions>.Instance.CanVent.Value,
+        CanUseVent = OptionGroupSingleton<ThiefOptions>.Instance.CanVent,
         GhostRole = (RoleTypes)RoleId.Get<NeutralGhostRole>(),
     };
 
@@ -97,10 +96,10 @@ public sealed class ThiefRole(IntPtr cppPtr)
         RoleBehaviourStubs.Initialize(this, targetPlayer);
         StolenModifierIds.Clear();
 
-        if (Player.AmOwner && OptionGroupSingleton<ThiefOptions>.Instance.CanVent.Value)
+        if (Player.AmOwner && OptionGroupSingleton<ThiefOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.ThiefVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(ThiefColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(ThiefRole.ThiefColor);
         }
     }
 
@@ -110,7 +109,7 @@ public sealed class ThiefRole(IntPtr cppPtr)
         StolenModifierIds.Clear();
         TouRoleUtils.ClearTaskHeader(Player);
 
-        if (Player.AmOwner && OptionGroupSingleton<ThiefOptions>.Instance.CanVent.Value)
+        if (Player.AmOwner && OptionGroupSingleton<ThiefOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = TouAssets.VentSprite.LoadAsset();
             HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(TownOfUsColors.Impostor);

@@ -15,13 +15,14 @@ using Reactor.Utilities.Extensions;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Crewmate.CrewmateSupport;
 using DivaniMods.Modifiers.Crewmate.CrewmateKilling;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 using DivaniMods.Interfaces;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
 using TownOfUs.Modules.Anims;
 
 using TownOfUs.Modules.Wiki;
+
 using TownOfUs.Options;
 using TownOfUs.Roles;
 using TownOfUs.Roles.Crewmate;
@@ -34,7 +35,6 @@ public sealed class MoleRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
     public static readonly Color MoleColor = new Color32(150, 255, 171, 255);
-
     [HideFromIl2Cpp] public List<Vent> Vents { get; set; } = [];
 
     // Vents queued by the Mole during a round, placed after the next meeting (owner-side only).
@@ -46,12 +46,11 @@ public sealed class MoleRole(IntPtr cppPtr)
     // Local-only: seconds left before the local player gets kicked out of the mole vent network.
     [HideFromIl2Cpp] public static float VentTimeLeft { get; set; }
 
-    
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mole", "Mole");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.LongDescription");
-    public Color RoleColor => MoleColor;
+    public Color RoleColor => MoleRole.MoleColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 
@@ -152,7 +151,7 @@ public sealed class MoleRole(IntPtr cppPtr)
             return true;
         }
 
-        return OptionGroupSingleton<MoleOptions>.Instance.VentUsage switch
+        return OptionGroupSingleton<MoleOptions>.Instance.VentUsage.Value switch
         {
             MoleVentUsage.Anyone => true,
             MoleVentUsage.Crewmates => player.IsCrewmate(),
@@ -320,7 +319,7 @@ public sealed class MoleRole(IntPtr cppPtr)
     public static void ClearAll()
     {
         VentRounds.Clear();
-        VentTimeLeft = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit.Value;
+        VentTimeLeft = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit;
 
         foreach (var mole in CustomRoleUtils.GetActiveRolesOfType<MoleRole>())
         {
@@ -347,7 +346,7 @@ public sealed class MoleRole(IntPtr cppPtr)
             $"\n<b><size=60%>{MiraLocaleManager.Get("DivaniMods.Role.Mole.Tab.Note")
                 .Replace("<text>", lifeText)}</size></b>");
 
-        var visText = opt.VentVisibility switch
+        var visText = opt.VentVisibility.Value switch
         {
             MoleVentVisibility.AfterUse =>
                 MiraLocaleManager.Get("DivaniMods.Role.Mole.Tab.Visibility.AfterUse"),

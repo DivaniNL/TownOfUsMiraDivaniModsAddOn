@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Crewmate.CrewmatePower;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 
 public enum EnergizeTiming
 {
@@ -26,75 +27,55 @@ public enum ShockShieldVisibility
     Teammates,
 }
 
-public class MageOptions : AbstractRoleOptionGroup<MageRole>
+public sealed class MageOptions : AbstractOptionGroup<MageRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Mage", "Mage");
 
-    public ModdedNumberOption SpellCooldown { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.SpellCooldown"), 25f, 10f, 90f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Mage.SpellCooldown", 10f, 90f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float SpellCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption MaxShockShieldUses { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.MaxShockShieldUses"), 3f, 0f, 15f, 1f, "∞", "∞", MiraNumberSuffixes.None, "0");
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxShockShieldUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
+    public float MaxShockShieldUses { get; set; } = 3f;
 
-    public ModdedNumberOption MaxEnergizeUses { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.MaxEnergizeUses"), 3f, 0f, 15f, 1f, "∞", "∞", MiraNumberSuffixes.None, "0");
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxEnergizeUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
+    public float MaxEnergizeUses { get; set; } = 3f;
 
-    public ModdedNumberOption MaxIllusionUses { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.MaxIllusionUses"), 3f, 0f, 15f, 1f, "∞", "∞", MiraNumberSuffixes.None, "0");
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxIllusionUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
+    public float MaxIllusionUses { get; set; } = 3f;
 
-    public ModdedNumberOption ShockShieldDuration { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldDuration"), 12.5f, 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Mage.ShockShieldDuration", 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float ShockShieldDuration { get; set; } = 12.5f;
 
-    public ModdedEnumOption<ShockShieldVisibility> ShockShieldVisibleTo { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo"), ShockShieldVisibility.MageAndTarget,
-            [
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo.Mage"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo.MageAndTarget"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo.Teammates")
-            ]
-        );
+    public ModdedEnumOption<ShockShieldVisibility> ShockShieldVisibleTo { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo"), ShockShieldVisibility.MageAndTarget);
 
-    public ModdedToggleOption MageNotifiedOnAttack { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.MageNotifiedOnAttack"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mage.MageNotifiedOnAttack")]
+    public bool MageNotifiedOnAttack { get; set; } = true;
 
-    public ModdedToggleOption ShockShieldReactsToInteractions { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldReactsToInteractions"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mage.ShockShieldReactsToInteractions")]
+    public bool ShockShieldReactsToInteractions { get; set; } = true;
 
-    public ModdedEnumOption<EnergizeTiming> EnergizeApplyTiming { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming"), EnergizeTiming.AfterMeeting, 
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming.AfterDelay"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming.AfterMeeting")
-        ]
-        );
+    public ModdedEnumOption<EnergizeTiming> EnergizeApplyTiming { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming"), EnergizeTiming.AfterMeeting);
 
-    public ModdedEnumOption<EnergizeNeutralBenignMode> EnergizeNeutralBenign { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign"), EnergizeNeutralBenignMode.Nerf, 
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign.Removed"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign.Added"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign.Ignored")
-        ]
-        );
+    public ModdedEnumOption<EnergizeNeutralBenignMode> EnergizeNeutralBenign { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign"), EnergizeNeutralBenignMode.Nerf);
 
-    public ModdedNumberOption EnergizeDelay { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeDelay"), 3f, 0f, 15f, 0.5f, MiraNumberSuffixes.Seconds)
-        {
-            Visible = () => OptionGroupSingleton<MageOptions>.Instance.EnergizeApplyTiming.Value == EnergizeTiming.AfterDelay,
-        };
+    [ModdedNumberOption("DivaniMods.Options.Mage.EnergizeDelay", 0f, 15f, 0.5f, MiraNumberSuffixes.Seconds)]
+    public float EnergizeDelay { get; set; } = 3f;
 
-    public ModdedNumberOption IllusionDuration { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.IllusionDuration"), 12.5f, 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Mage.IllusionDuration", 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float IllusionDuration { get; set; } = 12.5f;
 
-    public ModdedToggleOption IllusionTargetKnows { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.IllusionTargetKnows"), false);
+    [ModdedToggleOption("DivaniMods.Options.Mage.IllusionTargetKnows")]
+    public bool IllusionTargetKnows { get; set; }
 
-    public ModdedToggleOption CrewKillingSeesIllusioned { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.CrewKillingSeesIllusioned"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mage.CrewKillingSeesIllusioned")]
+    public bool CrewKillingSeesIllusioned { get; set; } = true;
 
-    public ModdedToggleOption NeutralEvilSeesIllusioned { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.NeutralEvilSeesIllusioned"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mage.NeutralEvilSeesIllusioned")]
+    public bool NeutralEvilSeesIllusioned { get; set; } = true;
 
-    public ModdedToggleOption NeutralBenignSeesIllusioned { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mage.NeutralBenignSeesIllusioned"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mage.NeutralBenignSeesIllusioned")]
+    public bool NeutralBenignSeesIllusioned { get; set; } = true;
 }

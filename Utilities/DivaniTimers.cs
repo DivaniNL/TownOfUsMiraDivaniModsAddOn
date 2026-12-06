@@ -121,7 +121,7 @@ public static class DivaniTimers
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"DivaniTimers.Set({id}): {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniTimers.Set({id}): {ex.Message}");
         }
     }
 
@@ -140,7 +140,7 @@ public static class DivaniTimers
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"DivaniTimers.Remove({id}): {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniTimers.Remove({id}): {ex.Message}");
         }
     }
 
@@ -160,7 +160,7 @@ public static class DivaniTimers
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"DivaniTimers.Clear: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniTimers.Clear: {ex.Message}");
         }
     }
 
@@ -216,7 +216,7 @@ public static class DivaniTimers
         catch (Exception ex)
         {
             ForgetReferences();
-            DivaniPlugin.Instance?.Log.LogWarning($"DivaniTimers.Tick: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniTimers.Tick: {ex.Message}");
         }
     }
     private static void ForgetReferences()

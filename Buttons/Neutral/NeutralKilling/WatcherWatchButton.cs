@@ -5,7 +5,7 @@ using MiraAPI.Utilities.Assets;
 using DivaniMods.Assets;
 using DivaniMods.Modules.Watcher;
 using DivaniMods.Networking.Neutral.NeutralKilling;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using TownOfUs.Buttons;
 using UnityEngine;
@@ -17,9 +17,9 @@ public sealed class WatcherWatchButton : TownOfUsButton, IDiseaseableButton
     public static WatcherWatchButton? Instance { get; private set; }
 
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Watcher.Ability.Watch");
-    public override float Cooldown => OptionGroupSingleton<WatcherOptions>.Instance.WatchCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<WatcherOptions>.Instance.WatchCooldown;
     public override float EffectDuration => 0f;
-    public override int MaxUses => (int)OptionGroupSingleton<WatcherOptions>.Instance.InitialWatchCharges.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<WatcherOptions>.Instance.InitialWatchCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.WatcherWatchButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override Color TextOutlineColor => WatcherRole.WatcherColor;
@@ -71,49 +71,27 @@ public sealed class WatcherWatchButton : TownOfUsButton, IDiseaseableButton
 
     public void AccrueKill()
     {
-        var per = (int)OptionGroupSingleton<WatcherOptions>.Instance.KillsPerExtraCharge.Value;
-        if (per <= 0)
+        var killsPerCharge = (int)OptionGroupSingleton<WatcherOptions>.Instance.KillsPerExtraCharge;
+        if (killsPerCharge <= 0)
         {
             return;
         }
 
         _killsTowardCharge++;
-        if (_killsTowardCharge >= per)
+        if (_killsTowardCharge >= killsPerCharge)
         {
             _killsTowardCharge = 0;
             AddCharges(1);
         }
     }
 
-    protected override void FixedUpdate(PlayerControl playerControl)
-    {
-        base.FixedUpdate(playerControl);
-
-        if (Button != null)
-        {
-            Button.buttonLabelText.text = WatcherLightSystem.IsActive ? MiraLocaleManager.Get("DivaniMods.Role.Watcher.Button.Watching") : Name;
-        }
-    }
-
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.Data == null || player.Data.IsDead)
-        {
-            return false;
-        }
-
-        if (WatcherLightSystem.IsActive)
-        {
-            return false;
-        }
-
-        if (!base.CanUse())
-        {
-            return false;
-        }
-
-        return Timer <= 0;
+        return player?.Data is { IsDead: false } &&
+               !WatcherLightSystem.IsActive &&
+               base.CanUse() &&
+               Timer <= 0f;
     }
 
     public override void ClickHandler()
@@ -124,7 +102,6 @@ public sealed class WatcherWatchButton : TownOfUsButton, IDiseaseableButton
         }
 
         OnClick();
-
         if (UsesLeft > 0)
         {
             ApplyUses(UsesLeft - 1);
@@ -139,13 +116,16 @@ public sealed class WatcherWatchButton : TownOfUsButton, IDiseaseableButton
             return;
         }
 
-        var opt = OptionGroupSingleton<WatcherOptions>.Instance;
-        var green = UnityEngine.Random.Range(
-            Mathf.Min(opt.GreenLightMinDuration.Value, opt.GreenLightMaxDuration.Value),
-            Mathf.Max(opt.GreenLightMinDuration.Value, opt.GreenLightMaxDuration.Value));
-
-        var loops = Mathf.Max(1, (int)opt.RedLightGreenLightLoops.Value);
-        WatcherRpc.RpcStartLights(player, green, opt.RedLightDuration.Value, opt.RedLightGracePeriod.Value, loops);
+        var options = OptionGroupSingleton<WatcherOptions>.Instance;
+        var greenDuration = UnityEngine.Random.Range(
+            Mathf.Min(options.GreenLightMinDuration, options.GreenLightMaxDuration),
+            Mathf.Max(options.GreenLightMinDuration, options.GreenLightMaxDuration));
+        var loops = Mathf.Max(1, (int)options.RedLightGreenLightLoops);
+        WatcherRpc.RpcStartLights(
+            player,
+            greenDuration,
+            options.RedLightDuration,
+            options.RedLightGracePeriod,
+            loops);
     }
-
 }

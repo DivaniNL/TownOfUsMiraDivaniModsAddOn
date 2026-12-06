@@ -5,19 +5,20 @@ using MiraAPI.Utilities;
 using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralEvil;
 using DivaniMods.Roles.Neutral.NeutralEvil;
+using DivaniMods.Assets;
 using TownOfUs.Buttons;
 using UnityEngine;
 
 namespace DivaniMods.Buttons.Neutral.NeutralEvil;
 
-public class InfectButton : TownOfUsTargetButton<PlayerControl>
+public sealed class InfectButton : TownOfUsTargetButton<PlayerControl>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.Ability.Infect");
-    public override float Cooldown => OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectCooldown;
     public override float EffectDuration => 0f;
-    public override int MaxUses => (int)OptionGroupSingleton<PlagueDoctorOptions>.Instance.MaxInfections.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<PlagueDoctorOptions>.Instance.MaxInfections;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.PlagueDoctorInfectButton;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
@@ -55,76 +56,55 @@ public class InfectButton : TownOfUsTargetButton<PlayerControl>
 
     public override bool IsTargetValid(PlayerControl? target)
     {
-        if (target == null) return false;
-        if (target.Data == null || target.Data.IsDead) return false;
-        if (target == PlayerControl.LocalPlayer) return false;
-
-        var plagueDoctor = PlayerControl.LocalPlayer?.Data?.Role as PlagueDoctorRole;
-        if (plagueDoctor == null) return false;
-
-        if (PlagueDoctorRole.IsPlagueDoctor(target))
+        if (target == null || target.Data == null || target.Data.IsDead || target.Data.Disconnected ||
+            target == PlayerControl.LocalPlayer)
         {
             return false;
         }
 
-        if (PlagueDoctorRole.IsInfected(target))
-        {
-            return false;
-        }
-
-        return true;
+        return target.Data.Role is not PlagueDoctorRole && !PlagueDoctorRole.IsInfected(target);
     }
 
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.Data == null || player.Data.IsDead) return false;
-
-        if (player.Data.Role is not PlagueDoctorRole) return false;
+        if (player?.Data?.Role is not PlagueDoctorRole || player.Data.IsDead ||
+            PlagueDoctorRole.NumInfectionsRemaining <= 0)
+        {
+            return false;
+        }
 
         SetUses(PlagueDoctorRole.NumInfectionsRemaining);
-
-        if (PlagueDoctorRole.NumInfectionsRemaining <= 0) return false;
-
         return base.CanUse();
     }
 
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Target == null) return;
-
-        if (player.Data?.Role is not PlagueDoctorRole) return;
-
-        if (PlagueDoctorRole.NumInfectionsRemaining <= 0)
+        var target = Target;
+        if (player?.Data?.Role is not PlagueDoctorRole || player.Data.IsDead || target == null ||
+            !IsTargetValid(target) || PlagueDoctorRole.NumInfectionsRemaining <= 0)
         {
             return;
         }
 
-        if (PlagueDoctorRole.IsInfected(Target))
-        {
-            return;
-        }
-
-        PlagueDoctorRole.InfectPlayer(Target);
+        PlagueDoctorRole.InfectPlayer(target);
         PlagueDoctorRole.NumInfectionsRemaining--;
-
         PlayInfectSound();
         ResetTarget();
     }
 
     private static void PlayInfectSound()
     {
-        if (!SoundManager.Instance) return;
-        try
+        if (!SoundManager.Instance)
         {
-            var clip = DivaniAssets.InfectSound.LoadAsset();
-            if (clip == null) return;
-            SoundManager.Instance.PlaySound(clip, false, 1f);
+            return;
         }
-        catch (System.Exception ex)
+
+        var clip = DivaniAssets.InfectSound.LoadAsset();
+        if (clip != null)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"PlagueDoctor: infect sfx failed: {ex.Message}");
+            SoundManager.Instance.PlaySound(clip, false, 1f);
         }
     }
 }

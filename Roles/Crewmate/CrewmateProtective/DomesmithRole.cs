@@ -1,17 +1,17 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
-using System.Collections.Generic;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
+using MiraAPI.Utilities.Assets;
 using DivaniMods.Assets;
+using DivaniMods.Buttons.Crewmate.CrewmateProtective;
 using DivaniMods.Interfaces;
+using DivaniMods.Options.Roles.Crewmate.CrewmateProtective;
 using TownOfUs.Extensions;
+using TownOfUs.Modifiers.Game;
 using TownOfUs.Modules.Wiki;
 using TownOfUs.Roles;
 using TownOfUs.Utilities;
 using UnityEngine;
-using MiraAPI.Modifiers;
-using TownOfUs.Modifiers.Game;
 
 namespace DivaniMods.Roles.Crewmate.CrewmateProtective;
 
@@ -19,7 +19,6 @@ public sealed class DomesmithRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
     public static readonly Color DomesmithColor = new Color32(0x0E, 0xAA, 0xC3, 255);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Domesmith", "Domesmith");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.MedDescription");
@@ -28,8 +27,8 @@ public sealed class DomesmithRole(IntPtr cppPtr)
         && PlayerControl.LocalPlayer.TryGetModifier<AllianceGameModifier>(out var allyMod) && !allyMod.GetsPunished
             ? MiraLocaleManager.Get("DivaniMods.Role.Domesmith.LongDescription.Evil")
             : MiraLocaleManager.Get("DivaniMods.Role.Domesmith.LongDescription");
-    
-    public Color RoleColor => DomesmithColor;
+
+    public Color RoleColor => DomesmithRole.DomesmithColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateProtective;
 
@@ -41,8 +40,7 @@ public sealed class DomesmithRole(IntPtr cppPtr)
     [
         new(MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Ability.PlaceDome"),
             MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Ability.PlaceDome.Description"),
-            DivaniAssets.DomesmithPlaceDomeButton
-        )
+            DivaniAssets.DomesmithPlaceDomeButton)
     ];
 
     public CustomRoleConfiguration Configuration => new(this)

@@ -1,30 +1,26 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralEvil;
-using MiraAPI.GameOptions.Attributes;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralEvil;
 
-public class OpportunistOptions : AbstractRoleOptionGroup<OpportunistRole>
+public sealed class OpportunistOptions : AbstractOptionGroup<OpportunistRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Opportunist", "Opportunist");
 
-    public ModdedNumberOption VotesNeeded { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Opportunist.VotesNeeded"), 15f, 2f, 20f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Opportunist.VotesNeeded", 2f, 20f, 1f, MiraNumberSuffixes.None)]
+    public float VotesNeeded { get; set; } = 15f;
 
-    public ModdedNumberOption MaxVotesPerMeeting { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Opportunist.MaxVotesPerMeeting"), 5f, 1f, 10f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Opportunist.MaxVotesPerMeeting", 1f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float MaxVotesPerMeeting { get; set; } = 5f;
 
-    public ModdedToggleOption CanUseWildcard { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Opportunist.CanUseWildcard"), false);
+    [ModdedToggleOption("DivaniMods.Options.Opportunist.CanUseWildcard")]
+    public bool CanUseWildcard { get; set; }
 
-    [ModdedEnumOption<NeutralEvilWinOutcome>("DivaniMods.Options.Opportunist.WinOutcome",
-        [
-            "DivaniMods.Options.Opportunist.WinOutcome.EndsGame",
-            "DivaniMods.Options.Opportunist.WinOutcome.KillOnePlayer",
-            "DivaniMods.Options.Opportunist.WinOutcome.Nothing"
-        ]
-    )]
-    public NeutralEvilWinOutcome WinOutcome { get; set; } = NeutralEvilWinOutcome.EndsGame;
+    public ModdedEnumOption<NeutralEvilWinOutcome> WinOutcome { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Opportunist.WinOutcome"),
+        NeutralEvilWinOutcome.EndsGame);
 }

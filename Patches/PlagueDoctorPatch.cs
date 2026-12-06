@@ -159,7 +159,7 @@ public static class PlagueDoctorPatch
 
     private static string BuildInfectionStatusText()
     {
-        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration.Value;
+        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration;
         StatusBuilder.Clear();
 
         if (PlagueDoctorRole.ImmunityTimer > 0f)

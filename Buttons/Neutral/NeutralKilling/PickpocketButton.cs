@@ -38,9 +38,9 @@ namespace DivaniMods.Buttons.Neutral.NeutralKilling;
 public class PickpocketButton : TownOfUsButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Thief.Ability.Pickpocket");
-    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.PickpocketCooldown.Value;
-    public override float EffectDuration => OptionGroupSingleton<ThiefOptions>.Instance.PickpocketDuration.Value;
-    public override int MaxUses => (int)OptionGroupSingleton<ThiefOptions>.Instance.MaxStolenModifiers.Value;
+    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.PickpocketCooldown;
+    public override float EffectDuration => OptionGroupSingleton<ThiefOptions>.Instance.PickpocketDuration;
+    public override int MaxUses => (int)OptionGroupSingleton<ThiefOptions>.Instance.MaxStolenModifiers;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.PickpocketButton;
     public float Distance => PlayerControl.LocalPlayer?.Data?.Role?.GetAbilityDistance() ?? 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
@@ -238,7 +238,7 @@ public class PickpocketButton : TownOfUsButton
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"[Thief] PerformSteal threw: {ex}");
+            DivaniModsPlugin.Instance.Log.LogError($"[Thief] PerformSteal threw: {ex}");
         }
         ResetTarget();
     }
@@ -336,7 +336,7 @@ public class PickpocketButton : TownOfUsButton
         if (modifier is ExcludedGameModifier)
             return true;
 
-        if (modifier is AllianceGameModifier && !OptionGroupSingleton<ThiefOptions>.Instance.CanStealAllianceModifiers.Value)
+        if (modifier is AllianceGameModifier && !OptionGroupSingleton<ThiefOptions>.Instance.CanStealAllianceModifiers)
             return true;
 
         if (modifier.GetType().Name.StartsWith("Test", StringComparison.OrdinalIgnoreCase))
@@ -662,7 +662,7 @@ public class PickpocketButton : TownOfUsButton
                 }
                 catch (Exception ex)
                 {
-                    DivaniPlugin.Instance.Log.LogError($"GetShieldSourcePlayer: Error getting {propName}: {ex.Message}");
+                    DivaniModsPlugin.Instance.Log.LogError($"GetShieldSourcePlayer: Error getting {propName}: {ex.Message}");
                 }
             }
         }
@@ -678,7 +678,7 @@ public class PickpocketButton : TownOfUsButton
         
         if (target == null)
         {
-            DivaniPlugin.Instance.Log.LogError("Thief RPC: Target not found!");
+            DivaniModsPlugin.Instance.Log.LogError("Thief RPC: Target not found!");
             return;
         }
         
@@ -687,7 +687,7 @@ public class PickpocketButton : TownOfUsButton
         
         if (modifier == null)
         {
-            DivaniPlugin.Instance.Log.LogError("Thief RPC: Modifier not found on target!");
+            DivaniModsPlugin.Instance.Log.LogError("Thief RPC: Modifier not found on target!");
             return;
         }
         
@@ -919,7 +919,7 @@ public class PickpocketButton : TownOfUsButton
 
         if (chosenId == 0)
         {
-            DivaniPlugin.Instance.Log.LogWarning("Thief: No new modifiers available!");
+            DivaniModsPlugin.Instance.Log.LogWarning("Thief: No new modifiers available!");
             if (thief == PlayerControl.LocalPlayer)
             {
                 MiraAPI.Utilities.Helpers.CreateAndShowNotification(

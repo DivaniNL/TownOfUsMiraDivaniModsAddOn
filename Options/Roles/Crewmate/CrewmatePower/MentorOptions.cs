@@ -1,41 +1,40 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Crewmate.CrewmatePower;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 
-public class MentorOptions : AbstractOptionGroup<MentorRole>
+public sealed class MentorOptions : AbstractOptionGroup<MentorRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Mentor", "Mentor");
 
-    public ModdedToggleOption CanTeachCrewKilling { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.CanTeachCrewKilling", "Can Teach To Be Crewmate Killing"), false);
-    public ModdedToggleOption CanTeachCrewPower { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.CanTeachCrewPower", "Can Teach To Be Crewmate Power"), false);
-    public ModdedToggleOption CanTeachCrewInves { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.CanTeachCrewInves", "Can Teach To Be Crewmate Investigative"), false);
-    public ModdedToggleOption NotifyTargetOnAttempt { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.NotifyTargetOnAttempt", "Target Is Notified On Failed Attempt"), false);
-    public ModdedToggleOption NotifyTargetOfRoleOnAttempt { get; } =
-        new("DivaniMods.Options.Mentor.NotifyEvilTargetOfRole", true)
-        {
-            Visible = () => OptionGroupSingleton<MentorOptions>.Instance.NotifyTargetOnAttempt
-        };
+    [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachCrewKilling")]
+    public bool CanTeachCrewKilling { get; set; }
 
-    public ModdedToggleOption CanTeachRoundOne { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.CanTeachRoundOne", "Can Teach In First Meeting"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachCrewPower")]
+    public bool CanTeachCrewPower { get; set; }
 
-    public ModdedNumberOption TasksNeededToTeachAgain { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mentor.TasksNeededToTeachAgain", "Tasks Needed To Teach Again"), 0f, 0f, 10f, 1f, MiraNumberSuffixes.None);
+    [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachCrewInves")]
+    public bool CanTeachCrewInves { get; set; }
 
-    public ModdedToggleOption CanTeachOnSamePlayerAgain { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Mentor.CanTeachOnSamePlayerAgain", "Can Teach The Same Player More Than Once"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mentor.NotifyTargetOnAttempt")]
+    public bool NotifyTargetOnAttempt { get; set; }
 
-    public ModdedNumberOption InsomniaRounds { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mentor.InsomniaRounds", "Rounds Needed To Teach Again"), 1f, 1f, 3f, 1f, MiraNumberSuffixes.None)
-        {
-            Visible = () => OptionGroupSingleton<MentorOptions>.Instance.CanTeachOnSamePlayerAgain
-        };
+    [ModdedToggleOption("DivaniMods.Options.Mentor.NotifyTargetOfRoleOnAttempt")]
+    public bool NotifyTargetOfRoleOnAttempt { get; set; } = true;
+
+    [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachRoundOne")]
+    public bool CanTeachRoundOne { get; set; } = true;
+
+    [ModdedNumberOption("DivaniMods.Options.Mentor.TasksNeededToTeachAgain", 0f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float TasksNeededToTeachAgain { get; set; }
+
+    [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachOnSamePlayerAgain")]
+    public bool CanTeachOnSamePlayerAgain { get; set; } = true;
+
+    [ModdedNumberOption("DivaniMods.Options.Mentor.InsomniaRounds", 1f, 3f, 1f, MiraNumberSuffixes.None)]
+    public float InsomniaRounds { get; set; } = 1f;
 }

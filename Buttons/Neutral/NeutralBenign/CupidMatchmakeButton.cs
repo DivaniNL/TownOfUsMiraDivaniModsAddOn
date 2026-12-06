@@ -3,7 +3,7 @@ using MiraAPI.Utilities;
 using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralBenign;
 using DivaniMods.Roles.Neutral.NeutralBenign;
 using TownOfUs;
 using TownOfUs.Buttons;
@@ -17,7 +17,7 @@ public sealed class CupidMatchmakeButton : TownOfUsRoleButton<CupidRole, PlayerC
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Cupid.Ability.Matchmake");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => CupidRole.CupidColor;
-    public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.MatchmakeCooldown.Value + MapCooldown, 5f, 120f);
+    public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.MatchmakeCooldown + MapCooldown, 5f, 120f);
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.CupidMatchmakeButton;
 
     public override bool Enabled(RoleBehaviour? role)
@@ -58,6 +58,7 @@ public sealed class CupidMatchmakeButton : TownOfUsRoleButton<CupidRole, PlayerC
         {
             return false;
         }
+
         return true;
     }
 }

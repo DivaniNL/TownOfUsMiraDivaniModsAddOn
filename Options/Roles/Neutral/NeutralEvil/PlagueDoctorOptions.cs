@@ -2,64 +2,49 @@ using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralEvil;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralEvil;
 
-public class PlagueDoctorOptions : AbstractRoleOptionGroup<PlagueDoctorRole>
+public sealed class PlagueDoctorOptions : AbstractOptionGroup<PlagueDoctorRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor", "Plague Doctor");
 
-    public ModdedNumberOption InfectCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.InfectCooldown"), 25f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float InfectCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption MaxInfections { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.MaxInfections"), 2f, 1f, 5f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.MaxInfections", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float MaxInfections { get; set; } = 2f;
 
-    public ModdedNumberOption InfectDistance { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.InfectDistance"), 1f, 0.4f, 2f, 0.2f, MiraNumberSuffixes.Multiplier);
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectDistance", 0.4f, 2f, 0.2f, MiraNumberSuffixes.Multiplier)]
+    public float InfectDistance { get; set; } = 1f;
 
-    public ModdedNumberOption InfectDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.InfectDuration"), 10f, 1f, 30f, 1f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectDuration", 1f, 30f, 1f, MiraNumberSuffixes.Seconds)]
+    public float InfectDuration { get; set; } = 10f;
 
-    public ModdedNumberOption ImmunityTime { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.ImmunityTime"), 10f, 0f, 30f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.ImmunityTime", 0f, 30f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float ImmunityTime { get; set; } = 10f;
 
     [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.CanVent")]
-    public bool CanVent { get; set; } = false;
+    public bool CanVent { get; set; }
 
     [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.TurnIntoAmne")]
     public bool TurnIntoAmne { get; set; } = true;
 
     [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.CanWinDead")]
-    public bool CanWinDead { get; set; } = false;
+    public bool CanWinDead { get; set; }
 
-    public ModdedToggleOption InfectKiller { get; } = new("DivaniMods.Options.PlagueDoctor.InfectKiller", false)
-    {
-        Visible = () => OptionGroupSingleton<PlagueDoctorOptions>.Instance.CanWinDead,
-    };
+    [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.InfectKiller")]
+    public bool InfectKiller { get; set; }
 
     [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.NotifyPlayersWhenInfectionClose")]
     public bool NotifyPlayersWhenInfectionClose { get; set; } = true;
 
-    public ModdedNumberOption NotifyWhenUninfectedLeft { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft"),
-        3,
-        1,
-        14,
-        1,
-        MiraNumberSuffixes.None)
-    {
-        Visible = () => OptionGroupSingleton<PlagueDoctorOptions>.Instance.NotifyPlayersWhenInfectionClose,
-    };
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft", 1, 14, 1, MiraNumberSuffixes.None)]
+    public float NotifyWhenUninfectedLeft { get; set; } = 3;
 
-    [ModdedEnumOption<NeutralEvilWinOutcome>("DivaniMods.Options.PlagueDoctor.WinOutcome",
-        [
-            "DivaniMods.Options.PlagueDoctor.WinOutcome.EndsGame",
-            "DivaniMods.Options.PlagueDoctor.WinOutcome.KillOnePlayer",
-            "DivaniMods.Options.PlagueDoctor.WinOutcome.Nothing"
-        ]
-    )]
-    public NeutralEvilWinOutcome WinOutcome { get; set; } = NeutralEvilWinOutcome.EndsGame;
+    public ModdedEnumOption<NeutralEvilWinOutcome> WinOutcome { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.WinOutcome"),
+        NeutralEvilWinOutcome.EndsGame);
 }

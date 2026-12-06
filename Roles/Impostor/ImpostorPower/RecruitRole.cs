@@ -1,5 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
 using AmongUs.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Patches.Hud;

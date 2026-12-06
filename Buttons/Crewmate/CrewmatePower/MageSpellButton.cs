@@ -13,6 +13,7 @@ using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Neutral;
 using TownOfUs.Utilities;
 using UnityEngine;
+using DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 
 namespace DivaniMods.Buttons.Crewmate.CrewmatePower;
 
@@ -24,11 +25,11 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => MageRole.MageColor;
     public override float Cooldown =>
-        System.Math.Clamp(OptionGroupSingleton<MageOptions>.Instance.SpellCooldown.Value + MapCooldown, 5f, 120f);
+        System.Math.Clamp(OptionGroupSingleton<MageOptions>.Instance.SpellCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => CurrentSpell switch
     {
-        MageSpell.ShockShield => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration.Value,
-        MageSpell.Illusion => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration.Value,
+        MageSpell.ShockShield => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration,
+        MageSpell.Illusion => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration,
         _ => 0f,
     };
     private string ActiveLabel => CurrentSpell switch

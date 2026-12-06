@@ -51,7 +51,7 @@ public sealed class DuelModifier(byte opponentId, bool isDuelist, Vector2 return
     private ArrowBehaviour? _arrow;
     private readonly HashSet<byte> _hidden = new();
 
-    private static float Speed => OptionGroupSingleton<DuelistOptions>.Instance.DuelSpeed.Value;
+    private static float Speed => OptionGroupSingleton<DuelistOptions>.Instance.DuelSpeed;
 
     public VisualAppearance GetVisualAppearance()
     {

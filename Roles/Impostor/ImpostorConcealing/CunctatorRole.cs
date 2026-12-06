@@ -5,7 +5,7 @@ using MiraAPI.Roles;
 using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Impostor.ImpostorConcealing;
 using TownOfUs.Modules.Wiki;
 using TownOfUs.Roles;
 using TownOfUs.Roles.Crewmate;
@@ -35,10 +35,10 @@ public sealed class CunctatorRole(IntPtr cppPtr)
 
     public string GetAdvancedDescription()
     {
-        var delay = OptionGroupSingleton<CunctatorOptions>.Instance?.BodyDelay?.Value;
-        var delayText = delay.HasValue
+        var delay = OptionGroupSingleton<CunctatorOptions>.Instance.BodyDelay;
+        var delayText = delay > 0f
             ? "\n\n" + MiraLocaleManager.Get("DivaniMods.Role.Cunctator.Advanced.BodyDelay")
-                .Replace("<seconds>", delay.Value.ToString("0"))
+                .Replace("<seconds>", delay.ToString("0"))
             : string.Empty;
 
         return RoleLongDescription + delayText + MiscUtils.AppendOptionsText(GetType());

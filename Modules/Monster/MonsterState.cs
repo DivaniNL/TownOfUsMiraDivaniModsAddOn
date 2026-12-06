@@ -298,7 +298,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (parasite on victim) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (parasite on victim) failed: {ex.Message}");
         }
 
         try
@@ -312,7 +312,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (puppeteer on victim) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (puppeteer on victim) failed: {ex.Message}");
         }
 
         try
@@ -322,7 +322,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim parasite) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim parasite) failed: {ex.Message}");
         }
 
         try
@@ -332,7 +332,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim puppeteer) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim puppeteer) failed: {ex.Message}");
         }
     }
 

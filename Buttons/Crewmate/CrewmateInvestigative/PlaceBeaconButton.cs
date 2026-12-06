@@ -1,32 +1,25 @@
-using MiraAPI.GameOptions;
-using MiraAPI.Hud;
-using MiraAPI.Utilities.Assets;
-using MiraAPI.Translation;
-using Reactor.Utilities;
-using DivaniMods.Assets;
-using DivaniMods.Options;
-using DivaniMods.Roles.Crewmate.CrewmateInvestigative;
 using System.Collections;
+using DivaniMods.Assets;
+using DivaniMods.Options.Roles.Crewmate.CrewmateInvestigative;
+using DivaniMods.Roles.Crewmate.CrewmateInvestigative;
 using TownOfUs.Buttons;
-using UnityEngine;
 
 namespace DivaniMods.Buttons.Crewmate.CrewmateInvestigative;
 
-public class PlaceBeaconButton : TownOfUsButton
+public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Ability.PlaceBeacon", "Place Beacon");
-    public override float Cooldown => OptionGroupSingleton<SentinelOptions>.Instance.PlaceBeaconCooldown.Value;
-    public override float EffectDuration => OptionGroupSingleton<SentinelOptions>.Instance.PlaceBeaconDuration.Value;
+    public override float Cooldown => OptionGroupSingleton<SentinelOptions>.Instance.PlaceBeaconCooldown;
+    public override float EffectDuration => OptionGroupSingleton<SentinelOptions>.Instance.PlaceBeaconDuration;
     public override int MaxUses => 0;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.SentinelPlaceBeaconButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-
     private static readonly Color SentinelColor = SentinelRole.SentinelColor;
-    public override Color TextOutlineColor => SentinelColor;
+    public override Color TextOutlineColor => SentinelRole.SentinelColor;
 
     public static PlaceBeaconButton? Instance { get; private set; }
-    
+
     private bool _isPlacing;
 
     public override bool Enabled(RoleBehaviour? role)
@@ -68,16 +61,14 @@ public class PlaceBeaconButton : TownOfUsButton
         if (MeetingHud.Instance || ExileController.Instance)
             return false;
 
-        // Disabled during comms sabotage
         if (PlayerTask.PlayerHasTaskOfType<IHudOverrideTask>(player))
             return false;
-        
+
         if (_isPlacing) return false;
 
-        int maxBeacons = (int)OptionGroupSingleton<SentinelOptions>.Instance.MaxBeacons.Value;
+        int maxBeacons = (int)OptionGroupSingleton<SentinelOptions>.Instance.MaxBeacons;
         if (BeaconManager.BeaconsPlaced >= maxBeacons) return false;
 
-        // Only usable when standing in a valid room
         var position = player.GetTruePosition();
         if (!BeaconManager.IsInRoom(position)) return false;
 
@@ -91,7 +82,7 @@ public class PlaceBeaconButton : TownOfUsButton
         var player = PlayerControl.LocalPlayer;
         if (player == null) return;
 
-        int maxBeacons = (int)OptionGroupSingleton<SentinelOptions>.Instance.MaxBeacons.Value;
+        int maxBeacons = (int)OptionGroupSingleton<SentinelOptions>.Instance.MaxBeacons;
         if (BeaconManager.BeaconsPlaced >= maxBeacons) return;
 
         var position = player.GetTruePosition();
@@ -105,24 +96,24 @@ public class PlaceBeaconButton : TownOfUsButton
     private IEnumerator PlaceBeaconCoroutine(PlayerControl player, Vector2 capturedPosition)
     {
         _isPlacing = true;
-        
-        var colorHex = ColorUtility.ToHtmlStringRGB(SentinelColor);
+
+        var colorHex = ColorUtility.ToHtmlStringRGB(SentinelRole.SentinelColor);
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
             $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Notification.PlacingBeacon")}</color></b>",
             Color.white,
             new Vector3(0f, 1f, -20f),
             spr: DivaniAssets.SentinelIcon.LoadAsset());
-        
+
         yield return new WaitForSeconds(EffectDuration);
-        
+
         if (player == null || player.Data == null || player.Data.IsDead)
         {
             _isPlacing = false;
             yield break;
         }
-        
+
         var roomName = BeaconManager.GetRoomName(capturedPosition) ?? MiraLocaleManager.Get("DivaniMods.Common.Unknown");
-        
+
         BeaconManager.RpcPlaceBeacon(player, capturedPosition.x, capturedPosition.y);
 
         int beaconNum = BeaconManager.BeaconsPlaced;
@@ -140,7 +131,6 @@ public class PlaceBeaconButton : TownOfUsButton
             new Vector3(0f, 1f, -20f),
             spr: DivaniAssets.SentinelIcon.LoadAsset());
 
-        
         _isPlacing = false;
     }
 }

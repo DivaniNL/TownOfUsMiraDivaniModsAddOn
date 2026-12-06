@@ -23,7 +23,7 @@ namespace DivaniMods.Modifiers.Crewmate.CrewmatePower;
 public sealed class ShockShieldModifier(PlayerControl mage) : TimedModifier
 {
     public override string ModifierName => MiraLocaleManager.Get("DivaniMods.Modifier.ShockShield", "Shock Shield"); // Not on UI but maybe in Freeplay
-    public override float Duration => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration.Value;
+    public override float Duration => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration;
     public override bool AutoStart => true;
     public override bool HideOnUi => true;
 

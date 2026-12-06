@@ -37,12 +37,12 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
     {
         CurrentSteps = [];
         var opts = OptionGroupSingleton<BloodyOptions>.Instance;
-        PrintSize = opts.FootprintSize.Value;
+        PrintSize = opts.FootprintSize;
         PrintInterval = opts.FootprintInterval;
         CheckDistance = (BloodyPrintMode)opts.FootprintMode.Value is BloodyPrintMode.Distance;
-        PrintDuration = opts.SingleFootprintFadeSeconds.Value;
+        PrintDuration = opts.SingleFootprintFadeSeconds;
         PrintOnVents = opts.ShowFootprintVent;
-        _effectEndsAt = Time.time + opts.KillerTrailDurationSeconds.Value;
+        _effectEndsAt = Time.time + opts.KillerTrailDurationSeconds;
         _lastPos = Player.transform.position;
         _footstepInterval = 0f;
     }

@@ -61,5 +61,9 @@ public enum DivaniRpcCalls : uint
     MonsterDigest = 256,
     RecruiterSetRecruited = 257,
     MentorSetLessonTarget = 258,
-    MentorLesson = 259
+    MentorLesson = 259,
+
+    DeathnoteNotePlayer = 300,
+    DeathnoteClearNotes = 301,
+    DeathnoteTriggerNotes = 302,
 }

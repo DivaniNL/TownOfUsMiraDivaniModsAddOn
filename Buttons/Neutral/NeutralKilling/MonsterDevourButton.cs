@@ -6,7 +6,7 @@ using TownOfUs.Buttons;
 using UnityEngine;
 using TownOfUs.Utilities;
 using MiraAPI.GameOptions;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using TownOfUs.Assets;
 using TownOfUs;
 using MiraAPI.LocalSettings;
@@ -59,41 +59,23 @@ public sealed class MonsterDevourButton : TownOfUsRoleButton<MonsterRole, Player
             var dist = Vector2.Distance(myPos, other.GetTruePosition());
             if (dist > Distance || dist >= closestDist) continue;
 
-            closestDist = dist;
             closest = other;
+            closestDist = dist;
         }
 
         return closest;
     }
 
-    public override void CreateButton(Transform parent)
-    {
-        base.CreateButton(parent);
-
-        if (Button == null) return;
-
-        Button.usesRemainingSprite.sprite = TouAssets.AbilityCounterPlayerSprite.LoadAsset();
-
-        TownOfUsColors.UseBasic = false;
-        if (TextOutlineColor != Color.clear)
-        {
-            SetTextOutline(TextOutlineColor);
-            Button.usesRemainingSprite.color = TextOutlineColor;
-        }
-
-        TownOfUsColors.UseBasic =
-            LocalSettingsTabSingleton<TouLocalTabPlayers>.Instance.UseCrewmateTeamColorToggle.Value;
-
-        PassiveComp = Button.GetComponent<PassiveButton>();
-    }
-
     public override bool IsTargetValid(PlayerControl? target)
     {
-        if (target == null || target.HasDied() || target.Data == null) return false;
-        if (target.Data.Disconnected || MonsterState.IsEaten(target.PlayerId)) return false;
+        if (target == null || target.HasDied() || target.Data == null ||
+            target.Data.Disconnected || MonsterState.IsEaten(target.PlayerId))
+        {
+            return false;
+        }
 
         var player = PlayerControl.LocalPlayer;
-        if (player != null && player.IsLover() &&
+        if (player?.IsLover() == true &&
             !OptionGroupSingleton<LoversOptions>.Instance.LoversKillEachOther &&
             target.IsLover())
         {
@@ -105,31 +87,26 @@ public sealed class MonsterDevourButton : TownOfUsRoleButton<MonsterRole, Player
 
     public override bool CanUse()
     {
-        if (!base.CanUse()) return false;
-
         var player = PlayerControl.LocalPlayer;
-        return player != null && MonsterState.HasRoomToEat(player.PlayerId) && Timer <= 0;
+        return base.CanUse() && player != null &&
+               MonsterState.HasRoomToEat(player.PlayerId) &&
+               Timer <= 0f;
     }
 
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Target == null) return;
-        
-        if (Target.HasModifier<FirstDeadShield>())
+        var target = Target;
+        if (player == null || target == null || !IsTargetValid(target) ||
+            target.HasModifier<FirstDeadShield>() || target.HasModifier<BaseShieldModifier>())
         {
             return;
         }
 
-        if (Target.HasModifier<BaseShieldModifier>())
-        {
-            return;
-        }
-
-        MonsterRole.RpcEat(player, Target.PlayerId);
+        MonsterRole.RpcEat(player, target.PlayerId);
         if (LimitedUses)
-            {
-                Button?.SetUsesRemaining(UsesLeft);
-            }
+        {
+            Button?.SetUsesRemaining(UsesLeft);
+        }
     }
 }

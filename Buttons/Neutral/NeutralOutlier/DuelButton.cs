@@ -3,16 +3,18 @@ using MiraAPI.Hud;
 using MiraAPI.Modifiers;
 using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
+using Reactor.Utilities.Extensions;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Neutral.NeutralOutlier;
 using DivaniMods.Modules.Duelist;
 using DivaniMods.Networking.Neutral.NeutralOutlier;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralOutlier;
 using DivaniMods.Roles.Neutral.NeutralOutlier;
 using TownOfUs.Buttons;
 using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Game.Alliance;
 using TownOfUs.Modifiers.Neutral;
+using TownOfUs.Modules.Components;
 using TownOfUs.Utilities;
 using UnityEngine;
 
@@ -21,7 +23,7 @@ namespace DivaniMods.Buttons.Neutral.NeutralOutlier;
 public sealed class DuelButton : TownOfUsRoleButton<DuelistRole>, IDiseaseableButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Duelist.Ability.Duel");
-    public override float Cooldown => OptionGroupSingleton<DuelistOptions>.Instance.DuelCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<DuelistOptions>.Instance.DuelCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DuelistDuelButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override Color TextOutlineColor => DuelistRole.DuelistColor;
@@ -59,20 +61,10 @@ public sealed class DuelButton : TownOfUsRoleButton<DuelistRole>, IDiseaseableBu
         }
         return HasAnyTarget(player) && Timer <= 0;
     }
+
     public void SetDiseasedTimer(float multiplier)
     {
         SetTimer(Cooldown * multiplier);
-    }
-    private static bool HasAnyTarget(PlayerControl me)
-    {
-        foreach (var p in PlayerControl.AllPlayerControls)
-        {
-            if (IsValidTarget(p, me))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     public override void ClickHandler()
@@ -83,11 +75,7 @@ public sealed class DuelButton : TownOfUsRoleButton<DuelistRole>, IDiseaseableBu
         }
 
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.HasModifier<GlitchHackedModifier>())
-        {
-            return;
-        }
-        if (Minigame.Instance != null)
+        if (player == null || player.HasModifier<GlitchHackedModifier>() || Minigame.Instance != null)
         {
             return;
         }
@@ -108,23 +96,28 @@ public sealed class DuelButton : TownOfUsRoleButton<DuelistRole>, IDiseaseableBu
             player.cosmetics.currentBodySprite.BodySprite.material;
 
         menu.Begin(
-            plr => IsValidTarget(plr, player),
-            plr =>
+            target => IsValidTarget(target, player),
+            target =>
             {
                 menu.ForceClose();
-
-                if (plr == null || !IsValidTarget(plr, player))
+                if (target == null || !IsValidTarget(target, player) ||
+                    !DuelManager.TryGetDuelDestinations(player, target, out var duelistDestination, out var targetDestination))
                 {
                     return;
                 }
 
-                if (!DuelManager.TryGetDuelDestinations(player, plr, out var duelistDest, out var targetDest))
-                {
-                    return;
-                }
-
-                DuelistRpc.RpcStartDuel(player, plr.PlayerId, duelistDest, targetDest,
-                    player.transform.position, plr.transform.position);
+                DuelistRpc.RpcStartDuel(
+                    player,
+                    target.PlayerId,
+                    duelistDestination,
+                    targetDestination,
+                    player.transform.position,
+                    target.transform.position);
             });
+    }
+
+    private static bool HasAnyTarget(PlayerControl player)
+    {
+        return PlayerControl.AllPlayerControls.ToArray().Any(x => IsValidTarget(x, player));
     }
 }

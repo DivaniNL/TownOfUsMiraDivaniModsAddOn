@@ -6,9 +6,11 @@ using MiraAPI.Translation;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Game.Alliance;
 using DivaniMods.Networking.Impostor.ImpostorKilling;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Impostor.ImpostorKilling;
 using DivaniMods.Roles.Impostor.ImpostorKilling;
 using TownOfUs.Buttons;
+using TownOfUs.Modules.Components;
+using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Neutral;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -18,16 +20,16 @@ namespace DivaniMods.Buttons.Impostor.ImpostorKilling;
 public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Mosquito.Ability.Sting");
-    public override float Cooldown => OptionGroupSingleton<MosquitoOptions>.Instance.StingCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<MosquitoOptions>.Instance.StingCooldown;
     public override float EffectDuration => 0f;
-    public override int MaxUses => (int)OptionGroupSingleton<MosquitoOptions>.Instance.StingCharges.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<MosquitoOptions>.Instance.StingCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.MosquitoStingButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override Color TextOutlineColor => TownOfUsColors.Impostor;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     public static MosquitoStingButton? Instance { get; private set; }
-    public static int ChargesPerKill => (int)OptionGroupSingleton<MosquitoOptions>.Instance.ChargesPerKill.Value;
+    public static int ChargesPerKill => (int)OptionGroupSingleton<MosquitoOptions>.Instance.ChargesPerKill;
 
     public int CurrentCharges => UsesLeft;
 
@@ -58,40 +60,42 @@ public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
     private static MosquitoTargetMode Mode =>
         (MosquitoTargetMode)OptionGroupSingleton<MosquitoOptions>.Instance.TargetMode.Value;
 
-    private static bool IsValidTarget(PlayerControl? plr, PlayerControl me) =>
-        plr != null && plr.Data != null && !plr.Data.Disconnected && !plr.HasDied()
-        && plr.PlayerId != me.PlayerId
-        && (!plr.IsImpostorAligned() || BetrayerRevealedModifier.AllowsImpostorTarget(me, plr));
+    private static bool IsValidTarget(PlayerControl? target, PlayerControl player) =>
+        target?.Data is { Disconnected: false, IsDead: false } &&
+        target.PlayerId != player.PlayerId &&
+        (!target.IsImpostorAligned() || BetrayerRevealedModifier.AllowsImpostorTarget(player, target));
 
     private static PlayerControl? GetFarthestTarget(PlayerControl player)
     {
-        PlayerControl? best = null;
-        var bestDistance = -1f;
-        var from = player.GetTruePosition();
+        PlayerControl? farthest = null;
+        var maxDistance = -1f;
+        var playerPosition = player.GetTruePosition();
 
-        foreach (var pc in PlayerControl.AllPlayerControls)
+        foreach (var candidate in PlayerControl.AllPlayerControls)
         {
-            if (!IsValidTarget(pc, player)) continue;
-
-            var distance = Vector2.Distance(from, pc.GetTruePosition());
-            if (distance > bestDistance)
+            if (!IsValidTarget(candidate, player))
             {
-                bestDistance = distance;
-                best = pc;
+                continue;
+            }
+
+            var distance = Vector2.Distance(playerPosition, candidate.GetTruePosition());
+            if (distance > maxDistance)
+            {
+                farthest = candidate;
+                maxDistance = distance;
             }
         }
 
-        return best;
+        return farthest;
     }
 
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.Data == null || player.Data.IsDead) return false;
-
-        if (!base.CanUse()) return false;
-
-        return GetFarthestTarget(player) != null && Timer <= 0;
+        return player?.Data is { IsDead: false } &&
+               base.CanUse() &&
+               GetFarthestTarget(player) != null &&
+               Timer <= 0f;
     }
 
     public override void ClickHandler()
@@ -124,33 +128,27 @@ public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
 
     protected override void OnClick()
     {
-        // Furthest mode — player-selection fires from the menu callback.
         var player = PlayerControl.LocalPlayer;
-        if (player == null) return;
-
-        var target = GetFarthestTarget(player);
-        if (target == null) return;
-
-        FireAndConsume(player, target);
+        var target = player == null ? null : GetFarthestTarget(player);
+        if (player != null && target != null)
+        {
+            FireAndConsume(player, target);
+        }
     }
 
     public void AddCharges(int amount)
     {
-        if (amount != 0)
+        if (amount > 0)
         {
             ApplyUses(UsesLeft + amount);
         }
     }
 
-    public void ResetCharges()
-    {
-        ApplyUses(MaxUses);
-    }
+    public void ResetCharges() => ApplyUses(MaxUses);
 
     private void FireAndConsume(PlayerControl shooter, PlayerControl target)
     {
         Fire(shooter, target);
-
         if (UsesLeft > 0)
         {
             ApplyUses(UsesLeft - 1);
@@ -159,16 +157,16 @@ public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
 
     private static void Fire(PlayerControl shooter, PlayerControl target)
     {
-        var aimbot = OptionGroupSingleton<MosquitoOptions>.Instance.AimbotMode.Value;
-        var dest = target.GetTruePosition();
-        MosquitoRpc.RpcSpawnMosquito(shooter, target.PlayerId, dest.x, dest.y, aimbot);
+        var aimbotMode = OptionGroupSingleton<MosquitoOptions>.Instance.AimbotMode;
+        var destination = target.GetTruePosition();
+        MosquitoRpc.RpcSpawnMosquito(shooter, target.PlayerId, destination.x, destination.y, aimbotMode);
 
-        // Sync with the kill button: launching a sting also puts the stab on cooldown.
         var killButton = CustomButtonSingleton<MosquitoKillButton>.Instance;
         if (killButton != null)
         {
             killButton.SetTimer(killButton.Cooldown);
         }
+
         shooter.SetKillTimer(killButton?.Cooldown ?? shooter.GetKillCooldown());
     }
 
@@ -181,17 +179,16 @@ public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
             player.cosmetics.currentBodySprite.BodySprite.material;
 
         menu.Begin(
-            plr => IsValidTarget(plr, player),
-            plr =>
+            target => IsValidTarget(target, player),
+            target =>
             {
                 menu.ForceClose();
-
-                if (plr == null || !IsValidTarget(plr, player))
+                if (target == null || !IsValidTarget(target, player))
                 {
                     return;
                 }
 
-                FireAndConsume(player, plr);
+                FireAndConsume(player, target);
                 Timer = Cooldown;
             });
     }

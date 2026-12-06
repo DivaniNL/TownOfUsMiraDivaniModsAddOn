@@ -1,5 +1,4 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
 using MiraAPI.Patches.Stubs;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
@@ -11,13 +10,12 @@ using UnityEngine;
 using TownOfUs.Extensions;
 using DivaniMods.Interfaces;
 
-
 namespace DivaniMods.Roles.Impostor.ImpostorKilling;
 
 public sealed class MosquitoRole(IntPtr cppPtr)
     : ImpostorRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-   public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mosquito", "Mosquito");
+    public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mosquito", "Mosquito");
     public string LocaleKey => "Mosquito";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mosquito.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Mosquito.MedDescription");

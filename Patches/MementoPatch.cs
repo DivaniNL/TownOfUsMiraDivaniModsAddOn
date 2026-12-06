@@ -50,7 +50,7 @@ public static class MementoPatch
             return;
         }
 
-        if (!OptionGroupSingleton<MementoOptions>.Instance.ShowIfEjected.Value && EjectedPlayers.Contains(pc.PlayerId))
+        if (!OptionGroupSingleton<MementoOptions>.Instance.ShowIfEjected && EjectedPlayers.Contains(pc.PlayerId))
         {
             return;
         }

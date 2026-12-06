@@ -1,31 +1,28 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Impostor.ImpostorPower;
 using TownOfUs.Extensions;
+using TownOfUs.Modules.Localization;
+using TownOfUs.Roles;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Impostor.ImpostorPower;
 
-public class RecruiterOptions : AbstractRoleOptionGroup<RecruiterRole>
+public sealed class RecruiterOptions : AbstractOptionGroup<RecruiterRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Recruiter", "Recruiter");
 
-    public ModdedToggleOption RecruitedBecomesAssassin { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitedBecomesAssassin"), true);
+    [ModdedToggleOption("DivaniMods.Options.Recruiter.RecruitedBecomesAssassin")]
+    public bool RecruitedBecomesAssassin { get; set; } = true;
 
-    public ModdedToggleOption RecruiterCanChangeRole { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruiterCanChangeRole"), true);
+    [ModdedToggleOption("DivaniMods.Options.Recruiter.RecruiterCanChangeRole")]
+    public bool RecruiterCanChangeRole { get; set; } = true;
 
-    public ModdedToggleOption RemoveExistingRoles { get; } =
-        new(MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RemoveExistingRoles"), true);
+    [ModdedToggleOption("DivaniMods.Options.Recruiter.RemoveExistingRoles")]
+    public bool RemoveExistingRoles { get; set; } = true;
 
-    public ModdedEnumOption<CacheRoleGuess> RecruitGuess { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess"),
-        CacheRoleGuess.ActiveRole,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess.OriginalRole"),
-            MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess.NewRole"),
-            MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess.OriginalOrNewRole")
-        ]
-        );
+    public ModdedEnumOption<CacheRoleGuess> RecruitGuess { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess"),
+        CacheRoleGuess.ActiveRole);
 }

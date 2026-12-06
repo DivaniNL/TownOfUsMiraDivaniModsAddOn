@@ -35,7 +35,7 @@ public static class DutchMemeSoundpackPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"DutchMemeSoundpack: Register failed: {ex}");
+            DivaniModsPlugin.Instance.Log.LogError($"DutchMemeSoundpack: Register failed: {ex}");
         }
     }
 
@@ -159,7 +159,7 @@ public static class DutchMemeSoundpackPatch
             if (SwapOnDoor(door, openClip, closeClip)) swapped++;
         }
 
-        DivaniPlugin.Instance.Log.LogInfo($"DutchMemeSoundpack: Begin swapped {swapped} doors (soundpack={useSoundpack}, recorded open={VanillaOpenClipIds.Count} close={VanillaCloseClipIds.Count})");
+        DivaniModsPlugin.Instance.Log.LogInfo($"DutchMemeSoundpack: Begin swapped {swapped} doors (soundpack={useSoundpack}, recorded open={VanillaOpenClipIds.Count} close={VanillaCloseClipIds.Count})");
     }
     private static bool SwapOnDoor(Component door, AudioClip? replaceOpen, AudioClip? replaceClose)
     {
@@ -191,7 +191,7 @@ public static class DutchMemeSoundpackPatch
             }
             catch (Exception ex)
             {
-                DivaniPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping property {prop.Name}: {ex.Message}");
+                DivaniModsPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping property {prop.Name}: {ex.Message}");
             }
         }
 
@@ -215,7 +215,7 @@ public static class DutchMemeSoundpackPatch
             }
             catch (Exception ex)
             {
-                DivaniPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping field {field.Name}: {ex.Message}");
+                DivaniModsPlugin.Instance?.Log.LogWarning($"DutchMemeSoundpack: failed swapping field {field.Name}: {ex.Message}");
             }
         }
 
@@ -278,7 +278,7 @@ public static class DutchMemeSoundpackPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"DutchMemeSoundpack: failed to boost clip '{src.name}': {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"DutchMemeSoundpack: failed to boost clip '{src.name}': {ex.Message}");
             return src;
         }
     }

@@ -2,10 +2,10 @@ using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralBenign;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralBenign;
 
 public enum CupidProtectShowOptions
 {
@@ -24,45 +24,27 @@ public enum CupidBecomeOptions
     CupidDies
 }
 
-public class CupidOptions : AbstractRoleOptionGroup<CupidRole>
+public sealed class CupidOptions : AbstractOptionGroup<CupidRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Cupid", "Cupid");
 
-    public ModdedNumberOption MatchmakeCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.MatchmakeCooldown"), 10f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Cupid.MatchmakeCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float MatchmakeCooldown { get; set; } = 10f;
 
-    public ModdedNumberOption ProtectCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ProtectCooldown"), 25f, 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Cupid.ProtectCooldown", 5f, 120f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float ProtectCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption ProtectDuration { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ProtectDuration"), 10f, 5f, 15f, 1f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Cupid.ProtectDuration", 5f, 15f, 1f, MiraNumberSuffixes.Seconds)]
+    public float ProtectDuration { get; set; } = 10f;
 
-    public ModdedEnumOption<CupidProtectShowOptions> ShowProtect { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect"), CupidProtectShowOptions.CupidAndLovers,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect.Cupid"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect.CupidAndLovers"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect.Everyone")
-        ]
-        );
+    public ModdedEnumOption<CupidProtectShowOptions> ShowProtect { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect"), CupidProtectShowOptions.CupidAndLovers);
 
-    public ModdedEnumOption<CupidBecomeOptions> OnLoverDeath { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath"), CupidBecomeOptions.Amnesiac,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.Crew"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.Amnesiac"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.Survivor"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.Mercenary"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.Jester"),
-            MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath.CupidDies")
-        ]
-        );
+    public ModdedEnumOption<CupidBecomeOptions> OnLoverDeath { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath"), CupidBecomeOptions.Amnesiac);
 
-    public ModdedToggleOption CupidRevivedOnLoversRevive { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.CupidRevivedOnLoversRevive"), false)
-    {
-        Visible = () => OptionGroupSingleton<CupidOptions>.Instance.OnLoverDeath.Value == CupidBecomeOptions.CupidDies,
-    };
+    [ModdedToggleOption("DivaniMods.Options.Cupid.CupidRevivedOnLoversRevive")]
+    public bool CupidRevivedOnLoversRevive { get; set; }
 
     [ModdedToggleOption("DivaniMods.Options.Cupid.LoversKnowCupid")]
     public bool LoversKnowCupid { get; set; } = true;
@@ -71,6 +53,5 @@ public class CupidOptions : AbstractRoleOptionGroup<CupidRole>
     public bool CupidKnowsLoverRoles { get; set; } = true;
 
     [ModdedToggleOption("DivaniMods.Options.Cupid.ProtectSeparately")]
-    public bool ProtectSeparately { get; set; } = false;
-
+    public bool ProtectSeparately { get; set; }
 }

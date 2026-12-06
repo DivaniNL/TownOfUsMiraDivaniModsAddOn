@@ -12,7 +12,7 @@ namespace DivaniMods.Buttons.Crewmate.CrewmateSupport;
 public class UsePortalButton : TownOfUsButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Portalmaker.Ability.UsePortal");
-    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
     public override float InitialCooldown => 0f;
     public override float EffectDuration => 0f;
     public override int MaxUses => 0;

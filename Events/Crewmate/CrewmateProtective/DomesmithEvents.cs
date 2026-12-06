@@ -10,8 +10,10 @@ using MiraAPI.Roles;
 using Reactor.Utilities;
 using DivaniMods.Buttons.Crewmate.CrewmateProtective;
 using DivaniMods.Modifiers.Game.Impostor.ImpostorPassive;
+using DivaniMods.Modules;
 using DivaniMods.Networking.Crewmate.CrewmateProtective;
 using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmateProtective;
 using DivaniMods.Patches;
 using DivaniMods.Roles.Crewmate.CrewmateProtective;
 using DivaniMods.Roles.Neutral.NeutralEvil;
@@ -37,7 +39,7 @@ public static class DomesmithEvents
 
         if (PlayerControl.LocalPlayer?.Data?.Role is DomesmithRole)
         {
-            var charges = (int)OptionGroupSingleton<DomesmithOptions>.Instance.Charges.Value;
+            var charges = (int)OptionGroupSingleton<DomesmithOptions>.Instance.Charges;
             var instance = PlaceDomeButton.Instance;
             instance?.ResetPlacing();
             instance?.SetUses(charges);
@@ -79,7 +81,7 @@ public static class DomesmithEvents
 
         var opt = OptionGroupSingleton<DomesmithOptions>.Instance;
         var btn = PlaceDomeButton.Instance;
-        if (btn != null && btn.LimitedUses && opt.UsesPerTasks.Value != 0 && opt.UsesPerTasks.Value <= ActiveTaskCount)
+        if (btn != null && btn.LimitedUses && opt.UsesPerTasks != 0 && opt.UsesPerTasks <= ActiveTaskCount)
         {
             ++btn.UsesLeft;
             btn.SetUses(btn.UsesLeft);

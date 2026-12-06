@@ -41,7 +41,7 @@ public static class BearTrapPatch
             return;
         }
 
-        var duration = OptionGroupSingleton<BearTrapOptions>.Instance.FreezeDuration.Value;
+        var duration = OptionGroupSingleton<BearTrapOptions>.Instance.FreezeDuration;
         var trap = new ActiveTrap(evt.Source.PlayerId, evt.Target.PlayerId, Time.time + duration);
         ActiveTraps[evt.Source.PlayerId] = trap;
 
@@ -195,7 +195,7 @@ public static class BearTrapPatch
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Bear Trap: activation sfx failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Bear Trap: activation sfx failed: {ex.Message}");
         }
     }
 

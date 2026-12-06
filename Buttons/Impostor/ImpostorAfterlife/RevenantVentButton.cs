@@ -21,7 +21,7 @@ public sealed class RevenantVentButton : TownOfUsRoleButton<RevenantRole, Vent>
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.VentLabel, "Vent");
     public override BaseKeybind Keybind => Keybinds.VentAction;
     public override Color TextOutlineColor => RevenantRole.RevenantColor;
-    public override float Cooldown => OptionGroupSingleton<SummonerOptions>.Instance.RevenantVentCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<SummonerOptions>.Instance.RevenantVentCooldown;
     public override LoadableAsset<Sprite> Sprite => TouAssets.VentSprite;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
     public override bool ShouldPauseInVent => false;
@@ -37,7 +37,7 @@ public sealed class RevenantVentButton : TownOfUsRoleButton<RevenantRole, Vent>
     private Image? _ventBar;
     private TextMeshProUGUI? _ventText;
 
-    private static float MaxVentTime => OptionGroupSingleton<SummonerOptions>.Instance.RevenantMaxVentTime.Value;
+    private static float MaxVentTime => OptionGroupSingleton<SummonerOptions>.Instance.RevenantMaxVentTime;
 
     public override Vent? GetTarget()
     {

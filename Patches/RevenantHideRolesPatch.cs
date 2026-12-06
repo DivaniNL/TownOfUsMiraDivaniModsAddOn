@@ -15,7 +15,7 @@ public static class RevenantHideRolesPatch
             return;
         }
 
-        if (OptionGroupSingleton<SummonerOptions>.Instance.RevenantSeesRoles.Value)
+        if (OptionGroupSingleton<SummonerOptions>.Instance.RevenantSeesRoles)
         {
             return;
         }

@@ -6,7 +6,8 @@ using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using DivaniMods.Assets;
 using DivaniMods.Networking.Crewmate.CrewmateProtective;
-using DivaniMods.Options;
+using DivaniMods.Modules;
+using DivaniMods.Options.Roles.Crewmate.CrewmateProtective;
 using DivaniMods.Roles.Crewmate.CrewmateProtective;
 using TownOfUs.Buttons;
 using TownOfUs.Modifiers;
@@ -15,13 +16,14 @@ using UnityEngine;
 
 namespace DivaniMods.Buttons.Crewmate.CrewmateProtective;
 
-public class PlaceDomeButton : TownOfUsButton
+public sealed class PlaceDomeButton : TownOfUsRoleButton<DomesmithRole>
 {
     private static string ActiveDomeLabel => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Button.DomeActive");
+
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Ability.PlaceDome");
-    public override float Cooldown => OptionGroupSingleton<DomesmithOptions>.Instance.PlaceDomeCooldown.Value;
-    public override float EffectDuration => OptionGroupSingleton<DomesmithOptions>.Instance.PlaceDomeDuration.Value;
-    public override int MaxUses => (int)OptionGroupSingleton<DomesmithOptions>.Instance.Charges.Value;
+    public override float Cooldown => OptionGroupSingleton<DomesmithOptions>.Instance.PlaceDomeCooldown;
+    public override float EffectDuration => OptionGroupSingleton<DomesmithOptions>.Instance.PlaceDomeDuration;
+    public override int MaxUses => (int)OptionGroupSingleton<DomesmithOptions>.Instance.Charges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DomesmithPlaceDomeButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
     public override Color TextOutlineColor => DomesmithRole.DomesmithColor;

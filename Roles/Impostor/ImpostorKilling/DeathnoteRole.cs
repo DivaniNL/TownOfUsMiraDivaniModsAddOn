@@ -1,15 +1,14 @@
 using Il2CppInterop.Runtime.Attributes;
-using System;
 using MiraAPI.Patches.Stubs;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
+using DivaniMods.Buttons.Impostor.ImpostorKilling;
 using TownOfUs.Modules.Wiki;
 using TownOfUs.Roles;
 using TownOfUs.Utilities;
 using UnityEngine;
 using TownOfUs.Extensions;
-
 
 namespace DivaniMods.Roles.Impostor.ImpostorKilling;
 

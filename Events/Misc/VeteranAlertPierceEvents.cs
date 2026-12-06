@@ -45,7 +45,7 @@ public static class VeteranAlertPierceEvents
 
         return source.Data?.Role switch
         {
-            FragRole => OptionGroupSingleton<FragOptions>.Instance.NegatesVeteranAlert.Value,
+            FragRole => OptionGroupSingleton<FragOptions>.Instance.NegatesVeteranAlert,
             WatcherRole => true,
             _ => false,
         };

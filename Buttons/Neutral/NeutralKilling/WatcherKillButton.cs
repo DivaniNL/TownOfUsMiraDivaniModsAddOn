@@ -5,7 +5,7 @@ using MiraAPI.Networking;
 using MiraAPI.Utilities.Assets;
 using DivaniMods.Assets;
 using DivaniMods.Modules.Watcher;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using TownOfUs.Buttons;
 using TownOfUs.Modifiers;
@@ -20,7 +20,7 @@ public sealed class WatcherKillButton : TownOfUsKillRoleButton<WatcherRole, Play
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.KillLabel, "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => WatcherRole.WatcherColor;
-    public override float Cooldown => OptionGroupSingleton<WatcherOptions>.Instance.KillCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<WatcherOptions>.Instance.KillCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.WatcherKillButton;
 
     public override bool ZeroIsInfinite { get; set; } = true;
@@ -32,7 +32,7 @@ public sealed class WatcherKillButton : TownOfUsKillRoleButton<WatcherRole, Play
 
     public override bool CanUse()
     {
-        if (OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown.Value
+        if (OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown
             && WatcherLightSystem.IsActive)
         {
             return false;
@@ -64,28 +64,34 @@ public sealed class WatcherKillButton : TownOfUsKillRoleButton<WatcherRole, Play
             return false;
         }
 
-        return base.IsTargetValid(target);
+        if (!OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown)
+        {
+            return base.IsTargetValid(target);
+        }
+
+        return base.IsTargetValid(target) && !WatcherLightSystem.IsPlayerWatched(target.PlayerId);
     }
 
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Target == null || !IsTargetValid(Target))
+        var target = Target;
+        if (player == null || target == null || !IsTargetValid(target))
         {
             return;
         }
 
         if (WatcherLightSystem.IsActive)
         {
-            WatcherLightSystem.RegisterManualKill(Target.PlayerId);
+            WatcherLightSystem.RegisterManualKill(target.PlayerId);
         }
 
-        player.RpcCustomMurder(Target);
+        player.RpcCustomMurder(target);
 
-        if (OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown.Value)
+        if (OptionGroupSingleton<WatcherOptions>.Instance.LinkWatchKillCooldown)
         {
-            var watch = CustomButtonSingleton<WatcherWatchButton>.Instance;
-            watch?.SetTimer(watch.Cooldown);
+            var watchButton = CustomButtonSingleton<WatcherWatchButton>.Instance;
+            watchButton?.SetTimer(watchButton.Cooldown);
         }
     }
 }

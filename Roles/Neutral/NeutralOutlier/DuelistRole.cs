@@ -9,7 +9,7 @@ using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Modules.Duelist;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralOutlier;
 using TownOfUs;
 using TownOfUs.Modules.Wiki;
 using TownOfUs.Options;
@@ -29,12 +29,11 @@ public sealed class DuelistRole(IntPtr cppPtr)
         IProgressTally
 {
     public static readonly Color DuelistColor = new Color32(244, 237, 90, 255);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Duelist", "Duelist");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.LongDescription");
-    public Color RoleColor => DuelistColor;
+    public Color RoleColor => DuelistRole.DuelistColor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralOutlier;
 
@@ -74,8 +73,8 @@ public sealed class DuelistRole(IntPtr cppPtr)
     public int DuelWins => DuelManager.GetWins(Player.PlayerId);
     public int DuelLosses => DuelManager.GetLosses(Player.PlayerId);
 
-    private static int WinsNeeded => (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsToWin.Value;
-    private static int LossesToDie => (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsLostToDie.Value;
+    private static int WinsNeeded => (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsToWin;
+    private static int LossesToDie => (int)OptionGroupSingleton<DuelistOptions>.Instance.DuelsLostToDie;
     private static DuelistWinType WinType => (DuelistWinType)OptionGroupSingleton<DuelistOptions>.Instance.WinType.Value;
 
     public bool HasMetWinGoal => DuelWins >= WinsNeeded;

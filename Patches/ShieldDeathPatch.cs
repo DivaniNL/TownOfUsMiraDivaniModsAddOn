@@ -69,7 +69,7 @@ public static class ShieldDeathPatch
                 }
                 catch (System.Exception ex)
                 {
-                    DivaniPlugin.Instance?.Log.LogWarning($"ShieldDeathPatch: failed reading {modType.Name}.{prop.Name}: {ex.Message}");
+                    DivaniModsPlugin.Instance?.Log.LogWarning($"ShieldDeathPatch: failed reading {modType.Name}.{prop.Name}: {ex.Message}");
                 }
             }
         }

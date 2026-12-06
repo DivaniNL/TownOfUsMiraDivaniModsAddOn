@@ -112,7 +112,7 @@ public static class MedicShieldStolenPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"MedicShieldStolenPatch: Rebuild failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogError($"MedicShieldStolenPatch: Rebuild failed: {ex.Message}");
         }
     }
 
@@ -186,7 +186,7 @@ public static class MedicShieldStolenPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"MedicShieldStolenPatch: RefreshRoleTab failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogError($"MedicShieldStolenPatch: RefreshRoleTab failed: {ex.Message}");
         }
     }
 }

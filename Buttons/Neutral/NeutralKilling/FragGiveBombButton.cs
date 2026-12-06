@@ -4,7 +4,7 @@ using MiraAPI.Utilities;
 using MiraAPI.Utilities.Assets;
 using MiraAPI.Translation;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Patches;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using TownOfUs.Buttons;
@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace DivaniMods.Buttons.Neutral.NeutralKilling;
 
-public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseaseableButton
+public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseaseableButton
 {
     private static bool _cooldownQueued;
     private static bool _bombCountdownOnButton;
@@ -21,12 +21,12 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
     public static FragGiveBombButton? Instance { get; private set; }
 
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Frag.Ability.GiveFrag");
-    public override float Cooldown => OptionGroupSingleton<FragOptions>.Instance.GiveBombCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<FragOptions>.Instance.GiveBombCooldown;
 
     public override float EffectDuration =>
         FragBombState.IsActive && !FragBombState.IsArmed
             ? Mathf.Max(FragBombState.ArmingDuration, 1f)
-            : Mathf.Max(OptionGroupSingleton<FragOptions>.Instance.BombTimer.Value, 1f);
+            : Mathf.Max(OptionGroupSingleton<FragOptions>.Instance.BombTimer, 1f);
     public override int MaxUses => 0;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.FragGiveButton;
     public override float Distance => 1.5f;
@@ -40,10 +40,12 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
         ApplyQueuedCooldown();
         return role is FragRole;
     }
+
     public void SetDiseasedTimer(float multiplier)
     {
         SetTimer(Cooldown * multiplier);
     }
+
     public override PlayerControl? GetTarget()
     {
         var localPlayer = PlayerControl.LocalPlayer;
@@ -52,39 +54,23 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
         return localPlayer.GetClosestPlayer(true, Distance, true);
     }
 
-    public override void SetOutline(bool active)
-    {
-        if (Target == null) return;
-        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(TownOfUsColors.Impostor));
-    }
-
-    public override bool IsTargetValid(PlayerControl? target)
-    {
-        if (target == null || target.Data == null || target.Data.IsDead || target.Data.Disconnected) return false;
-
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || target.PlayerId == localPlayer.PlayerId) return false;
-        if (localPlayer.Data?.Role is not FragRole) return false;
-        if (FragBombState.IsActive) return false;
-
-        return true;
-    }
-
     public override bool CanUse()
     {
         ApplyQueuedCooldown();
-
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || localPlayer.Data == null || localPlayer.Data.IsDead) return false;
-        if (localPlayer.Data.Role is not FragRole) return false;
-        if (FragBombState.IsActive) return false;
-
-        return base.CanUse() && Timer <= 0;
+        var player = PlayerControl.LocalPlayer;
+        return player?.Data is { IsDead: false } &&
+               player.Data.Role is FragRole &&
+               !FragBombState.IsActive &&
+               base.CanUse() &&
+               Timer <= 0f;
     }
 
     public override void ClickHandler()
     {
-        if (!CanUse()) return;
+        if (!CanUse())
+        {
+            return;
+        }
 
         OnClick();
         Button?.SetDisabled();
@@ -92,16 +78,25 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
 
     protected override void OnClick()
     {
-        var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null || Target == null) return;
-        if (!IsTargetValid(Target)) return;
+        var player = PlayerControl.LocalPlayer;
+        var target = Target;
+        if (player?.Data?.Role is not FragRole || player.Data.IsDead || target == null ||
+            !IsTargetValid(target))
+        {
+            return;
+        }
 
         var delay = UnityEngine.Random.Range(2f, 7f);
-        var duration = OptionGroupSingleton<FragOptions>.Instance.BombTimer.Value;
-
+        var duration = OptionGroupSingleton<FragOptions>.Instance.BombTimer;
         FragBombState.PlayGivePassSoundLocal();
-        FragBombButton.RpcPassBomb(localPlayer, Target.PlayerId, localPlayer.PlayerId, duration, delay);
+        FragBombButton.RpcPassBomb(player, target.PlayerId, player.PlayerId, duration, delay);
         ResetTarget();
+    }
+
+    public override void SetOutline(bool active)
+    {
+        if (Target == null) return;
+        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(FragRole.FragColor));
     }
 
     public static void StartCooldown()
@@ -113,7 +108,10 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
     public static void UpdateVisuals()
     {
         var instance = Instance;
-        if (instance?.Button == null) return;
+        if (instance?.Button == null)
+        {
+            return;
+        }
 
         if (MeetingHud.Instance || ExileController.Instance)
         {
@@ -123,51 +121,50 @@ public class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, IDiseasea
 
         ApplyQueuedCooldown();
 
-        var local = PlayerControl.LocalPlayer;
-        var isFrag = local?.Data?.Role is FragRole;
-        var showBombOnButton = FragBombState.IsActive && isFrag;
-
-        if (showBombOnButton)
+        var isFrag = PlayerControl.LocalPlayer?.Data?.Role is FragRole;
+        var showBombCountdown = FragBombState.IsActive && isFrag;
+        if (showBombCountdown)
         {
-            instance.OverrideName(
-                MiraLocaleManager.Get(
-                    FragBombState.IsArmed
-                        ? "DivaniMods.Role.Frag.Button.Armed"
-                        : "DivaniMods.Role.Frag.Button.Arming"));
+            instance.OverrideName(MiraLocaleManager.Get(
+                FragBombState.IsArmed
+                    ? "DivaniMods.Role.Frag.Button.Armed"
+                    : "DivaniMods.Role.Frag.Button.Arming"));
             _bombCountdownOnButton = true;
             _giveCooldownRunning = false;
             instance.TimerPaused = true;
             instance.EffectActive = true;
             instance.SetTimer(Mathf.Max(0f, FragBombState.GetSecondsUntilExplosionForDisplay()));
             instance.Button.buttonLabelText.color = Color.gray;
+            return;
         }
-        else
+
+        instance.OverrideName(instance.Name);
+        instance.TimerPaused = false;
+        instance.EffectActive = false;
+        if (_bombCountdownOnButton)
         {
-            instance.OverrideName("GIVE FRAG");
-            instance.TimerPaused = false;
-            instance.EffectActive = false;
-            if (_bombCountdownOnButton)
+            _bombCountdownOnButton = false;
+            if (!FragBombState.IsActive && !_cooldownQueued && !_giveCooldownRunning)
             {
-                _bombCountdownOnButton = false;
-                if (!FragBombState.IsActive && !_cooldownQueued && !_giveCooldownRunning)
-                {
-                    instance.SetTimer(0f);
-                }
+                instance.SetTimer(0f);
             }
-
-            if (_giveCooldownRunning && instance.Timer <= 0f)
-            {
-                _giveCooldownRunning = false;
-            }
-
-            instance.Button.buttonLabelText.color = Color.white;
         }
+
+        if (_giveCooldownRunning && instance.Timer <= 0f)
+        {
+            _giveCooldownRunning = false;
+        }
+
+        instance.Button.buttonLabelText.color = Color.white;
     }
 
     private static void ApplyQueuedCooldown()
     {
         var instance = Instance;
-        if (!_cooldownQueued || instance == null) return;
+        if (!_cooldownQueued || instance == null)
+        {
+            return;
+        }
 
         instance.Timer = instance.Cooldown;
         instance.Button?.SetDisabled();

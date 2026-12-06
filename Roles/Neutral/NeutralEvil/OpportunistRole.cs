@@ -9,7 +9,7 @@ using MiraAPI.Translation;
 using Reactor.Utilities.Extensions;
 using TMPro;
 using DivaniMods.Interfaces;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralEvil;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
@@ -53,7 +53,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.LongDescription");
-    public Color RoleColor => OpportunistColor;
+    public Color RoleColor => OpportunistRole.OpportunistColor;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.OpportunistIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
@@ -62,7 +62,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public string GetAdvancedDescription()
     {
-        var maxVotes = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting.Value;
+        var maxVotes = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
 
         return MiraLocaleManager.Get("DivaniMods.Role.Opportunist.AdvancedDescription")
             .Replace("<max>", maxVotes.ToString(TownOfUsPlugin.Culture))
@@ -101,9 +101,9 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public string GetVoteTally()
     {
-        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
+        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
         var capped = Math.Min(VotesCollected, needed);
-        return $"{RoleColor.ToTextColor()}({capped}/{needed})</color>";
+        return $"{OpportunistRole.OpportunistColor.ToTextColor()}({capped}/{needed})</color>";
     }
 
     public bool ProgressOnName(bool localDead, bool inMeeting, bool amOwner, out string progress)
@@ -124,7 +124,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     {
         get
         {
-            var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
+            var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
             var capped = Math.Min(VotesCollected, needed);
 
             return MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Progress.VotesCollected")
@@ -137,8 +137,8 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     public StringBuilder SetTabText()
     {
         var stringB = ITownOfUsRole.SetNewTabText(this);
-        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
-        var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting.Value;
+        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
+        var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
         var capped = Math.Min(VotesCollected, needed);
         var votesText = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Progress.VotesCollected")
             .Replace("<count>", capped.ToString(TownOfUsPlugin.Culture))
@@ -151,7 +151,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
         stringB.AppendLine($"<b>{maxVotesText}</b>");
 
-        if (OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard.Value)
+        if (OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard)
         {
             var wildcardText = WildcardUsed
                 ? MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Tab.WildcardUsed")
@@ -196,7 +196,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
         var meeting = MeetingHud.Instance;
         if (Player == null || !Player.AmOwner || meeting == null || WildcardUsed ||
-            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard.Value)
+            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard)
         {
             return;
         }

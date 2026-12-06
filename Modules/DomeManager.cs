@@ -1,14 +1,16 @@
 using System.Collections.Generic;
 using MiraAPI.GameOptions;
 using MiraAPI.Translation;
-using DivaniMods.Options;
+using DivaniMods.Assets;
+using DivaniMods.Buttons.Crewmate.CrewmateProtective;
+using DivaniMods.Options.Roles.Crewmate.CrewmateProtective;
 using DivaniMods.Roles.Crewmate.CrewmateProtective;
 using TownOfUs.Assets;
 using TownOfUs.Utilities;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace DivaniMods.Buttons.Crewmate.CrewmateProtective;
+namespace DivaniMods.Modules;
 
 public static class DomeManager
 {
@@ -33,7 +35,7 @@ public static class DomeManager
         }
 
         var opts = OptionGroupSingleton<DomesmithOptions>.Instance;
-        var diameter = opts.DomeSize.Value * ShipStatus.Instance.MaxLightRadius * 2f;
+        var diameter = opts.DomeSize * ShipStatus.Instance.MaxLightRadius * 2f;
 
         var pos = position;
         pos.z += 0.001f;
@@ -76,7 +78,7 @@ public static class DomeManager
             GameObject = go,
             BaseDiameter = diameter,
             SpawnedAt = now,
-            ExpiresAt = now + opts.ActiveSeconds.Value,
+            ExpiresAt = now + opts.ActiveSeconds,
         };
         _domes.Add(dome);
 

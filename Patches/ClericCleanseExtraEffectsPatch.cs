@@ -31,7 +31,7 @@ public static class ClericCleanseExtraEffectsPatch
 
     private static void TryDefuseFrag(PlayerControl target)
     {
-        if (!OptionGroupSingleton<FragOptions>.Instance.ClericCanDefuse.Value) return;
+        if (!OptionGroupSingleton<FragOptions>.Instance.ClericCanDefuse) return;
         if (!FragBombState.IsHolder(target.PlayerId)) return;
 
         var local = PlayerControl.LocalPlayer;

@@ -4,7 +4,7 @@ using MiraAPI.Modifiers;
 using MiraAPI.Networking;
 using MiraAPI.Utilities.Assets;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using DivaniMods.Patches;
 using DivaniMods.Roles.Neutral.NeutralKilling;
 using TownOfUs.Buttons;
@@ -20,7 +20,7 @@ public sealed class ThiefKillButton : TownOfUsKillRoleButton<ThiefRole, PlayerCo
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.KillLabel, "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override Color TextOutlineColor => ThiefRole.ThiefColor;
-    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.KillCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.KillCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ThiefKillButton;
 
     public override bool ZeroIsInfinite { get; set; } = true;
@@ -58,17 +58,17 @@ public sealed class ThiefKillButton : TownOfUsKillRoleButton<ThiefRole, PlayerCo
 
     protected override void OnClick()
     {
+        if (Target == null)
+        {
+            return;
+        }
+
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Target == null || !IsTargetValid(Target))
+        if (player == null)
         {
             return;
         }
 
-        if (!SniperNoTeleportKill.TryMurderWithoutTeleport(Target))
-        {
-            return;
-        }
-
-        player.RpcCustomMurder(Target);
+        player.RpcMurderPlayer(Target, true);
     }
 }

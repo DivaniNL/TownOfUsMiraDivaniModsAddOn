@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Crewmate.CrewmateSupport;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 
 public enum TelecomTargetSelectionOptions
 {
@@ -12,31 +13,19 @@ public enum TelecomTargetSelectionOptions
     Meeting
 }
 
-public class TelecomOptions : AbstractRoleOptionGroup<TelecomRole>
+public sealed class TelecomOptions : AbstractOptionGroup<TelecomRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Telecom", "Telecom");
 
-    public ModdedToggleOption Anonymous { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Telecom.Anonymous"), true);
+    [ModdedToggleOption("DivaniMods.Options.Telecom.Anonymous")]
+    public bool Anonymous { get; set; } = true;
 
-    public ModdedEnumOption<TelecomTargetSelectionOptions> TargetSelection { get; } = new(
-        "Target Selection", TelecomTargetSelectionOptions.MidRound,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Telecom.TargetSelection.MidRound"),
-            MiraLocaleManager.Get("DivaniMods.Options.Telecom.TargetSelection.Meeting")
-        ]
-        );
+    public ModdedEnumOption<TelecomTargetSelectionOptions> TargetSelection { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Telecom.TargetSelection"), TelecomTargetSelectionOptions.MidRound);
 
-    public ModdedNumberOption TransmissionDelay { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Telecom.TransmissionDelay"), 3f, 0f, 10f, 1f, MiraNumberSuffixes.Seconds)
-    {
-        Visible = () => OptionGroupSingleton<TelecomOptions>.Instance.TargetSelection.Value ==
-                        TelecomTargetSelectionOptions.MidRound,
-    };
+    [ModdedNumberOption("DivaniMods.Options.Telecom.TransmissionDelay", 0f, 10f, 1f, MiraNumberSuffixes.Seconds)]
+    public float TransmissionDelay { get; set; } = 3f;
 
-    public ModdedNumberOption TransmissionCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Telecom.TransmissionCooldown"), 25f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)
-    {
-        Visible = () => OptionGroupSingleton<TelecomOptions>.Instance.TargetSelection.Value ==
-                        TelecomTargetSelectionOptions.MidRound,
-    };
+    [ModdedNumberOption("DivaniMods.Options.Telecom.TransmissionCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float TransmissionCooldown { get; set; } = 25f;
 }

@@ -1,26 +1,28 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Impostor.ImpostorPower;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Impostor.ImpostorPower;
 
-public class SummonerOptions : AbstractRoleOptionGroup<SummonerRole>
+public sealed class SummonerOptions : AbstractOptionGroup<SummonerRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Summoner", "Summoner");
-    public ModdedNumberOption KillsRequiredForSummon { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Summoner.KillsRequiredForSummon"), 3f, 1f, 5f, 1f, MiraNumberSuffixes.None);
 
-    public ModdedNumberOption RevenantKillCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Summoner.RevenantKillCooldown"), 25f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Summoner.KillsRequiredForSummon", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float KillsRequiredForSummon { get; set; } = 3f;
 
-    public ModdedNumberOption RevenantVentCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Summoner.RevenantVentCooldown"), 20f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Summoner.RevenantKillCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float RevenantKillCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption RevenantMaxVentTime { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Summoner.RevenantMaxVentTime"), 10f, 2f, 30f, 1f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Summoner.RevenantVentCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float RevenantVentCooldown { get; set; } = 20f;
 
-    public ModdedToggleOption RevenantSeesRoles { get; set; } = new(MiraLocaleManager.Get("DivaniMods.Options.Summoner.RevenantSeesRoles"), false);
+    [ModdedNumberOption("DivaniMods.Options.Summoner.RevenantMaxVentTime", 2f, 30f, 1f, MiraNumberSuffixes.Seconds)]
+    public float RevenantMaxVentTime { get; set; } = 10f;
 
+    [ModdedToggleOption("DivaniMods.Options.Summoner.RevenantSeesRoles")]
+    public bool RevenantSeesRoles { get; set; }
 }

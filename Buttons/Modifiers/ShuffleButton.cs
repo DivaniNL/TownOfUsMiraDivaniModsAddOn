@@ -23,7 +23,7 @@ namespace DivaniMods.Buttons.Modifiers;
 
 public class ShuffleButton : TownOfUsButton
 {
-    private static ManualLogSource Log => DivaniPlugin.Instance.Log;
+    private static ManualLogSource Log => DivaniModsPlugin.Instance.Log;
 
     private const float MiniOffset = 0.2233912f * 0.75f;
     private const float TransformOffset = 0.3636f;
@@ -55,9 +55,9 @@ public class ShuffleButton : TownOfUsButton
     }
 
     public override string Name => MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle");
-    public override float Cooldown => OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleCooldown;
     public override float EffectDuration => 0f;
-    public override int MaxUses => (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ShuffleButton;
     public override Color TextOutlineColor => new Color32(0, 255, 30, 255);
     public override BaseKeybind Keybind => Keybinds.ModifierAction;
@@ -258,7 +258,7 @@ public class ShuffleButton : TownOfUsButton
             if (Minigame.Instance)
             {
                 try { Minigame.Instance.Close(); }
-                catch (System.Exception ex) { DivaniPlugin.Instance?.Log.LogWarning($"ShuffleButton: failed to close minigame: {ex.Message}"); }
+                catch (System.Exception ex) { DivaniModsPlugin.Instance?.Log.LogWarning($"ShuffleButton: failed to close minigame: {ex.Message}"); }
             }
             
             if (localPlayer.inVent)

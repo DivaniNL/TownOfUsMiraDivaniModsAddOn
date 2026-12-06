@@ -19,8 +19,8 @@ namespace DivaniMods.Buttons.Crewmate.CrewmateSupport;
 public class PlacePortalButton : TownOfUsButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Portalmaker.Ability.PlacePortal");
-    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.PlacePortalCooldown.Value;
-    public override float EffectDuration => OptionGroupSingleton<PortalmakerOptions>.Instance.PlacePortalDuration.Value;
+    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.PlacePortalCooldown;
+    public override float EffectDuration => OptionGroupSingleton<PortalmakerOptions>.Instance.PlacePortalDuration;
     public override int MaxUses => 2;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.PlacePortalButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
@@ -213,7 +213,7 @@ public class PlacePortalButton : TownOfUsButton
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Portalmaker: place sfx failed: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Portalmaker: place sfx failed: {ex.Message}");
         }
     }
 

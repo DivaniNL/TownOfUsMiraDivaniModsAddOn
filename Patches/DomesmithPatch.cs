@@ -1,5 +1,5 @@
 using HarmonyLib;
-using DivaniMods.Buttons.Crewmate.CrewmateProtective;
+using DivaniMods.Modules;
 
 namespace DivaniMods.Patches;
 

@@ -59,7 +59,7 @@ public static class MisvoteVotePatches
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning("MisvoteVotePatches.HandleVote failed: " + ex.Message);
+            DivaniModsPlugin.Instance.Log.LogWarning("MisvoteVotePatches.HandleVote failed: " + ex.Message);
         }
     }
 
@@ -107,7 +107,7 @@ public static class MisvoteVotePatches
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning("MisvoteVotePatches.ProcessVotes failed: " + ex.Message);
+            DivaniModsPlugin.Instance.Log.LogWarning("MisvoteVotePatches.ProcessVotes failed: " + ex.Message);
         }
     }
 
@@ -121,7 +121,7 @@ public static class MisvoteVotePatches
                 return;
             }
 
-            if (!OptionGroupSingleton<MisvoteOptions>.Instance.ProsecutorVotesRandom.Value)
+            if (!OptionGroupSingleton<MisvoteOptions>.Instance.ProsecutorVotesRandom)
             {
                 return;
             }
@@ -169,7 +169,7 @@ public static class MisvoteVotePatches
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning("MisvoteVotePatches.CheckEndVoting failed: " + ex.Message);
+            DivaniModsPlugin.Instance.Log.LogWarning("MisvoteVotePatches.CheckEndVoting failed: " + ex.Message);
         }
     }
 
