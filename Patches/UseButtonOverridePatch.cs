@@ -1,9 +1,12 @@
 using HarmonyLib;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
+using MiraAPI.LocalSettings;
+using MiraAPI.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Crewmate.CrewmateSupport;
 using DivaniMods.Options;
+using TownOfUs;
 using UnityEngine;
 
 namespace DivaniMods.Patches;
@@ -196,6 +199,8 @@ public static class UseButtonOverridePatch
         var portalCooldown = PortalCooldownRemaining();
 
         var enabled = portalCooldown <= 0f;
+        var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
+        var cooldownMax = portalCooldown > 0f ? maxCooldown : 1f;
 
         if (enabled)
         {
@@ -207,15 +212,12 @@ public static class UseButtonOverridePatch
             useButton.SetDisabled();
         }
 
-        if (portalCooldown > 0f)
-        {
-            var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
-            useButton.SetCoolDown(portalCooldown, maxCooldown);
-        }
-        else
-        {
-            useButton.SetCoolDown(0f, 1f);
-        }
+        useButton.SetCoolDown(portalCooldown, cooldownMax);
+        var cooldownFormat = LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value &&
+                             portalCooldown <= 10f
+            ? "0.0"
+            : "0";
+        useButton.SetCooldownFormat(portalCooldown, cooldownMax, cooldownFormat);
 
         if (useButton.graphic != null && sprite != null && useButton.graphic.sprite != sprite)
         {
