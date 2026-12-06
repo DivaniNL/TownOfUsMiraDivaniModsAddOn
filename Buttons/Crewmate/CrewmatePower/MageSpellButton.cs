@@ -7,7 +7,6 @@ using DivaniMods.Assets;
 using DivaniMods.Modifiers.Crewmate.CrewmatePower;
 using DivaniMods.Options;
 using DivaniMods.Roles.Crewmate.CrewmatePower;
-using TownOfUs;
 using TownOfUs.Buttons;
 using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Neutral;
@@ -76,9 +75,24 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
         };
     }
 
-    public bool CurrentSpellLimited => CurrentSpellUses() != -1 && CurrentSpellUses() != -2;
-    public string CurrentSpellText => CurrentSpellUses().ToString(TownOfUsPlugin.Culture);
+    public bool CurrentSpellLimited => CurrentSpellUses() >= 0;
     public bool CanUseSpell => !CurrentSpellLimited || CurrentSpellUses() > 0;
+
+    private void UpdateUsesDisplay()
+    {
+        if (Button == null)
+        {
+            return;
+        }
+
+        Button.usesRemainingText.gameObject.SetActive(CurrentSpellLimited);
+        Button.usesRemainingSprite.gameObject.SetActive(CurrentSpellLimited);
+
+        if (CurrentSpellLimited)
+        {
+            SetUses(CurrentSpellUses());
+        }
+    }
 
     public override void CreateButton(Transform parent)
     {
@@ -117,7 +131,7 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
             }
         }
 
-        Button!.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        UpdateUsesDisplay();
 
         OnClick();
 
@@ -135,7 +149,8 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
 
     public override void OnEffectEnd()
     {
-        Button?.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        Button?.OverrideText(CurrentName);
+        UpdateUsesDisplay();
     }
 
     protected override void OnClick()
@@ -181,7 +196,8 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
     public override void OverrideName(string name)
     {
         CurrentName = name;
-        Button?.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        Button?.OverrideText(CurrentName);
+        UpdateUsesDisplay();
     }
 
     public override PlayerControl? GetTarget()

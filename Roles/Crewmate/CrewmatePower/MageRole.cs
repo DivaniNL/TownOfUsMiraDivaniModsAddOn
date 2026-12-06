@@ -122,6 +122,7 @@ public sealed class MageRole(IntPtr cppPtr)
         spells.ShockShieldUsesLeft = -2;
         spells.EnergizeUsesLeft = -2;
         spells.IllusionUsesLeft = -2;
+        spells.OverrideName(MageSpellButton.SpellNames[(int)spells.CurrentSpell]);
     }
 
     [MethodRpc((uint)DivaniRpcCalls.MageEnergize)]
