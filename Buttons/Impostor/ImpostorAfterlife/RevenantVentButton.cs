@@ -20,7 +20,7 @@ public sealed class RevenantVentButton : TownOfUsRoleButton<RevenantRole, Vent>
 {
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.VentLabel, "Vent");
     public override BaseKeybind Keybind => Keybinds.VentAction;
-    public override Color TextOutlineColor => RevenantRole.RevenantColor;
+    public override Color TextOutlineColor => DivaniColors.Revenant;
     public override float Cooldown => OptionGroupSingleton<SummonerOptions>.Instance.RevenantVentCooldown;
     public override LoadableAsset<Sprite> Sprite => TouAssets.VentSprite;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;

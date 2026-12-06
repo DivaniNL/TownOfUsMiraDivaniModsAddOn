@@ -20,7 +20,7 @@ public sealed class TelecomTransmissionButton : TownOfUsTargetButton<PlayerContr
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.TelecomTransmissionButton;
     public override float Distance => 2f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => TelecomRole.TelecomColor;
+    public override Color TextOutlineColor => DivaniColors.Telecom;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     private PlayerControl? _pendingTarget;
@@ -48,7 +48,7 @@ public sealed class TelecomTransmissionButton : TownOfUsTargetButton<PlayerContr
             return;
         }
 
-        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(TelecomRole.TelecomColor));
+        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.Telecom));
     }
 
     public override bool IsTargetValid(PlayerControl? target)

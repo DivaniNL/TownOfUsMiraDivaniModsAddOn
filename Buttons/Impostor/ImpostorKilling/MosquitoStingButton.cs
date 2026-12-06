@@ -25,7 +25,7 @@ public sealed class MosquitoStingButton : TownOfUsButton, IDiseaseableButton
     public override int MaxUses => (int)OptionGroupSingleton<MosquitoOptions>.Instance.StingCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.MosquitoStingButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Mosquito;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     public static MosquitoStingButton? Instance { get; private set; }

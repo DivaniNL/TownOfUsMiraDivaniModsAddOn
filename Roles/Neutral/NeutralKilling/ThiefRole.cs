@@ -27,13 +27,12 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 public sealed class ThiefRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
-    public static readonly Color ThiefColor = new Color(0.5f, 0.3f, 0.1f);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Thief", "Thief");
     public string LocaleKey => "Thief";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Thief.LongDescription");
-    public Color RoleColor => ThiefRole.ThiefColor;
+    public Color RoleColor => DivaniColors.Thief;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -99,7 +98,7 @@ public sealed class ThiefRole(IntPtr cppPtr)
         if (Player.AmOwner && OptionGroupSingleton<ThiefOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.ThiefVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(ThiefRole.ThiefColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Thief);
         }
     }
 

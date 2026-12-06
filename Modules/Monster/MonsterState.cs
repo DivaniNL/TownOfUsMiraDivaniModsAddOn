@@ -406,7 +406,7 @@ public static class MonsterState
 
     private static void Notify(PlayerControl player, string message)
     {
-        var hex = ColorUtility.ToHtmlStringRGB(MonsterRole.MonsterColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Monster);
         var notification = Helpers.CreateAndShowNotification(
             $"<b><color=#{hex}>{message}</color></b>",
             Color.white,

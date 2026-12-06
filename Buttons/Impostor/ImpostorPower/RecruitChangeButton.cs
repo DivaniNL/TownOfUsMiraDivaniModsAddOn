@@ -25,7 +25,7 @@ public sealed class RecruitChangeButton : TownOfUsRoleButton<RecruitRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Recruit.Ability.ChangeRole");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Recruit;
     public override float Cooldown => 0.01f;
     public override ButtonLocation Location => ButtonLocation.BottomLeft;
     public override LoadableAsset<Sprite> Sprite => TouImpAssets.TraitorSelect;
@@ -119,7 +119,7 @@ public sealed class RecruitChangeButton : TownOfUsRoleButton<RecruitRole>
 
     private void ShowNoRolesNotification()
     {
-        var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+        var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Recruit);
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
             $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Recruit.Notification.NoRolesAvailable")}</color></b>",
             Color.white,

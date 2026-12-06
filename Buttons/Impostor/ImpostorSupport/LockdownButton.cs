@@ -21,7 +21,7 @@ public sealed class LockdownButton : TownOfUsButton
     public override int MaxUses => (int)OptionGroupSingleton<DeadlockOptions>.Instance.InitialCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DeadlockLockdownButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Deadlock;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     public static bool IsLockdownActive { get; private set; }
@@ -142,7 +142,7 @@ public sealed class LockdownButton : TownOfUsButton
 
         if (sender.AmOwner)
         {
-            var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deadlock);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#{colorHex}>{MiraLocaleManager.Get(ControlsDoorsAndSabotage ? "DivaniMods.Role.Deadlock.Notification.LockdownStarted" : "DivaniMods.Role.Deadlock.Notification.TaskLockdownStarted")}</color></b>",
                 Color.white,
@@ -170,7 +170,7 @@ public sealed class LockdownButton : TownOfUsButton
 
         if (sender.AmOwner)
         {
-            var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deadlock);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#{colorHex}>{MiraLocaleManager.Get(ControlsDoorsAndSabotage ? "DivaniMods.Role.Deadlock.Notification.LockdownEnded" : "DivaniMods.Role.Deadlock.Notification.TaskLockdownEnded")}</color></b>",
                 Color.white,

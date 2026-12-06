@@ -16,7 +16,7 @@ public sealed class CupidMatchmakeButton : TownOfUsRoleButton<CupidRole, PlayerC
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Cupid.Ability.Matchmake");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => CupidRole.CupidColor;
+    public override Color TextOutlineColor => DivaniColors.Cupid;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.MatchmakeCooldown + MapCooldown, 5f, 120f);
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.CupidMatchmakeButton;
 

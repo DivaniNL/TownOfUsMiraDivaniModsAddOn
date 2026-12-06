@@ -23,7 +23,7 @@ public sealed class MonsterDevourButton : TownOfUsRoleButton<MonsterRole, Player
     public override float EffectDuration => 2f;
     public override bool HasEffect => true;
     public override int MaxUses => (int)OptionGroupSingleton<MonsterOptions>.Instance.MaxDevouredPerRound;
-    public override Color TextOutlineColor => MonsterRole.MonsterColor;
+    public override Color TextOutlineColor => DivaniColors.Monster;
     public override bool ZeroIsInfinite => true;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override bool ShouldPauseInVent => true;

@@ -20,7 +20,7 @@ public sealed class RevenantKillButton : TownOfUsKillRoleButton<RevenantRole, Pl
     public override LoadableAsset<Sprite> Sprite => TouAssets.KillSprite;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => RevenantRole.RevenantColor;
+    public override Color TextOutlineColor => DivaniColors.Revenant;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
     public override bool UsableInDeath => true;
 
@@ -39,7 +39,7 @@ public sealed class RevenantKillButton : TownOfUsKillRoleButton<RevenantRole, Pl
     {
         if (Target is PlayerControl target)
         {
-            target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(RevenantRole.RevenantColor));
+            target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.Revenant));
         }
     }
 

@@ -44,7 +44,7 @@ public class PickpocketButton : TownOfUsButton
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.PickpocketButton;
     public float Distance => PlayerControl.LocalPlayer?.Data?.Role?.GetAbilityDistance() ?? 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => ThiefRole.ThiefColor;
+    public override Color TextOutlineColor => DivaniColors.Thief;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     private byte _capturedTargetId;
@@ -891,7 +891,7 @@ public class PickpocketButton : TownOfUsButton
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#e8a87c>{MiraLocaleManager.Get("DivaniMods.Role.Thief.Notification.StoleFrag")}</color></b>",
-                FragRole.FragColor,
+                DivaniColors.Frag,
                 new Vector3(0f, 1f, -20f),
                 spr: DivaniAssets.FragIcon.LoadAsset());
         }
@@ -900,7 +900,7 @@ public class PickpocketButton : TownOfUsButton
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#e8a87c>{MiraLocaleManager.Get("DivaniMods.Role.Thief.Notification.FragStolen")}</color></b>",
-                FragRole.FragColor,
+                DivaniColors.Frag,
                 new Vector3(0f, 1f, -20f),
                 spr: DivaniAssets.FragIcon.LoadAsset());
         }

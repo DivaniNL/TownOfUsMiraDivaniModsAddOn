@@ -160,7 +160,7 @@ public static class RoundChatManager
             return TownOfUsColors.Lover;
         }
 
-        return TelecomRole.TelecomColor;
+        return DivaniColors.Telecom;
     }
 
     private static void UpdateChatBackground(bool telecom, bool lover)
@@ -259,13 +259,13 @@ public static class RoundChatManager
                 loverSelected
                     ? "DivaniMods.RoundChat.Lover.Switch"
                     : "DivaniMods.RoundChat.Telecom.Switch");
-            _statusText.color = loverSelected ? TownOfUsColors.Lover : TelecomRole.TelecomColor;
+            _statusText.color = loverSelected ? TownOfUsColors.Lover : DivaniColors.Telecom;
         }
         else if (telecom)
         {
             _statusText.text = MiraLocaleManager.Get("DivaniMods.RoundChat.Telecom.Active");
 
-            _statusText.color = TelecomRole.TelecomColor;
+            _statusText.color = DivaniColors.Telecom;
         }
         else
         {

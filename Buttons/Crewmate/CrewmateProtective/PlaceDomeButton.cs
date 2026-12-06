@@ -26,7 +26,7 @@ public sealed class PlaceDomeButton : TownOfUsRoleButton<DomesmithRole>
     public override int MaxUses => (int)OptionGroupSingleton<DomesmithOptions>.Instance.Charges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DomesmithPlaceDomeButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => DomesmithRole.DomesmithColor;
+    public override Color TextOutlineColor => DivaniColors.Domesmith;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     public static PlaceDomeButton? Instance { get; private set; }
@@ -100,7 +100,7 @@ public sealed class PlaceDomeButton : TownOfUsRoleButton<DomesmithRole>
         _capturedPosition = player.transform.position;
         _placingDome = true;
 
-        var colorHex = ColorUtility.ToHtmlStringRGB(DomesmithRole.DomesmithColor);
+        var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Domesmith);
         var delay = EffectDuration;
         var placingText = MiraLocaleManager
             .Get("DivaniMods.Role.Domesmith.Notification.PlacingDome")
@@ -143,7 +143,7 @@ public sealed class PlaceDomeButton : TownOfUsRoleButton<DomesmithRole>
                     _capturedPosition.y,
                     _capturedPosition.z);
 
-                var colorHex = ColorUtility.ToHtmlStringRGB(DomesmithRole.DomesmithColor);
+                var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Domesmith);
                 MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                     $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Notification.DomePlaced")}</color></b>",
                     Color.white,

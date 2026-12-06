@@ -117,7 +117,7 @@ public sealed class DuelModifier(byte opponentId, bool isDuelist, Vector2 return
         Player.RawSetAppearance(this);
         if (Player.AmOwner)
         {
-            _arrow = MiscUtils.CreateArrow(Player.transform, DuelistRole.DuelistColor);
+            _arrow = MiscUtils.CreateArrow(Player.transform, DivaniColors.Duelist);
         }
     }
 

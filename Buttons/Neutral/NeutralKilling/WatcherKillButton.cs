@@ -19,7 +19,7 @@ public sealed class WatcherKillButton : TownOfUsKillRoleButton<WatcherRole, Play
 {
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.KillLabel, "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => WatcherRole.WatcherColor;
+    public override Color TextOutlineColor => DivaniColors.Watcher;
     public override float Cooldown => OptionGroupSingleton<WatcherOptions>.Instance.KillCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.WatcherKillButton;
 

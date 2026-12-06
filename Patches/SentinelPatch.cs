@@ -81,7 +81,7 @@ public static class SentinelPatch
             TriggerSentinelFlash();
 
             char label = (char)('A' + BeaconManager.Beacons.IndexOf(beacon));
-            var colorHex = ColorUtility.ToHtmlStringRGB(SentinelRole.SentinelColor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Sentinel);
             var text = MiraLocaleManager
                 .Get("DivaniMods.Role.Sentinel.Notification.BeaconTriggered")
                 .Replace("<label>", label.ToString())
@@ -113,9 +113,9 @@ public static class SentinelPatch
         var overlay = UnityEngine.Object.Instantiate(HudManager.Instance.FullScreen, HudManager.Instance.transform);
         overlay.transform.localScale = Vector3.one * 10f;
         overlay.color = new Color(
-            SentinelRole.SentinelColor.r,
-            SentinelRole.SentinelColor.g,
-            SentinelRole.SentinelColor.b,
+            DivaniColors.Sentinel.r,
+            DivaniColors.Sentinel.g,
+            DivaniColors.Sentinel.b,
             0.3f);
         overlay.gameObject.SetActive(true);
         overlay.enabled = true;

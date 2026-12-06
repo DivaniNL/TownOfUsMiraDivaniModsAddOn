@@ -55,7 +55,7 @@ public static class DomeManager
             renderer.material = AuAvengersAnims.TrapMaterial.LoadAsset();
 
             var mat = renderer.material;
-            var tint = DomesmithRole.DomesmithColor;
+            var tint = DivaniColors.Domesmith;
             if (mat.HasProperty("_BackgroundColor"))
             {
                 var orig = mat.GetColor("_BackgroundColor");

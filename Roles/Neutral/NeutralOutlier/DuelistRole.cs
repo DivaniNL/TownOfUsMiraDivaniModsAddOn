@@ -28,12 +28,11 @@ public sealed class DuelistRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant, IContinuesGame, IUnlovable,
         IProgressTally
 {
-    public static readonly Color DuelistColor = new Color32(244, 237, 90, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Duelist", "Duelist");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Duelist.LongDescription");
-    public Color RoleColor => DuelistRole.DuelistColor;
+    public Color RoleColor => DivaniColors.Duelist;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralOutlier;
 

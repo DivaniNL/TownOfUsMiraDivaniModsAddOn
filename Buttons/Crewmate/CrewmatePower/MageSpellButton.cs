@@ -23,7 +23,7 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
 
     public string CurrentName = MiraLocaleManager.Get("DivaniMods.Role.Mage.Ability.ShockShield");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => MageRole.MageColor;
+    public override Color TextOutlineColor => DivaniColors.Mage;
     public override float Cooldown =>
         System.Math.Clamp(OptionGroupSingleton<MageOptions>.Instance.SpellCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => CurrentSpell switch

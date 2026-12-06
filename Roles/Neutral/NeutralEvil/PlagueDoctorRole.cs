@@ -37,7 +37,6 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public RoleBehaviour CrewVariant =>
         RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<ClericRole>());
 
-    public static readonly Color PlagueDoctorColor = new Color32(255, 192, 0, 255);
     public static Dictionary<byte, float> InfectionProgress { get; } = new();
     public static Dictionary<byte, bool> DeadPlayers { get; } = new();
     public static Dictionary<byte, float> FrozenProgress { get; } = new();
@@ -57,7 +56,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.LongDescription");
-    public Color RoleColor => PlagueDoctorRole.PlagueDoctorColor;
+    public Color RoleColor => DivaniColors.PlagueDoctor;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.PlagueDoctorIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
@@ -101,7 +100,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
         if (Player.AmOwner)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.PlagueDoctorVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(PlagueDoctorRole.PlagueDoctorColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.PlagueDoctor);
         }
 
         AboutToTorment = false;

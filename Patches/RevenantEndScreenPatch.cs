@@ -21,7 +21,7 @@ internal static class RevenantEndScreenPatch
             return;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGBA(RevenantRole.RevenantColor);
+        var hex = ColorUtility.ToHtmlStringRGBA(DivaniColors.Revenant);
         var revenantName = MiraLocaleManager.Get(
             "DivaniMods.Role.Revenant");
 

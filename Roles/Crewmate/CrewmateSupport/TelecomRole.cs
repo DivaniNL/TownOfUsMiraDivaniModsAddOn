@@ -34,12 +34,11 @@ namespace DivaniMods.Roles.Crewmate.CrewmateSupport;
 public sealed class TelecomRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color TelecomColor = new Color32(0x8E, 0xEF, 0xFF, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Telecom", "Telecom");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Telecom.LongDescription");
-    public Color RoleColor => TelecomRole.TelecomColor;
+    public Color RoleColor => DivaniColors.Telecom;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 
@@ -84,11 +83,11 @@ public sealed class TelecomRole(IntPtr cppPtr)
         {
             var transmittingText = MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.Transmitting")
                 .Replace("<player>", target.Data.PlayerName);
-            sb.AppendLine($"{TelecomRole.TelecomColor.ToTextColor()}<b>{transmittingText}</b></color>");
+            sb.AppendLine($"{DivaniColors.Telecom.ToTextColor()}<b>{transmittingText}</b></color>");
         }
         else
         {
-             sb.AppendLine($"{TelecomRole.TelecomColor.ToTextColor()}<b>{MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.NoActiveTransmission")}</b></color>");
+             sb.AppendLine($"{DivaniColors.Telecom.ToTextColor()}<b>{MiraLocaleManager.Get("DivaniMods.Role.Telecom.Tab.NoActiveTransmission")}</b></color>");
         }
 
         return sb;
@@ -112,7 +111,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
                 DivaniAssets.TelecomTransmissionMeeting,
                 DivaniAssets.TelecomTransmissionMeeting,
                 IsExempt,
-                activeColor: TelecomRole.TelecomColor,
+                activeColor: DivaniColors.Telecom,
                 disabledColor: Color.gray,
                 hoverColor: Color.white)
             {
@@ -352,7 +351,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
 
         MiscUtils.AddTeamChat(
             basePlayer,
-            $"<color=#{TelecomRole.TelecomColor.ToHtmlStringRGBA()}>{chatName}</color>",
+            $"<color=#{DivaniColors.Telecom.ToHtmlStringRGBA()}>{chatName}</color>",
             text, blackoutText: false, bubbleType: BubbleType.None, onLeft: !sender.AmOwner);
 
         chat.messageSound = originalSound;

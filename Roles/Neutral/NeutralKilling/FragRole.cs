@@ -29,12 +29,11 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 public sealed class FragRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
-    public static readonly Color FragColor = new Color32(232, 168, 124, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Frag", "Frag");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.LongDescription");
-    public Color RoleColor => FragRole.FragColor;
+    public Color RoleColor => DivaniColors.Frag;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -98,7 +97,7 @@ public sealed class FragRole(IntPtr cppPtr)
         {
             OffsetButtons();
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.FragVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(FragRole.FragColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Frag);
             CustomButtonSingleton<FakeVentButton>.Instance.Show = false;
         }
     }

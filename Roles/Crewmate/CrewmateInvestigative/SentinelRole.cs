@@ -17,12 +17,11 @@ namespace DivaniMods.Roles.Crewmate.CrewmateInvestigative;
 public sealed class SentinelRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color SentinelColor = new Color32(244, 169, 60, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Sentinel", "Sentinel");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Sentinel.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Sentinel.LongDescription");
-    public Color RoleColor => SentinelRole.SentinelColor;
+    public Color RoleColor => DivaniColors.Sentinel;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateInvestigative;
 

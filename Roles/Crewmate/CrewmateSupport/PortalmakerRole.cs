@@ -20,7 +20,7 @@ public sealed class PortalmakerRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Portalmaker.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Portalmaker.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Portalmaker.LongDescription");
-    public Color RoleColor => new Color(0.047f, 0.420f, 0.961f);
+    public Color RoleColor => DivaniColors.Portalmaker;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 

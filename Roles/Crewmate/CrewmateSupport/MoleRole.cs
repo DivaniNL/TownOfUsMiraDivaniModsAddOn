@@ -34,7 +34,6 @@ namespace DivaniMods.Roles.Crewmate.CrewmateSupport;
 public sealed class MoleRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color MoleColor = new Color32(150, 255, 171, 255);
     [HideFromIl2Cpp] public List<Vent> Vents { get; set; } = [];
 
     // Vents queued by the Mole during a round, placed after the next meeting (owner-side only).
@@ -50,7 +49,7 @@ public sealed class MoleRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Mole.LongDescription");
-    public Color RoleColor => MoleRole.MoleColor;
+    public Color RoleColor => DivaniColors.Mole;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateSupport;
 

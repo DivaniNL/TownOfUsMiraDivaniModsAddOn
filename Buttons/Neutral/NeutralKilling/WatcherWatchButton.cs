@@ -22,7 +22,7 @@ public sealed class WatcherWatchButton : TownOfUsButton, IDiseaseableButton
     public override int MaxUses => (int)OptionGroupSingleton<WatcherOptions>.Instance.InitialWatchCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.WatcherWatchButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => WatcherRole.WatcherColor;
+    public override Color TextOutlineColor => DivaniColors.Watcher;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     private int _killsTowardCharge;

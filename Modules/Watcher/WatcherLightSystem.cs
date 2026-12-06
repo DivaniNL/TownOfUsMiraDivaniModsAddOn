@@ -566,7 +566,7 @@ public static class WatcherLightSystem
             MiraLocaleManager.Get("DivaniMods.Role.Watcher.Notification.RedLightGreenLight");
 
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-            $"<b>{WatcherRole.WatcherColor.ToTextColor()}{title}</color></b>\n{body}",
+            $"<b>{DivaniColors.Watcher.ToTextColor()}{title}</color></b>\n{body}",
             Color.white,
             new Vector3(0f, 1f, -20f),
             spr: DivaniAssets.WatcherIcon.LoadAsset());

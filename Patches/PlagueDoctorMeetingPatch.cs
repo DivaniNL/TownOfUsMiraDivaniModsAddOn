@@ -32,7 +32,7 @@ public static class PlagueDoctorMeetingPatch
 
         if (PlagueDoctorRole.GetDisplayedInfectionState(player, out _))
         {
-            var colorHex = ColorUtility.ToHtmlStringRGBA(PlagueDoctorRole.PlagueDoctorColor);
+            var colorHex = ColorUtility.ToHtmlStringRGBA(DivaniColors.PlagueDoctor);
             __result += $"<color=#{colorHex}> {InfectedSymbol}</color>";
         }
     }

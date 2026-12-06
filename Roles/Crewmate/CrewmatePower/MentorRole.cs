@@ -43,13 +43,12 @@ public sealed class MentorRole(IntPtr cppPtr)
     private int meetingCount;
     private int tasksCompletedAtLastLesson = -1;
     private readonly HashSet<byte> taughtPlayers = new();
-    public static readonly Color MentorColor = new Color32(150, 150, 200, 255);
 
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mentor", "Mentor");
     public string LocaleKey => "Mentor";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mentor.Description", "Teach the Crewmates!");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Mentor.LongDescription", "Teach players to learn skills of roles for one round.\nYour lesson fails if it targets a Non-Crewmate.");
-    public Color RoleColor => MentorRole.MentorColor;
+    public Color RoleColor => DivaniColors.Mentor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -329,8 +328,8 @@ public sealed class MentorRole(IntPtr cppPtr)
     [HideFromIl2Cpp]
     private static void ApplyMenuTheme(AmbassadorSelectionMinigame menu)
     {
-        menu.StatusText.color = MentorRole.MentorColor;
-        menu.RoleTeam.color = MentorRole.MentorColor;
+        menu.StatusText.color = DivaniColors.Mentor;
+        menu.RoleTeam.color = DivaniColors.Mentor;
 
         RecolourMenuRenderers(menu.RedRing);
         RecolourMenuRenderers(menu.WarpRing);
@@ -382,7 +381,7 @@ public sealed class MentorRole(IntPtr cppPtr)
             return cached;
         }
 
-        Color.RGBToHSV(MentorRole.MentorColor, out var hue, out _, out _);
+        Color.RGBToHSV(DivaniColors.Mentor, out var hue, out _, out _);
 
         // Use the sprite's FULL rect, not textureRect: these sprites have tight meshes, so textureRect is only
         // the trimmed bounds. Rebuilding from it while keeping the original pivot is what shifted the wheel.
@@ -522,7 +521,7 @@ public sealed class MentorRole(IntPtr cppPtr)
         if (adjusted)
         {
             var notif = Helpers.CreateAndShowNotification(
-                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.Redirected").Replace("<player>", $"{MentorRole.MentorColor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
+                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.Redirected").Replace("<player>", $"{DivaniColors.Mentor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
                 Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.MentorIcon.LoadAsset());
 
             notif.AdjustNotification();
@@ -530,7 +529,7 @@ public sealed class MentorRole(IntPtr cppPtr)
         else
         {
             var notif = Helpers.CreateAndShowNotification(
-                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.WillTeach").Replace("<player>", $"{MentorRole.MentorColor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
+                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.WillTeach").Replace("<player>", $"{DivaniColors.Mentor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
                 Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.MentorIcon.LoadAsset());
 
             notif.AdjustNotification();

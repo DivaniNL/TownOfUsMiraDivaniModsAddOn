@@ -27,11 +27,11 @@ internal static class CupidProvisionalDisplay
 
     private static string ProvisionalHeartChunk =>
         _provisionalHeartChunk ??=
-            $"<color=#{ColorUtility.ToHtmlStringRGBA(CupidRole.CupidColor)}> {ProvisionalHeartSymbol}</color>";
+            $"<color=#{ColorUtility.ToHtmlStringRGBA(DivaniColors.Cupid)}> {ProvisionalHeartSymbol}</color>";
 
     private static string LoverHeartChunk =>
         _loverHeartChunk ??=
-            $"<color=#{ColorUtility.ToHtmlStringRGBA(CupidRole.CupidColor)}> {LoverHeartSymbol}</color>";
+            $"<color=#{ColorUtility.ToHtmlStringRGBA(DivaniColors.Cupid)}> {LoverHeartSymbol}</color>";
 
     internal static bool LocalShouldSeeProvisional(PlayerControl row)
     {
@@ -217,7 +217,7 @@ public static class CupidTargetColorPatch
     {
         if (CupidProvisionalDisplay.LocalShouldSeeProvisional(player))
         {
-            __result = CupidRole.CupidColor;
+            __result = DivaniColors.Cupid;
         }
     }
 }

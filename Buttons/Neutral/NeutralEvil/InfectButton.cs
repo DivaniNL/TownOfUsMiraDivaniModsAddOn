@@ -22,7 +22,7 @@ public sealed class InfectButton : TownOfUsTargetButton<PlayerControl>
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.PlagueDoctorInfectButton;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => PlagueDoctorRole.PlagueDoctorColor;
+    public override Color TextOutlineColor => DivaniColors.PlagueDoctor;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     public override bool Enabled(RoleBehaviour? role)
@@ -51,7 +51,7 @@ public sealed class InfectButton : TownOfUsTargetButton<PlayerControl>
     public override void SetOutline(bool active)
     {
         if (Target == null) return;
-        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(PlagueDoctorRole.PlagueDoctorColor));
+        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.PlagueDoctor));
     }
 
     public override bool IsTargetValid(PlayerControl? target)

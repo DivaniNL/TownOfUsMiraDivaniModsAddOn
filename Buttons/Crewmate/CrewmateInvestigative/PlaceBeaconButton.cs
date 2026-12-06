@@ -15,8 +15,7 @@ public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.SentinelPlaceBeaconButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    private static readonly Color SentinelColor = SentinelRole.SentinelColor;
-    public override Color TextOutlineColor => SentinelRole.SentinelColor;
+    public override Color TextOutlineColor => DivaniColors.Sentinel;
 
     public static PlaceBeaconButton? Instance { get; private set; }
 
@@ -97,7 +96,7 @@ public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
     {
         _isPlacing = true;
 
-        var colorHex = ColorUtility.ToHtmlStringRGB(SentinelRole.SentinelColor);
+        var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Sentinel);
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
             $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Notification.PlacingBeacon")}</color></b>",
             Color.white,

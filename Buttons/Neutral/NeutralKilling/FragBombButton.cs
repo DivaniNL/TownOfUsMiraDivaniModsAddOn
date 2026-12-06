@@ -25,7 +25,7 @@ public sealed class FragBombButton : TownOfUsTargetButton<PlayerControl>
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.FragPassButton;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => FragRole.FragColor;
+    public override Color TextOutlineColor => DivaniColors.Frag;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     public override bool Enabled(RoleBehaviour? role)

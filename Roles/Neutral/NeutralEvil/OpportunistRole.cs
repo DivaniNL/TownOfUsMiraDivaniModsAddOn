@@ -29,7 +29,6 @@ namespace DivaniMods.Roles.Neutral.NeutralEvil;
 public sealed class OpportunistRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, IGuessable, IProgressTally, INeutralEvilWinOutcomeRole
 {
-    public static readonly Color OpportunistColor = new Color32(216, 184, 90, 255); // gold
     public static Dictionary<byte, OpportunistRole> ActiveOpportunists { get; } = new();
 
     // Per-meeting state
@@ -53,7 +52,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.LongDescription");
-    public Color RoleColor => OpportunistRole.OpportunistColor;
+    public Color RoleColor => DivaniColors.Opportunist;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.OpportunistIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
@@ -103,7 +102,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     {
         var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
         var capped = Math.Min(VotesCollected, needed);
-        return $"{OpportunistRole.OpportunistColor.ToTextColor()}({capped}/{needed})</color>";
+        return $"{DivaniColors.Opportunist.ToTextColor()}({capped}/{needed})</color>";
     }
 
     public bool ProgressOnName(bool localDead, bool inMeeting, bool amOwner, out string progress)

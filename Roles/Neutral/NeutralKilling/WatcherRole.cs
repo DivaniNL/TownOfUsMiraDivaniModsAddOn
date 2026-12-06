@@ -28,7 +28,6 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 public sealed class WatcherRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
-    public static readonly Color WatcherColor = new Color32(0xD3, 0xA6, 0x35, 255);
     public static readonly Color GreenLightColor = new Color32(0x7C, 0xCE, 0x34, 255);
     public static readonly Color RedLightColor = new Color32(0xE4, 0x33, 0x22, 255);
 
@@ -37,7 +36,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.LongDescription");
-    public Color RoleColor => WatcherRole.WatcherColor;
+    public Color RoleColor => DivaniColors.Watcher;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -133,7 +132,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
             if (OptionGroupSingleton<WatcherOptions>.Instance.CanVent)
             {
                 HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.WatcherVentButton.LoadAsset();
-                HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(WatcherRole.WatcherColor);
+                HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Watcher);
             }
         }
     }

@@ -56,7 +56,7 @@ public static class DeathnoteRpc
 
         if (sender.AmOwner)
         {
-            var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deathnote);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Deathnote.Notification.NotesTriggered", "Your notes have been triggered!")}</color></b>",
                 Color.white,

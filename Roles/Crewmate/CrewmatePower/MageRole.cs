@@ -30,7 +30,6 @@ public enum MageSpell
 public sealed class MageRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color MageColor = new Color32(0x15, 0x86, 0xA2, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mage", "Mage");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mage.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Mage.MedDescription");
@@ -58,7 +57,7 @@ public sealed class MageRole(IntPtr cppPtr)
         }
     }
 
-    public Color RoleColor => MageRole.MageColor;
+    public Color RoleColor => DivaniColors.Mage;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -139,7 +138,7 @@ public sealed class MageRole(IntPtr cppPtr)
         }
         if (mage.AmOwner)
         {
-            var colorHex = ColorUtility.ToHtmlStringRGB(MageRole.MageColor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Mage);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#{colorHex}>Energized {target.Data?.PlayerName}</color></b>",
                 Color.white,
@@ -199,7 +198,7 @@ public sealed class MageRole(IntPtr cppPtr)
         if (mage != null && mage.AmOwner)
         {
             var targetName = shielded?.Data?.PlayerName ?? "your target";
-            var colorHex = ColorUtility.ToHtmlStringRGB(MageRole.MageColor);
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Mage);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#{colorHex}>Your Shock Shield on {targetName} struck an attacker!</color></b>",
                 Color.white,

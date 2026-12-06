@@ -141,7 +141,7 @@ public static class DuelistRpc
             return;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var text = MiraLocaleManager.Get("DivaniMods.Role.Duelist.Notification.VictoryPending");
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
             $"<b><color=#{hex}>{text}</color></b>",
@@ -176,7 +176,7 @@ public static class DuelistRpc
             return;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var icon = DivaniAssets.DuelistIcon.LoadAsset();
         var pos = new Vector3(0f, 1f, -20f);
 

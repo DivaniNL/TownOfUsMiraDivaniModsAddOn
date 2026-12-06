@@ -18,7 +18,7 @@ internal static class InnocentTauntMeetingDisplay
 
     private static string TauntSymbolRichChunk =>
         _tauntSymbolRichChunk ??=
-            $"<color=#{ColorUtility.ToHtmlStringRGBA(InnocentRole.InnocentColor)}> {TauntSymbol}</color>";
+            $"<color=#{ColorUtility.ToHtmlStringRGBA(DivaniColors.Innocent)}> {TauntSymbol}</color>";
 
     internal static bool LocalShouldHighlightTauntTarget(PlayerControl row)
     {
@@ -107,7 +107,7 @@ public static class InnocentTargetColorPatch
     {
         if (InnocentTauntMeetingDisplay.LocalShouldHighlightTauntTarget(player))
         {
-            __result = InnocentRole.InnocentColor;
+            __result = DivaniColors.Innocent;
         }
     }
 }

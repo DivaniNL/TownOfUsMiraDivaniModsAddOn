@@ -31,7 +31,7 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.FragGiveButton;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => FragRole.FragColor;
+    public override Color TextOutlineColor => DivaniColors.Frag;
     public override BaseKeybind Keybind => Keybinds.TertiaryAction;
 
     public override bool Enabled(RoleBehaviour? role)
@@ -96,7 +96,7 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
     public override void SetOutline(bool active)
     {
         if (Target == null) return;
-        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(FragRole.FragColor));
+        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.Frag));
     }
 
     public static void StartCooldown()

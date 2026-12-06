@@ -18,7 +18,6 @@ namespace DivaniMods.Roles.Crewmate.CrewmateProtective;
 public sealed class DomesmithRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color DomesmithColor = new Color32(0x0E, 0xAA, 0xC3, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Domesmith", "Domesmith");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Domesmith.MedDescription");
@@ -28,7 +27,7 @@ public sealed class DomesmithRole(IntPtr cppPtr)
             ? MiraLocaleManager.Get("DivaniMods.Role.Domesmith.LongDescription.Evil")
             : MiraLocaleManager.Get("DivaniMods.Role.Domesmith.LongDescription");
 
-    public Color RoleColor => DomesmithRole.DomesmithColor;
+    public Color RoleColor => DivaniColors.Domesmith;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmateProtective;
 

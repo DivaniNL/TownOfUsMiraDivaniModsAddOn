@@ -203,7 +203,7 @@ public static class BeaconManager
 
         if (Beacons.Count == 0) return;
 
-        var colorHex = ColorUtility.ToHtmlStringRGBA(SentinelRole.SentinelColor);
+        var colorHex = ColorUtility.ToHtmlStringRGBA(DivaniColors.Sentinel);
         var title = $"<color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Report.Title")}</color>";
 
         var sb = new StringBuilder();

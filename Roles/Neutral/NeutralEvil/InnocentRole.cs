@@ -24,7 +24,6 @@ namespace DivaniMods.Roles.Neutral.NeutralEvil;
 public sealed class InnocentRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant, IGuessable, INeutralEvilWinOutcomeRole
 {
-    public static readonly Color InnocentColor = new Color32(255, 141, 168, 255);
     public static Dictionary<byte, InnocentRole> ActiveInnocents { get; } = new();
 
     public byte? PendingTauntKillerId { get; set; }
@@ -42,7 +41,7 @@ public sealed class InnocentRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Innocent.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Innocent.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Innocent.LongDescription");
-    public Color RoleColor => InnocentRole.InnocentColor;
+    public Color RoleColor => DivaniColors.Innocent;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.InnocentIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;

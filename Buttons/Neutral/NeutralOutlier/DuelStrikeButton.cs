@@ -18,7 +18,7 @@ public sealed class DuelStrikeButton : TownOfUsTargetButton<PlayerControl>, IKil
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Duelist.Ability.Strike");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => DuelistRole.DuelistColor;
+    public override Color TextOutlineColor => DivaniColors.Duelist;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DuelStrikeButton;
     public override bool ZeroIsInfinite { get; set; } = true;
     public override float Cooldown => 0f;
@@ -70,7 +70,7 @@ public sealed class DuelStrikeButton : TownOfUsTargetButton<PlayerControl>, IKil
         if (Target != null && player != null && !player.HasDied())
         {
             Target.cosmetics.currentBodySprite.BodySprite.SetOutline(
-                active ? DuelistRole.DuelistColor : null);
+                active ? DivaniColors.Duelist : null);
         }
     }
 

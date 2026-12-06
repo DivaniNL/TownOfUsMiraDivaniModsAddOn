@@ -25,7 +25,7 @@ public sealed class TauntButton : TownOfUsTargetButton<PlayerControl>
     public override LoadableAsset<Sprite> Sprite => TouNeutAssets.JesterHauntSprite;
     public override float Distance => 1.5f;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => InnocentRole.InnocentColor;
+    public override Color TextOutlineColor => DivaniColors.Innocent;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     private static bool CanTauntThisRound =>
@@ -50,7 +50,7 @@ public sealed class TauntButton : TownOfUsTargetButton<PlayerControl>
             return;
         }
 
-        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(InnocentRole.InnocentColor));
+        Target.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.Innocent));
     }
 
     public override bool IsTargetValid(PlayerControl? target)

@@ -22,7 +22,6 @@ namespace DivaniMods.Roles.Impostor.ImpostorAfterlife;
 public sealed class RevenantRole(IntPtr cppPtr)
     : ImpostorGhostRole(cppPtr), IDivaniRole, IGhostRole, IWikiDiscoverable
 {
-    public static readonly Color RevenantColor = new(0.78f, 0.05f, 0.05f, 1f);
     public bool Setup { get; set; }
     public bool Caught { get; set; }
     public bool Faded { get; set; }
@@ -49,7 +48,7 @@ public sealed class RevenantRole(IntPtr cppPtr)
 
     public string GetAdvancedDescription() => RoleLongDescription + MiscUtils.AppendOptionsText(GetType());
 
-    public Color RoleColor => RevenantRole.RevenantColor;
+    public Color RoleColor => DivaniColors.Revenant;
     public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
     public RoleAlignment RoleAlignment => RoleAlignment.ImpostorAfterlife;
     public bool HasImpostorVision => true;

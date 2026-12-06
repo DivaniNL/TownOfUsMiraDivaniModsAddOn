@@ -42,7 +42,7 @@ public static class RevenantEvents
 
         SummonerState.ResetKills();
 
-        var hex = ColorUtility.ToHtmlStringRGB(RevenantRole.RevenantColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Revenant);
 
         if (localWasRevenant)
         {

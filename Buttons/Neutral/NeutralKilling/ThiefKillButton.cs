@@ -19,7 +19,7 @@ public sealed class ThiefKillButton : TownOfUsKillRoleButton<ThiefRole, PlayerCo
 {
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.KillLabel, "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => ThiefRole.ThiefColor;
+    public override Color TextOutlineColor => DivaniColors.Thief;
     public override float Cooldown => OptionGroupSingleton<ThiefOptions>.Instance.KillCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ThiefKillButton;
 

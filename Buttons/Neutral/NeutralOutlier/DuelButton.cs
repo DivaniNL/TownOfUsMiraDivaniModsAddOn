@@ -26,7 +26,7 @@ public sealed class DuelButton : TownOfUsRoleButton<DuelistRole>, IDiseaseableBu
     public override float Cooldown => OptionGroupSingleton<DuelistOptions>.Instance.DuelCooldown;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DuelistDuelButton;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => DuelistRole.DuelistColor;
+    public override Color TextOutlineColor => DivaniColors.Duelist;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     public override bool Enabled(RoleBehaviour? role)

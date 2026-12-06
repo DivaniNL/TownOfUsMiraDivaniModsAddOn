@@ -23,7 +23,7 @@ public sealed class DeathnoteButton : TownOfUsRoleButton<DeathnoteRole, PlayerCo
     public override int MaxUses => (int)OptionGroupSingleton<DeathnoteOptions>.Instance.MaxNotes;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.NoteButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Deathnote;
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
 
     public override bool Enabled(RoleBehaviour? role)
@@ -48,7 +48,7 @@ public sealed class DeathnoteButton : TownOfUsRoleButton<DeathnoteRole, PlayerCo
 
     public override void SetOutline(bool active)
     {
-        Target?.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(TownOfUsColors.Impostor));
+        Target?.cosmetics.SetOutline(active, new Il2CppSystem.Nullable<Color>(DivaniColors.Deathnote));
     }
 
     public override bool CanUse()
@@ -91,7 +91,7 @@ public sealed class DeathnoteButton : TownOfUsRoleButton<DeathnoteRole, PlayerCo
 
         AddNote(target.PlayerId);
 
-        var colorHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Impostor);
+        var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deathnote);
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
             $"<b><color=#{colorHex}>{MiraLocaleManager.Get("DivaniMods.Role.Deathnote.Notification.Noted", target.Data.PlayerName)}</color></b>",
             Color.white,

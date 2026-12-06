@@ -11,7 +11,7 @@ namespace DivaniMods.Options.Roles.Neutral.NeutralKilling;
 public sealed class MonsterOptions : AbstractOptionGroup<MonsterRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Monster", "Monster");
-    public override Color GroupColor => MonsterRole.MonsterColor;
+    public override Color GroupColor => DivaniColors.Monster;
 
     [ModdedToggleOption("DivaniMods.Options.Monster.CanVent")]
     public bool CanVent { get; set; }

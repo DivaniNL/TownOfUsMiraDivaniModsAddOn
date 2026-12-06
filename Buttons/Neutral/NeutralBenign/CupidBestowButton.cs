@@ -16,7 +16,7 @@ public sealed class CupidBestowButton : TownOfUsRoleButton<CupidRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Cupid.Ability.Bestow");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
-    public override Color TextOutlineColor => CupidRole.CupidColor;
+    public override Color TextOutlineColor => DivaniColors.Cupid;
     public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.ProtectCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => OptionGroupSingleton<CupidOptions>.Instance.ProtectDuration;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.CupidProtectButton;

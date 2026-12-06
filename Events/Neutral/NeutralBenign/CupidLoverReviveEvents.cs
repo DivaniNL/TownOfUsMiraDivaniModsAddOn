@@ -91,7 +91,7 @@ public static class CupidLoverReviveEvents
                 revived: cupid,
                 position: pos,
                 roleWhenAlive: liveRole,
-                flashColor: CupidRole.CupidColor,
+                flashColor: DivaniColors.Cupid,
                 revivedOwnerNotificationText: MiraLocaleManager.Get("DivaniMods.Role.Cupid.Notification.RevivedWithLovers"),
                 reviverOwnerNotificationText: null,
                 notificationIcon: DivaniAssets.CupidIcon.LoadAsset());

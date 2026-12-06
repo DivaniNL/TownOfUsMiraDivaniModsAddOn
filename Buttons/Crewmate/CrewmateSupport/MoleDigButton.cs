@@ -18,7 +18,7 @@ public sealed class MoleDigButton : TownOfUsRoleButton<MoleRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Mole.Ability.Dig");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => MoleRole.MoleColor;
+    public override Color TextOutlineColor => DivaniColors.Mole;
 
     public override float Cooldown =>
         Math.Clamp(OptionGroupSingleton<MoleOptions>.Instance.DigCooldown + MapCooldown, 5f, 120f);
@@ -90,7 +90,7 @@ public sealed class MoleDigButton : TownOfUsRoleButton<MoleRole>
             Role.PendingVents.Add(SavedPos.Value);
 
             var roomName = MiscUtils.GetRoomName(SavedPos.Value);
-            var hex = ColorUtility.ToHtmlStringRGB(MoleRole.MoleColor);
+            var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Mole);
             var notificationText = MiraLocaleManager
                 .Get("DivaniMods.Role.Mole.Notification.VentActivatesNextMeeting")
                 .Replace("<room>", roomName);

@@ -25,8 +25,7 @@ namespace DivaniMods.Roles.Crewmate.CrewmatePower;
 public sealed class WorkhorseRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniCrewRole, IWikiDiscoverable, IDoomable
 {
-    public static readonly Color WorkhorseColor = new Color32(0x92, 0xD4, 0xDA, 255);
-    private static string ColoredName => $"{WorkhorseRole.WorkhorseColor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Workhorse")}</color>";
+    private static string ColoredName => $"{DivaniColors.Workhorse.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Workhorse")}</color>";
 
     public bool IsPowerCrew => OptionGroupSingleton<WorkhorseOptions>.Instance.ContinuesGame;
 
@@ -34,7 +33,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Workhorse.LongDescription");
-    public Color RoleColor => WorkhorseRole.WorkhorseColor;
+    public Color RoleColor => DivaniColors.Workhorse;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -98,13 +97,13 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     {
         if (Player.AmOwner)
         {
-            Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
+            Coroutines.Start(MiscUtils.CoFlash(DivaniColors.Workhorse, alpha: 0.5f));
             ShowNotification(MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Notification.SecondList"));
         }
         else if (OptionGroupSingleton<WorkhorseOptions>.Instance.NotifyEvilsOnFirstList &&
                  IsRevealTarget(PlayerControl.LocalPlayer))
         {
-            Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
+            Coroutines.Start(MiscUtils.CoFlash(DivaniColors.Workhorse, alpha: 0.5f));
             ShowNotification(MiraLocaleManager.Get("DivaniMods.Role.Workhorse.Notification.FirstListFinished").Replace("<role>", ColoredName));
         }
     }
@@ -157,11 +156,11 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
     {
         Player.AddModifier<WorkhorseRevealModifier>();
         PlayerNameColor.Set(Player);
-        Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
+        Coroutines.Start(MiscUtils.CoFlash(DivaniColors.Workhorse, alpha: 0.5f));
 
         if (!IsAlliedWithEvils)
         {
-            RevealArrow = MiscUtils.CreateArrow(Player.transform, WorkhorseRole.WorkhorseColor);
+            RevealArrow = MiscUtils.CreateArrow(Player.transform, DivaniColors.Workhorse);
         }
 
         ShowNotification(IsEvilTarget(PlayerControl.LocalPlayer)
@@ -171,7 +170,7 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
 
     private void RevealOpponents()
     {
-        Coroutines.Start(MiscUtils.CoFlash(WorkhorseRole.WorkhorseColor, alpha: 0.5f));
+        Coroutines.Start(MiscUtils.CoFlash(DivaniColors.Workhorse, alpha: 0.5f));
 
         if (IsAlliedWithEvils)
         {
