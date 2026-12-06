@@ -8,6 +8,7 @@ using Reactor.Utilities.Attributes;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Impostor.ImpostorKilling;
 using DivaniMods.Networking.Impostor.ImpostorKilling;
+using TownOfUs;
 using TownOfUs.Networking;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -42,6 +43,7 @@ public sealed class MosquitoObject : MonoBehaviour
     private bool _stung;
     private bool _swatted;
     private bool _swatSoundPlayed;
+    private Camera? _pipCamera;
 
     [HideFromIl2Cpp]
     public void Configure(byte shooterId, byte targetId, Vector2 destination, bool aimbot)
@@ -87,6 +89,97 @@ public sealed class MosquitoObject : MonoBehaviour
         }
 
         _speed = speedMod * BeanBaseSpeed * SpeedMultiplier;
+        EnsurePiPCamera();
+    }
+
+    private void LateUpdate()
+    {
+        if (_pipCamera == null)
+        {
+            EnsurePiPCamera();
+        }
+
+        if (_pipCamera == null)
+        {
+            return;
+        }
+
+        var position = transform.position;
+        var cameraPosition = _pipCamera.transform.position;
+        _pipCamera.transform.position = new Vector3(position.x, position.y, cameraPosition.z);
+        ApplyPiPLayout();
+    }
+
+    private void OnDestroy()
+    {
+        if (_pipCamera != null)
+        {
+            UnityEngine.Object.Destroy(_pipCamera.gameObject);
+            _pipCamera = null;
+        }
+    }
+
+    private void EnsurePiPCamera()
+    {
+        var local = PlayerControl.LocalPlayer;
+        var mainCamera = Camera.main;
+        if (local == null || local.PlayerId != ShooterId || mainCamera == null)
+        {
+            return;
+        }
+
+        _pipCamera = UnityEngine.Object.Instantiate(mainCamera);
+        _pipCamera.gameObject.name = "Divani-MosquitoCam";
+        _pipCamera.gameObject.tag = "Untagged";
+        _pipCamera.orthographicSize = 1.5f;
+
+        for (var i = _pipCamera.transform.childCount - 1; i >= 0; i--)
+        {
+            UnityEngine.Object.Destroy(_pipCamera.transform.GetChild(i).gameObject);
+        }
+
+        var followerCamera = _pipCamera.GetComponent<FollowerCamera>();
+        if (followerCamera != null)
+        {
+            UnityEngine.Object.Destroy(followerCamera);
+        }
+
+        _pipCamera.nearClipPlane = -1f;
+        _pipCamera.depth = mainCamera.depth + 1f;
+        _pipCamera.gameObject.SetActive(true);
+    }
+
+    private void ApplyPiPLayout()
+    {
+        if (_pipCamera == null || Screen.width <= 0 || Screen.height <= 0)
+        {
+            return;
+        }
+
+        var location = ParasitePiPUtilities.GetEffectiveLocation();
+        var aspect = (float)Screen.height / Screen.width;
+        var width = Mathf.Clamp(0.3f * ParasitePiPUtilities.GetScaleMultiplier(), 0f, 1f);
+        var height = Mathf.Clamp(aspect * width, 0f, 1f);
+        var marginX = 0.04f;
+        var marginY = aspect * 0.04f;
+        var x = location switch
+        {
+            ParasitePiPLocation.TopRight or ParasitePiPLocation.MiddleRight or
+                ParasitePiPLocation.BottomRight => 1f - width - marginX,
+            _ => marginX
+        };
+        var y = location switch
+        {
+            ParasitePiPLocation.TopLeft or ParasitePiPLocation.TopRight => 1f - height - marginY,
+            ParasitePiPLocation.MiddleLeft or ParasitePiPLocation.MiddleRight => (1f - height) * 0.5f,
+            _ => marginY
+        };
+
+        _pipCamera.rect = new Rect(
+            Mathf.Clamp(x, 0f, 1f - width),
+            Mathf.Clamp(y, 0f, 1f - height),
+            width,
+            height);
     }
 
     private void Update()
