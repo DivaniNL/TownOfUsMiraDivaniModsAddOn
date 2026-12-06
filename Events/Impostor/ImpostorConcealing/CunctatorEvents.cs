@@ -1,10 +1,12 @@
 using System.Collections;
+using InnerNet;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using Reactor.Utilities;
 using DivaniMods.Options.Roles.Impostor.ImpostorConcealing;
 using DivaniMods.Roles.Impostor.ImpostorConcealing;
+using TownOfUs.Patches.Options;
 using UnityEngine;
 
 namespace DivaniMods.Events.Impostor.ImpostorConcealing;
@@ -14,7 +16,8 @@ public static class CunctatorEvents
     [RegisterEvent]
     public static void OnAfterMurder(AfterMurderEvent evt)
     {
-        if (evt.Source.Data?.Role is not CunctatorRole || evt.DeadBody == null)
+        var victimInfo = evt.Target.Data;
+        if (evt.Source.Data?.Role is not CunctatorRole || evt.DeadBody == null || victimInfo == null)
         {
             return;
         }
@@ -26,13 +29,39 @@ public static class CunctatorEvents
         }
 
         var body = evt.DeadBody;
+        VitalsBodyPatches.AddMissingPlayer(victimInfo);
         body.gameObject.SetActive(false);
-        Coroutines.Start(RevealBodyAfterDelay(body, delay));
+        Coroutines.Start(RevealBodyAfterDelay(body, victimInfo, delay));
     }
 
-    private static IEnumerator RevealBodyAfterDelay(DeadBody body, float delay)
+    private static IEnumerator RevealBodyAfterDelay(DeadBody body, NetworkedPlayerInfo victimInfo, float delay)
     {
         yield return new WaitForSeconds(delay);
+        VitalsBodyPatches.RemoveMissingPlayer(victimInfo);
+        if (Minigame.Instance is VitalsMinigame vitals)
+        {
+            foreach (var panel in vitals.GetComponentsInChildren<VitalsPanel>(true))
+            {
+                if (panel == null || panel.PlayerInfo == null || panel.PlayerInfo.PlayerId != victimInfo.PlayerId)
+                {
+                    continue;
+                }
+
+                if (victimInfo.IsDead)
+                {
+                    panel.SetDead();
+                }
+                else if (victimInfo.Disconnected)
+                {
+                    panel.SetDisconnected();
+                }
+                else
+                {
+                    panel.SetAlive();
+                }
+            }
+        }
+
         if (body != null)
         {
             body.gameObject.SetActive(true);

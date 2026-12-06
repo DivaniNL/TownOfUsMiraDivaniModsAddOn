@@ -8,9 +8,11 @@ using MiraAPI.GameOptions;
 using MiraAPI.Utilities;
 using Reactor.Utilities;
 using System.Collections;
+using InnerNet;
 using TownOfUs.Modules;
 using TownOfUs.Modules.ControlSystem;
 using TownOfUs.Networking;
+using TownOfUs.Patches.Options;
 using TownOfUs.Roles.Impostor;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -21,6 +23,7 @@ public static class MonsterState
 {
     private static readonly Dictionary<byte, List<byte>> stomachs = [];
     private static readonly Dictionary<byte, byte> eatenBy = [];
+    private static readonly Dictionary<byte, NetworkedPlayerInfo> missingStomachVitals = [];
     private static readonly HashSet<byte> pendingDigestSort = [];
     private static IEnumerator? spectateRoutine;
 
@@ -60,6 +63,11 @@ public static class MonsterState
             stomachs[MonsterId] = list = [];
         list.Add(victimId);
         eatenBy[victimId] = MonsterId;
+        if (victim.Data != null && !missingStomachVitals.ContainsKey(victimId))
+        {
+            missingStomachVitals[victimId] = victim.Data;
+            VitalsBodyPatches.AddMissingPlayer(victim.Data);
+        }
 
         BreakControllingEffects(victim);
 
@@ -129,6 +137,33 @@ public static class MonsterState
     {
         MonsterDevourAnimation.RemoveHidingVictim(victimId);
         pendingDigestSort.Remove(victimId);
+        if (missingStomachVitals.Remove(victimId, out var playerInfo))
+        {
+            VitalsBodyPatches.RemoveMissingPlayer(playerInfo);
+            if (Minigame.Instance is VitalsMinigame vitals)
+            {
+                foreach (var panel in vitals.GetComponentsInChildren<VitalsPanel>(true))
+                {
+                    if (panel == null || panel.PlayerInfo == null || panel.PlayerInfo.PlayerId != playerInfo.PlayerId)
+                    {
+                        continue;
+                    }
+
+                    if (playerInfo.IsDead)
+                    {
+                        panel.SetDead();
+                    }
+                    else if (playerInfo.Disconnected)
+                    {
+                        panel.SetDisconnected();
+                    }
+                    else
+                    {
+                        panel.SetAlive();
+                    }
+                }
+            }
+        }
     }
 
     public static void DigestAll(byte MonsterId)
@@ -270,13 +305,20 @@ public static class MonsterState
         foreach (var victimId in eatenBy.Keys.ToList())
         {
             var victim = MiscUtils.PlayerById(victimId);
-            if (victim == null) continue;
+            if (victim != null)
+            {
+                victim.Visible = true;
+                victim.moveable = true;
+                var collider = victim.GetComponent<Collider2D>();
+                if (collider != null) collider.enabled = true;
+            }
 
-            victim.Visible = true;
-            victim.moveable = true;
-            var collider = victim.GetComponent<Collider2D>();
-            if (collider != null) collider.enabled = true;
-            MonsterDevourAnimation.RemoveHidingVictim(victimId);
+            ClearVictimHideState(victimId);
+        }
+
+        foreach (var victimId in missingStomachVitals.Keys.ToList())
+        {
+            ClearVictimHideState(victimId);
         }
 
         stomachs.Clear();
