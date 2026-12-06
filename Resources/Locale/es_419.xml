@@ -443,6 +443,11 @@
     <string name="DivaniMods.Role.Deadlock.Ability.Lockdown.Description">Desactiva temporalmente todas las tareas de los Tripulantes.</string>
     <string name="DivaniMods.Role.Deadlock.Button.Unlock">DESBLOQUEAR</string>
     <string name="DivaniMods.Role.Deadlock.Timer.Lockdown">BLOQUEO</string>
+    <string name="DivaniMods.Role.Deadlock.Timer.LockdownActive">BLOQUEO ACTIVO</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.LockdownStarted">Bloqueo iniciado.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.TaskLockdownStarted">Bloqueo de tareas iniciado.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.LockdownEnded">Bloqueo finalizado.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.TaskLockdownEnded">Bloqueo de tareas finalizado.</string>
 
     <!-- Opciones del Bloqueador -->
     <string name="DivaniMods.Options.Deadlock.LockdownDuration">Duración del Bloqueo</string>

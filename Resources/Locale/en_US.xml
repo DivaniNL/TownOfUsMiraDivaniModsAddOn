@@ -448,6 +448,11 @@
     <string name="DivaniMods.Role.Deadlock.Ability.Lockdown.Description">Temporarily disable all crewmate tasks.</string>
     <string name="DivaniMods.Role.Deadlock.Button.Unlock">UNLOCK</string>
     <string name="DivaniMods.Role.Deadlock.Timer.Lockdown">LOCKDOWN</string>
+    <string name="DivaniMods.Role.Deadlock.Timer.LockdownActive">LOCKDOWN ACTIVE</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.LockdownStarted">Lockdown started.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.TaskLockdownStarted">Task lockdown started.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.LockdownEnded">Lockdown ended.</string>
+    <string name="DivaniMods.Role.Deadlock.Notification.TaskLockdownEnded">Task lockdown ended.</string>
     <!-- Deadlock Options -->
     <string name="DivaniMods.Options.Deadlock.LockdownDuration">Lockdown Duration</string>
     <string name="DivaniMods.Options.Deadlock.LockdownCooldown">Lockdown Cooldown</string>

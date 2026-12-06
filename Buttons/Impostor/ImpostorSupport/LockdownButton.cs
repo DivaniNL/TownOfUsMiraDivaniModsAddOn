@@ -40,9 +40,10 @@ public sealed class LockdownButton : TownOfUsButton
 
     private void ApplyUses(int amount)
     {
+        amount = Mathf.Max(0, amount);
         if (Button == null)
         {
-            UsesLeft = Mathf.Max(0, amount);
+            UsesLeft = amount;
             return;
         }
 
@@ -75,7 +76,57 @@ public sealed class LockdownButton : TownOfUsButton
             return false;
         }
 
-        return base.CanUse();
+        if (!EffectActive && LimitedUses && UsesLeft <= 0)
+        {
+            return false;
+        }
+
+        if (!base.CanUse())
+        {
+            return false;
+        }
+
+        if (!EffectActive)
+        {
+            var ship = ShipStatus.Instance;
+            if (ship?.Systems != null &&
+                ship.Systems.TryGetValue(SystemTypes.Sabotage, out var sabotageSystem) &&
+                sabotageSystem?.TryCast<SabotageSystemType>() is { AnyActive: true })
+            {
+                return false;
+            }
+        }
+
+        return (Timer <= 0f && !EffectActive) ||
+               (EffectActive && Timer <= EffectDuration - 2f);
+    }
+
+    public override bool IsEffectCancellable() =>
+        IsLockdownActive && Timer <= EffectDuration - 2f;
+
+    public override void ClickHandler()
+    {
+        if (EffectActive)
+        {
+            if (!CanUse() || !IsEffectCancellable())
+            {
+                return;
+            }
+
+            var player = PlayerControl.LocalPlayer;
+            if (player == null)
+            {
+                return;
+            }
+
+            RpcEndLockdown(player);
+            EffectActive = false;
+            Timer = Cooldown;
+            Button?.SetDisabled();
+            return;
+        }
+
+        base.ClickHandler();
     }
 
     protected override void OnClick()
@@ -86,29 +137,16 @@ public sealed class LockdownButton : TownOfUsButton
             return;
         }
 
-        if (LimitedUses)
-        {
-            UsesLeft--;
-            Button?.SetUsesRemaining(UsesLeft);
-        }
-
-        if (HasEffect)
-        {
-            EffectActive = true;
-            Timer = EffectDuration;
-        }
-
         RpcStartLockdown(player);
     }
 
     public override void OnEffectEnd()
     {
-        if (!EffectActive)
+        if (!IsLockdownActive)
         {
             return;
         }
 
-        EffectActive = false;
         var player = PlayerControl.LocalPlayer;
         if (player != null && player.AmOwner)
         {
@@ -124,8 +162,14 @@ public sealed class LockdownButton : TownOfUsButton
             return;
         }
 
+        if (IsLockdownActive)
+        {
+            return;
+        }
+
         IsLockdownActive = true;
         LockdownTimeRemaining = OptionGroupSingleton<DeadlockOptions>.Instance.LockdownDuration;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Button.Unlock"));
 
         if (ControlsDoorsAndSabotage)
         {
@@ -159,8 +203,10 @@ public sealed class LockdownButton : TownOfUsButton
             return;
         }
 
+        var wasActive = IsLockdownActive;
         IsLockdownActive = false;
         LockdownTimeRemaining = 0f;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
         if (_lockdownClosedDoors)
         {
             SetDoorsLocked(false);
@@ -168,7 +214,7 @@ public sealed class LockdownButton : TownOfUsButton
             _lockdownClosedDoors = false;
         }
 
-        if (sender.AmOwner)
+        if (wasActive && sender.AmOwner)
         {
             var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deadlock);
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
@@ -297,18 +343,24 @@ public sealed class LockdownButton : TownOfUsButton
 
         IsLockdownActive = false;
         LockdownTimeRemaining = 0f;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
+        if (Instance != null)
+        {
+            Instance.EffectActive = false;
+            Instance.Timer = Instance.Cooldown;
+        }
         Instance?.ResetCharges();
     }
 
     public void AddCharges(int amount)
     {
-        if (amount <= 0)
+        if (amount == 0)
         {
             return;
         }
 
         var cap = MaxUses > 0 ? MaxUses : int.MaxValue;
-        ApplyUses(Mathf.Min(cap, UsesLeft + amount));
+        ApplyUses((int)Math.Clamp((long)UsesLeft + amount, 0L, cap));
     }
 
     public void ResetCharges()
