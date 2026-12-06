@@ -27,17 +27,16 @@ public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
         return role is SentinelRole;
     }
 
-    private static bool BeaconVisibleNow()
+    private static bool ShouldShowButton()
     {
         var player = PlayerControl.LocalPlayer;
         if (player == null || player.Data == null || player.Data.IsDead) return false;
-        if (player.Data.Role is not SentinelRole) return false;
-        return BeaconManager.IsInRoom(player.GetTruePosition());
+        return player.Data.Role is SentinelRole;
     }
 
     public override void SetActive(bool visible, RoleBehaviour role)
     {
-        Button?.ToggleVisible(visible && Enabled(role) && BeaconVisibleNow());
+        Button?.ToggleVisible(visible && Enabled(role) && ShouldShowButton());
     }
 
     protected override void FixedUpdate(PlayerControl playerControl)
@@ -49,7 +48,7 @@ public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
 
         var hudActive = HudManager.Instance.UseButton.isActiveAndEnabled ||
                         HudManager.Instance.PetButton.isActiveAndEnabled;
-        Button?.gameObject.SetActive(hudActive && BeaconVisibleNow());
+        Button?.gameObject.SetActive(hudActive && ShouldShowButton());
     }
 
     public override bool CanUse()
@@ -66,12 +65,12 @@ public sealed class PlaceBeaconButton : TownOfUsRoleButton<SentinelRole>
         if (_isPlacing) return false;
 
         int maxBeacons = (int)OptionGroupSingleton<SentinelOptions>.Instance.MaxBeacons;
-        if (BeaconManager.BeaconsPlaced >= maxBeacons) return false;
+        var remainingBeacons = Mathf.Max(0, maxBeacons - BeaconManager.BeaconsPlaced);
+        SetUses(remainingBeacons);
+        if (remainingBeacons == 0) return false;
 
         var position = player.GetTruePosition();
         if (!BeaconManager.IsInRoom(position)) return false;
-
-        SetUses(maxBeacons - BeaconManager.BeaconsPlaced);
 
         return base.CanUse();
     }
