@@ -14,6 +14,9 @@ public static class DivaniColors
     public static readonly Color Cunctator = TownOfUsColors.Impostor;
     public static readonly Color Deadlock = TownOfUsColors.Impostor;
     public static readonly Color Sentinel = new Color32(244, 169, 60, 255);
+    public static readonly Color Chameleon = new Color32(122, 220, 193, 255);
+    public static readonly Color Decryptor = new Color32(0, 102, 0, 255);
+    public static readonly Color Inspector = new Color32(15, 40, 135, 255);
     public static readonly Color Portalmaker = new Color32(12, 107, 245, 255);
     public static readonly Color Workhorse = new Color32(146, 212, 218, 255);
     public static readonly Color Mentor = new Color32(150, 150, 200, 255);

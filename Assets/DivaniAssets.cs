@@ -52,6 +52,8 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> TelecomChatHover { get; } = new LoadableResourceAsset($"{ShortPath}.TelecomChatHover.png");
     public static LoadableAsset<Sprite> TelecomChatOpen { get; } = new LoadableResourceAsset($"{ShortPath}.TelecomChatOpen.png");
     public static LoadableAsset<Sprite> TelecomChatBubble { get; } = new LoadableResourceAsset($"{ShortPath}.ChatTelecomBubble.png");
+    public static LoadableAsset<Sprite> ChameleonVent { get; } = new LoadableResourceAsset($"{ShortPath}.ChameleonVent.png");
+    public static LoadableAsset<Sprite> RitualistRitual { get; } = new LoadableResourceAsset($"{ShortPath}.RitualistRitual.png");
 
     public static LoadableAsset<Sprite> ThiefIcon { get; } = new LoadableResourceAsset($"{IconPath}.Thief.png", 200);
     public static LoadableAsset<Sprite> DeathnoteIcon { get; } = new LoadableResourceAsset($"{IconPath}.Deathnote.png", 200);
@@ -78,6 +80,12 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> MonsterIcon { get; } = new LoadableResourceAsset($"{IconPath}.Monster.png", 200);
     public static LoadableAsset<Sprite> MoleIcon { get; } = new LoadableResourceAsset($"{IconPath}.Mole.png", 200);
     public static LoadableAsset<Sprite> TelecomIcon { get; } = new LoadableResourceAsset($"{IconPath}.Telecom.png", 200);
+    public static LoadableAsset<Sprite> ChameleonIcon { get; } = new LoadableResourceAsset($"{IconPath}.Chameleon.png", 200);
+    public static LoadableAsset<Sprite> DecryptorIcon { get; } = new LoadableResourceAsset($"{IconPath}.Decryptor.png", 200);
+    public static LoadableAsset<Sprite> InspectorIcon { get; } = new LoadableResourceAsset($"{IconPath}.Inspector.png", 200);
+    public static LoadableAsset<Sprite> DiplomatIcon { get; } = new LoadableResourceAsset($"{IconPath}.Diplomat.png", 200);
+    public static LoadableAsset<Sprite> DisruptorIcon { get; } = new LoadableResourceAsset($"{IconPath}.Disruptor.png", 200);
+    public static LoadableAsset<Sprite> RitualistIcon { get; } = new LoadableResourceAsset($"{IconPath}.Ritualist.png", 200);
     public static LoadableAsset<Sprite> MonsterDevourButton { get; } = new LoadableResourceAsset($"{ShortPath}.MonsterDevour.png");
 
     public static LoadableAsset<Sprite> WatcherWatchButton { get; } = new LoadableResourceAsset($"{ShortPath}.WatcherWatch.png");
@@ -148,6 +156,9 @@ public static class DivaniAssets
     public static LoadableAsset<AudioClip> TelecomMessageSound { get; } = new LoadableAudioResourceAsset($"{ShortPath}.TelecomMessageSound.wav");
     public static LoadableAsset<AudioClip> MonsterDevourSound { get; } = new LoadableAudioResourceAsset($"{ShortPath}.MonsterSwallowSound.wav");
     public static LoadableAsset<AudioClip> MonsterIntroSound { get; } = new LoadableAudioResourceAsset($"{ShortPath}.MonsterIntro.wav");
+    public static LoadableAsset<AudioClip> InspectorPublish { get; } = new LoadableAudioResourceAsset($"{ShortPath}.InspectorPublish.wav");
+    public static LoadableAsset<AudioClip> RitualistRit { get; } = new LoadableAudioResourceAsset($"{ShortPath}.RitualistRitual.wav");
+    public static LoadableAsset<AudioClip> DiplomatIntro { get; } = new LoadableAudioResourceAsset($"{ShortPath}.DiplomatIntro.wav");
 
     public static LoadableAsset<AudioClip> DutchDoorOpen { get; } = new LoadableAudioResourceAsset($"{ShortPath}.DoorOpen.wav");
     public static LoadableAsset<AudioClip> DutchDoorClose { get; } = new LoadableAudioResourceAsset($"{ShortPath}.DoorClose.wav");
@@ -169,6 +180,11 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> SummonerMeetingInactive { get; } = new LoadableResourceAsset($"{ShortPath}.SummonerMeetingInactive.png", 440f);
     public static LoadableAsset<Sprite> ObfuscateActive { get; } = new LoadableResourceAsset($"{ShortPath}.ObfuscateActive.png", 300f);
     public static LoadableAsset<Sprite> ObfuscateInactive { get; } = new LoadableResourceAsset($"{ShortPath}.ObfuscateDisabled.png", 300f);
+    public static LoadableAsset<Sprite> InspectorInspect { get; } = new LoadableResourceAsset($"{ShortPath}.InspectorInspect.png", 300f);
+    public static LoadableAsset<Sprite> DiplomatManipulate { get; } = new LoadableResourceAsset($"{ShortPath}.DiplomatManipulate.png", 300f);
+    public static LoadableAsset<Sprite> RitualistEliminate { get; } = new LoadableResourceAsset($"{ShortPath}.RitualistEliminate.png", 300f);
+    public static LoadableAsset<Sprite> InspectorPublishButton { get; } = new LoadableResourceAsset($"{ShortPath}.InspectorPublish.png", 300f);
+    public static LoadableAsset<Sprite> InspectorForgeButton { get; } = new LoadableResourceAsset($"{ShortPath}.InspectorForge.png", 300f);
 
     public static readonly AssetBundle Bundle = AssetBundleManager.Load("divanimods-bundle");
     public static LoadableBundleAsset<GameObject> PortalPrefab { get; } = new("Portal.prefab", Bundle);
@@ -193,4 +209,10 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> SentinelBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.SentinelBanner.png");
     public static LoadableAsset<Sprite> SummonerBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.SummonerBanner.png");
     public static LoadableAsset<Sprite> MageBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.MageBanner.png");
+    public static LoadableAsset<Sprite> ChameleonBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.ChameleonBanner.png");
+    public static LoadableAsset<Sprite> DecryptorBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.DecryptorBanner.png");
+    public static LoadableAsset<Sprite> InspectorBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.InspectorBanner.png");
+    public static LoadableAsset<Sprite> DisruptorBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.DisruptorBanner.png");
+    public static LoadableAsset<Sprite> DiplomatBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.DiplomatBanner.png");
+    public static LoadableAsset<Sprite> RitualistBanner { get; } = new LoadableResourceAsset($"{ShortPath}.OptionBanners.RitualistBanner.png");
 }

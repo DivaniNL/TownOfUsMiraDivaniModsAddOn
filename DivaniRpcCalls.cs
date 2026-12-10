@@ -66,4 +66,10 @@ public enum DivaniRpcCalls : uint
     DeathnoteNotePlayer = 300,
     DeathnoteClearNotes = 301,
     DeathnoteTriggerNotes = 302,
+
+    DecryptorAlert = 303,
+    InspectorPublish = 304,
+    DiplomatReveal = 305,
+    RitualistRitualize = 306,
+    RitualistEliminate = 307,
 }
