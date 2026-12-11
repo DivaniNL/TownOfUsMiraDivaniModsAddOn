@@ -62,6 +62,9 @@ public enum DivaniRpcCalls : uint
     RecruiterSetRecruited = 257,
     MentorSetLessonTarget = 258,
     MentorLesson = 259,
+    RetributionistStartRevenge = 260,
+    RetributionistRevenge = 261,
+    RetributionistRevengeFailed = 262,
 
     DeathnoteNotePlayer = 300,
     DeathnoteClearNotes = 301,

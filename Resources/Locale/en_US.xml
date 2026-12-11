@@ -88,6 +88,7 @@
     <string name="DivaniMods.Role.VengefulSoul.Notification.OnTheLoose">A Vengeful Soul is on the loose...</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.SeekRevenge">You are a Vengeful Soul. Seek revenge on your killer!</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.RevengeComplete">Your revenge is complete. You returned to the ship.</string>
+    <string name="DivaniMods.Role.VengefulSoul.Notification.RevengeCompleteNoRevive">Your revenge is complete, but you will not return to the ship.</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.LoverRevived">Your lover took their revenge. You returned to the ship.</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.RevengeFailed">Your revenge failed.</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.KillerSurvived">The Vengeful Soul failed to take its revenge. You live to fight another day.</string>
@@ -128,7 +129,10 @@
     <string name="DivaniMods.Options.Retributionist.RevengeTimer.Airship">Revenge Timer (Airship)</string>
     <string name="DivaniMods.Options.Retributionist.VengefulSoulSpeed">Vengeful Soul Speed</string>
     <string name="DivaniMods.Options.Retributionist.VengefulSoulVisibleTo">Vengeful Soul Visible To</string>
-    <string name="DivaniMods.Options.Retributionist.TurnIntoSoulOnce">Only Turn Into Vengeful Soul Once</string>
+    <string name="DivaniMods.Options.Retributionist.MaximumRevenges">Maximum Revenges</string>
+    <string name="DivaniMods.Options.Retributionist.ReturnAfterRevenge">Return To Life After Successful Revenge</string>
+    <string name="DivaniMods.Options.Retributionist.PerishAfterNextMeeting">Perish After Next Meeting</string>
+    <string name="DivaniMods.Options.Retributionist.KillerSeesArrow">Killer Sees Arrow To Vengeful Soul</string>
     <string name="DivaniMods.Options.Retributionist.StallGame">Continues Game In Final 3</string>
     <string name="DivaniMods.Options.Retributionist.RevengeBreaksShields">Revenge Breaks Through Shields</string>
     <string name="DivaniMods.Options.Retributionist.RevengeOnCrewmateKill">Revenge Triggers On Crewmate Kill</string>
