@@ -30,4 +30,5 @@ public static class DivaniColors
     public static readonly Color Monster = new Color32(107, 179, 48, 255);
     public static readonly Color Watcher = new Color32(211, 166, 53, 255);
     public static readonly Color Duelist = new Color32(244, 237, 90, 255);
+    public static readonly Color Bookie = TownOfUsColors.Impostor;
 }

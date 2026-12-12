@@ -1005,4 +1005,19 @@
     <string name="DivaniMods.Options.AllianceModifiers">Alliance Modifiers</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Amount">Betrayer Amount</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Chance">Betrayer Chance</string>
+    <string name="DivaniMods.Role.Bookie">Bookie</string>
+    <string name="DivaniMods.Role.Bookie.Description">Take a chance on a random hidden effect.</string>
+    <string name="DivaniMods.Role.Bookie.MedDescription">Once each round, spin the wheel to receive a hidden local effect until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.LongDescription">Once each round, spin the wheel to receive a random hidden effect that lasts until the next meeting. Effects are applied locally and cannot be seen by other players.</string>
+    <string name="DivaniMods.Role.Bookie.Ability.Roll">Roll</string>
+    <string name="DivaniMods.Role.Bookie.Ability.Roll.Description">Spin the wheel for a random effect that lasts until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Vision">Vision</string>
+    <string name="DivaniMods.Role.Bookie.Effect.LowerCooldown">Lower Cooldown</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Colorblind">Colorblind</string>
+    <string name="DivaniMods.Role.Bookie.Effect.ReducedVision">Reduced Vision</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Drunk">Drunk</string>
+    <string name="DivaniMods.Role.Bookie.Effect.ShuffledNames">Shuffled Names</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Buff">Buff</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Debuff">Debuff</string>
+    <string name="DivaniMods.Role.Bookie.Effect.HighStakes">High Stakes</string>
 </resources>
