@@ -1,0 +1,352 @@
+using System;
+using System.Collections;
+using DivaniMods.Assets;
+using DivaniMods.Modifiers.Impostor;
+using Il2CppInterop.Runtime.Attributes;
+using MiraAPI.Hud;
+using MiraAPI.Patches.Stubs;
+using MiraAPI.Translation;
+using MiraAPI.Utilities;
+using Reactor.Utilities.Attributes;
+using Reactor.Utilities.Extensions;
+using TMPro;
+using TownOfUs.Assets;
+using TownOfUs.Utilities;
+using UnityEngine;
+
+namespace DivaniMods.Modules.Bookie;
+
+[RegisterInIl2Cpp]
+public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
+{
+    private const float SpinSeconds = 5f;
+    private const int Laps = 3;
+    private const float IconSize = 2.8f;
+    private const float CardRadius = 1.85f;
+
+    private static readonly Color Background = new Color32(24, 0, 0, 215);
+    public Transform RolesHolder = null!;
+    public GameObject CardTemplate = null!;
+    public TextMeshPro StatusText = null!;
+    public TextMeshPro EffectName = null!;
+    public TextMeshPro EffectKind = null!;
+    public SpriteRenderer EffectIcon = null!;
+    public GameObject RedRing = null!;
+    public GameObject WarpRing = null!;
+
+    private readonly List<GameObject> _selections = [];
+    private List<BookieEffect> _slots = [];
+    private Action<BookieEffect> _onPicked = _ => { };
+    private int _lit = -1;
+
+    private void Awake()
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Awake called");
+        RolesHolder = transform.FindChild("Roles");
+        CardTemplate = transform.FindChild("RoleCardHolder")?.gameObject;
+        if (CardTemplate != null)
+        {
+            CardTemplate.SetActive(false);
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] RolesHolder: {RolesHolder != null}, CardTemplate: {CardTemplate != null}");
+
+        var status = transform.FindChild("Status");
+        if (status != null)
+        {
+            StatusText = status.GetComponent<TextMeshPro>();
+            EffectName = status.FindChild("RoleName")?.GetComponent<TextMeshPro>();
+            EffectKind = status.FindChild("RoleTeam")?.GetComponent<TextMeshPro>();
+            EffectIcon = status.FindChild("RoleImage")?.GetComponent<SpriteRenderer>();
+            RedRing = status.FindChild("RoleRing")?.gameObject;
+            WarpRing = status.FindChild("RingWarp")?.gameObject;
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Status: {status != null}, StatusText: {StatusText != null}, EffectName: {EffectName != null}, EffectKind: {EffectKind != null}, EffectIcon: {EffectIcon != null}, RedRing: {RedRing != null}, WarpRing: {WarpRing != null}");
+
+        var font = HudManager.Instance?.TaskPanel?.taskText;
+        if (font != null)
+        {
+            foreach (var text in new[] { StatusText, EffectName, EffectKind })
+            {
+                if (text != null)
+                {
+                    text.font = font.font;
+                    text.fontMaterial = font.fontMaterial;
+                    text.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        if (StatusText != null)
+            StatusText.text = MiraLocaleManager.Get("DivaniMods.Role.Bookie.Ability.SpinWheel", "Spin the Wheel");
+        if (EffectIcon != null) EffectIcon.gameObject.SetActive(false);
+        if (RedRing != null) RedRing.SetActive(false);
+        if (WarpRing != null) WarpRing.SetActive(false);
+    }
+
+    public static BookieWheelMinigame Create()
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Creating wheel minigame...");
+        var prefab = TouAssets.AltRoleSelectionGame.LoadAsset();
+        if (prefab == null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] AltRoleSelectionGame prefab not found!");
+            return null!;
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Prefab loaded, instantiating...");
+        var gameObject = Instantiate(prefab, HudManager.Instance?.transform);
+        if (gameObject == null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] Failed to instantiate prefab!");
+            return null!;
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] GameObject created: {gameObject.name}, active: {gameObject.activeInHierarchy}");
+
+        var existingMinigame = gameObject.GetComponent<Minigame>();
+        if (existingMinigame != null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Destroying existing Minigame component...");
+            existingMinigame.DestroyImmediate();
+        }
+        gameObject.SetActive(false);
+
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Adding BookieWheelMinigame component...");
+        var wheel = gameObject.AddComponent<BookieWheelMinigame>();
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Wheel minigame created: {wheel != null}, Instance: {Minigame.Instance != null}");
+        return wheel;
+    }
+
+    [HideFromIl2Cpp]
+    public void Open(List<BookieEffect> slots, Action<BookieEffect> onPicked)
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Open called with {slots?.Count ?? 0} slots");
+        if (this == null || gameObject == null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] Minigame not properly created!");
+            return;
+        }
+
+        _slots = slots;
+        _onPicked = onPicked;
+
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Starting CoOpen coroutine...");
+        Coroutines.Start(CoOpen(this));
+    }
+
+    private static IEnumerator CoOpen(BookieWheelMinigame minigame)
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen started, waiting for ExileController...");
+        float waitTime = 0f;
+        while (ExileController.Instance && waitTime < 10f)
+        {
+            yield return new WaitForSeconds(0.65f);
+            waitTime += 0.65f;
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Still waiting for ExileController... ({waitTime:F1}s)");
+        }
+
+        if (ExileController.Instance)
+        {
+            DivaniModsPlugin.Instance?.Log.LogWarning("[Bookie] ExileController still active after 10s, proceeding anyway");
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] ExileController done, activating minigame...");
+        if (minigame != null && minigame.gameObject != null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Setting GameObject active: {minigame.gameObject.name}");
+            minigame.gameObject.SetActive(true);
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] GameObject active: {minigame.gameObject.activeInHierarchy}");
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Calling Setup()...");
+            minigame.Setup();
+        }
+        else
+        {
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] Minigame or gameObject is null in CoOpen!");
+        }
+    }
+
+    public override void Close()
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Close called");
+        if (HudManager.Instance != null)
+        {
+            HudManager.Instance.StartCoroutine(HudManager.Instance.CoFadeFullScreen(Background, Color.clear));
+        }
+        MinigameStubs.Close(this);
+    }
+
+    private void Setup()
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Setup() called");
+        if (HudManager.Instance != null)
+        {
+            HudManager.Instance.StartCoroutine(HudManager.Instance.CoFadeFullScreen(Color.clear, Background));
+        }
+
+        if (StatusText != null) StatusText.gameObject.SetActive(true);
+        if (EffectName != null) EffectName.gameObject.SetActive(true);
+        if (EffectKind != null) EffectKind.gameObject.SetActive(true);
+        if (EffectIcon != null) EffectIcon.gameObject.SetActive(true);
+        if (RedRing != null) RedRing.SetActive(true);
+        if (WarpRing != null) WarpRing.SetActive(true);
+
+        if (_slots == null || _slots.Count == 0 || RolesHolder == null || CardTemplate == null)
+        {
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] Wheel slots or card template are unavailable!");
+            Close();
+            return;
+        }
+
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Creating {_slots.Count} cards...");
+        var finalSize = 0.5f - (_slots.Count / 2 + 1) * 0.015f;
+        for (var i = 0; i < _slots.Count; i++)
+        {
+            CreateCard(i, finalSize);
+        }
+
+        TransType = TransitionType.None;
+        base.Begin(null);
+
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Starting spin coroutine...");
+        Coroutines.Start(CoSpin());
+    }
+
+    private void CreateCard(int index, float finalSize)
+    {
+        var effect = _slots[index];
+        var holder = Instantiate(CardTemplate, RolesHolder);
+        var card = holder.transform.GetChild(0);
+        var nameText = card.GetChild(0).GetComponent<TextMeshPro>();
+        var icon = card.GetChild(1).GetComponent<SpriteRenderer>();
+        var kindText = card.GetChild(2).GetComponent<TextMeshPro>();
+        var selection = card.GetChild(3).gameObject;
+
+        foreach (var collider in card.GetComponentsInChildren<Collider2D>(true))
+        {
+            collider.enabled = false;
+        }
+
+        var angle = 2f * Mathf.PI / _slots.Count * index;
+        holder.transform.localPosition = new Vector3(CardRadius * Mathf.Cos(angle), 0.1f + CardRadius * Mathf.Sin(angle), -1f);
+        holder.name = effect + " Slot";
+
+        nameText.text = EffectLabel(effect);
+        nameText.color = Color.white;
+        kindText.text = KindLabel(effect);
+        kindText.color = Color.white;
+        var effectIcon = BookieWheelSlots.GetIcon(effect).LoadAsset() ?? DivaniAssets.BookieIcon.LoadAsset();
+        icon.sprite = effectIcon;
+        icon.color = Color.white;
+        icon.SetSizeLimit(IconSize);
+
+        selection.SetActive(false);
+        _selections.Add(selection);
+
+        card.localScale = Vector3.one * finalSize;
+        holder.SetActive(true);
+    }
+
+    private void Highlight(int index)
+    {
+        if (_lit >= 0)
+        {
+            _selections[_lit].SetActive(false);
+        }
+
+        _lit = index;
+        _selections[index].SetActive(true);
+
+        var effect = _slots[index];
+        EffectName.text = EffectLabel(effect);
+        EffectName.color = Color.white;
+        EffectKind.text = KindLabel(effect);
+        EffectKind.color = Color.white;
+        var effectIcon = BookieWheelSlots.GetIcon(effect).LoadAsset() ?? DivaniAssets.BookieIcon.LoadAsset();
+        EffectIcon.sprite = effectIcon;
+        EffectIcon.color = Color.white;
+        EffectIcon.SetSizeLimit(IconSize);
+    }
+
+    [HideFromIl2Cpp]
+    private IEnumerator CoSpin()
+    {
+        yield return new WaitForSeconds(0.6f);
+
+        var count = _slots.Count;
+        var winner = UnityEngine.Random.RandomRangeInt(0, count);
+        var total = Laps * count + winner;
+        var last = -1;
+
+        for (var t = 0f; t < SpinSeconds; t += Time.deltaTime)
+        {
+            if (Interrupted())
+            {
+                yield break;
+            }
+
+            var k = t / SpinSeconds;
+            var index = (int)(total * (1f - Mathf.Pow(1f - k, 3f))) % count;
+            if (index != last)
+            {
+                Highlight(index);
+                last = index;
+            }
+
+            yield return null;
+        }
+
+        if (Interrupted())
+        {
+            yield break;
+        }
+
+        Highlight(winner);
+        yield return new WaitForSeconds(1.2f);
+
+        if (Interrupted())
+        {
+            yield break;
+        }
+
+        var wonEffect = _slots[winner];
+        _onPicked(wonEffect);
+
+        var notificationText = MiraLocaleManager.Get($"DivaniMods.Role.Bookie.Notification.Effect.{wonEffect}");
+
+        var notificationIcon = BookieWheelSlots.GetIcon(wonEffect).LoadAsset() ?? DivaniAssets.BookieIcon.LoadAsset();
+
+        Helpers.CreateAndShowNotification(
+            $"<b><color=#{ColorUtility.ToHtmlStringRGB(DivaniColors.Bookie)}>{notificationText}</color></b>",
+            Color.white,
+            new Vector3(0f, 1f, -20f),
+            spr: notificationIcon);
+
+        Close();
+    }
+
+    private bool Interrupted()
+    {
+        if (!this)
+        {
+            return true;
+        }
+
+        if (!MeetingHud.Instance && !PlayerControl.LocalPlayer.Data.IsDead)
+        {
+            return false;
+        }
+
+        Close();
+        return true;
+    }
+
+    private static string EffectLabel(BookieEffect effect) =>
+        MiraLocaleManager.Get($"DivaniMods.Role.Bookie.Effect.{effect}");
+
+    private static string KindLabel(BookieEffect effect) =>
+        MiraLocaleManager.Get(BookieWheelSlots.IsBuff(effect)
+            ? "DivaniMods.Role.Bookie.Effect.Buff"
+            : "DivaniMods.Role.Bookie.Effect.Debuff");
+}

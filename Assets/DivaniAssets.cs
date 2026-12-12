@@ -41,6 +41,7 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> CupidProtectTwoButton { get; } = new LoadableResourceAsset($"{ShortPath}.CupidProtectTwo.png");
     public static LoadableAsset<Sprite> MageChangeSpellButton { get; } = new LoadableResourceAsset($"{ShortPath}.MageChangeSpell.png");
     public static LoadableAsset<Sprite> MageShockShieldButton { get; } = new LoadableResourceAsset($"{ShortPath}.MageShockShield.png");
+    public static LoadableAsset<Sprite> GambleButton { get; } = new LoadableResourceAsset($"{ShortPath}.GambleButton.png");
     public static LoadableAsset<Sprite> MageEnergizeButton { get; } = new LoadableResourceAsset($"{ShortPath}.MageEnergize.png");
     public static LoadableAsset<Sprite> MageIllusionButton { get; } = new LoadableResourceAsset($"{ShortPath}.MageIllusion.png");
     public static LoadableAsset<Sprite> MoleDigButton { get; } = new LoadableResourceAsset($"{ShortPath}.MoleDigButton.png");
@@ -106,6 +107,7 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> CunctatorIcon { get; } = new LoadableResourceAsset($"{IconPath}.Cunctator.png", 200);
     public static LoadableAsset<Sprite> IncompetentIcon { get; } = new LoadableResourceAsset($"{IconPath}.Incompetent.png", 200);
     public static LoadableAsset<Sprite> ArmoredIcon { get; } = new LoadableResourceAsset($"{IconPath}.Armored.png", 200);
+    public static LoadableAsset<Sprite> BookieColorblindIcon { get; } = new LoadableResourceAsset($"{ShortPath}.HysteriaClean.png", 200);
     public static LoadableAsset<Sprite> UavIcon { get; } = new LoadableResourceAsset($"{IconPath}.UAV.png", 200);
     public static LoadableAsset<Sprite> TacticalInsertionIcon { get; } = new LoadableResourceAsset($"{IconPath}.TacticalInsertion.png", 200);
     public static LoadableAsset<Sprite> MentorTaughtIcon { get; } = new LoadableResourceAsset($"{ShortPath}.MentorTaught.png", 200);

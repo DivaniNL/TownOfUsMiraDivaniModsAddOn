@@ -669,7 +669,7 @@
     <string name="DivaniMods.Role.Thief.Notification.UnknownTarget">them</string>
     <string name="DivaniMods.Role.Thief.Notification.Pickpocketing">Pickpocketing [player] in [seconds]s...</string>
     <string name="DivaniMods.Role.Thief.Notification.ModifierStolenFromYou">Your [modifier] modifier was stolen!</string>
-    <string name="DivaniMods.Role.Thief.Notification.ModifiersStolenFromYou">Your [modifier] modifiers were stolen!</string>  
+    <string name="DivaniMods.Role.Thief.Notification.ModifiersStolenFromYou">Your [modifier] modifiers were stolen!</string>
     <string name="DivaniMods.Role.Thief.Notification.NowInLove">You are now in love with [player]!</string>
     <string name="DivaniMods.Role.Thief.Notification.StoleLover">Stole Lover! You are now in love with [player]!</string>
     <string name="DivaniMods.Role.Thief.Notification.StoleModifier">Stole/Gained [modifier]!</string>
@@ -1005,14 +1005,20 @@
     <string name="DivaniMods.Options.AllianceModifiers">Alliance Modifiers</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Amount">Betrayer Amount</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Chance">Betrayer Chance</string>
+    <string name="DivaniMods.Options.Bookie.RollCooldown">Roll Cooldown</string>
+    <string name="DivaniMods.Options.Bookie.StartingUses">Starting Uses</string>
+    <string name="DivaniMods.Options.Bookie.KillsPerExtraUse">Kills Per Extra Use</string>
+    <string name="DivaniMods.Options.Bookie.PositiveEffectSlots">How many Positive Effects you spin with</string>
+    <string name="DivaniMods.Options.Bookie.NegativeEffectSlots">How many Negative Effects you spin with</string>
     <string name="DivaniMods.Role.Bookie">Bookie</string>
-    <string name="DivaniMods.Role.Bookie.Description">Take a chance on a random hidden effect.</string>
-    <string name="DivaniMods.Role.Bookie.MedDescription">Once each round, spin the wheel to receive a hidden local effect until the next meeting.</string>
-    <string name="DivaniMods.Role.Bookie.LongDescription">Once each round, spin the wheel to receive a random hidden effect that lasts until the next meeting. Effects are applied locally and cannot be seen by other players.</string>
+    <string name="DivaniMods.Role.Bookie.Description">Gamble Away!</string>
+    <string name="DivaniMods.Role.Bookie.LongDescription">Spin the wheel for a random effect until the next meeting. All effects are client sided</string>
     <string name="DivaniMods.Role.Bookie.Ability.Roll">Roll</string>
     <string name="DivaniMods.Role.Bookie.Ability.Roll.Description">Spin the wheel for a random effect that lasts until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Ability.SpinWheel">Spin the Wheel</string>
     <string name="DivaniMods.Role.Bookie.Effect.Vision">Vision</string>
     <string name="DivaniMods.Role.Bookie.Effect.LowerCooldown">Lower Cooldown</string>
+    <string name="DivaniMods.Role.Bookie.Effect.MoreCooldown">More Cooldown</string>
     <string name="DivaniMods.Role.Bookie.Effect.Colorblind">Colorblind</string>
     <string name="DivaniMods.Role.Bookie.Effect.ReducedVision">Reduced Vision</string>
     <string name="DivaniMods.Role.Bookie.Effect.Drunk">Drunk</string>
@@ -1020,4 +1026,14 @@
     <string name="DivaniMods.Role.Bookie.Effect.Buff">Buff</string>
     <string name="DivaniMods.Role.Bookie.Effect.Debuff">Debuff</string>
     <string name="DivaniMods.Role.Bookie.Effect.HighStakes">High Stakes</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.Cooldown">Roll cooldown: &lt;seconds&gt;s</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.StartingUses">Starting uses: &lt;uses&gt;</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.KillsPerExtraUse">Kills per extra use: &lt;kills&gt;</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Vision">You have increased vision until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.LowerCooldown">You have reduced cooldowns until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.MoreCooldown">You have increased cooldowns until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Colorblind">You have become colorblind until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.ReducedVision">You have reduced vision until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Drunk">You have become drunk until the next meeting.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.ShuffledNames">You have shuffled player names until the next meeting.</string>
 </resources>

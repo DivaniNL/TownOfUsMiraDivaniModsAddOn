@@ -1,0 +1,72 @@
+using DivaniMods.Assets;
+using DivaniMods.Modifiers.Impostor;
+using DivaniMods.Options.Roles.Impostor.ImpostorSupport;
+using MiraAPI.Utilities.Assets;
+using TownOfUs.Assets;
+
+namespace DivaniMods.Modules.Bookie;
+
+public static class BookieWheelSlots
+{
+    private static readonly (BookieEffect Effect, bool IsBuff, int Weight)[] Table =
+    [
+        (BookieEffect.Vision, true, 3),
+        (BookieEffect.LowerCooldown, true, 3),
+        (BookieEffect.Colorblind, false, 1),
+        (BookieEffect.ReducedVision, false, 2),
+        (BookieEffect.Drunk, false, 1),
+        (BookieEffect.ShuffledNames, false, 1),
+        (BookieEffect.MoreCooldown, false, 2),
+    ];
+
+    public static bool IsBuff(BookieEffect effect) => Table.Any(x => x.Effect == effect && x.IsBuff);
+
+    public static LoadableAsset<Sprite> GetIcon(BookieEffect effect) => effect switch
+    {
+        BookieEffect.Vision => TouModifierIcons.Torch,
+        BookieEffect.LowerCooldown => TouModifierIcons.Overclocker,
+        BookieEffect.MoreCooldown => TouModifierIcons.Diseased,
+        BookieEffect.Colorblind => DivaniAssets.BookieColorblindIcon,
+        BookieEffect.ReducedVision => DivaniAssets.BlindspotIcon,
+        BookieEffect.Drunk => TouModifierIcons.Drunk,
+        BookieEffect.ShuffledNames => DivaniAssets.ShuffleIcon,
+        _ => DivaniAssets.BookieIcon
+    };
+
+    public static List<BookieEffect> Build()
+    {
+        var options = OptionGroupSingleton<BookieOptions>.Instance;
+        var slots = new List<BookieEffect>();
+        AddSlots(slots, true, (int)options.PositiveEffectSlots);
+        AddSlots(slots, false, (int)options.NegativeEffectSlots);
+
+        for (var i = slots.Count - 1; i > 0; i--)
+        {
+            var other = UnityEngine.Random.Range(0, i + 1);
+            (slots[i], slots[other]) = (slots[other], slots[i]);
+        }
+
+        return slots;
+    }
+
+    private static void AddSlots(List<BookieEffect> slots, bool isBuff, int count)
+    {
+        var effects = Table.Where(x => x.IsBuff == isBuff).ToArray();
+        var totalWeight = effects.Sum(x => x.Weight);
+
+        for (var i = 0; i < count; i++)
+        {
+            var roll = UnityEngine.Random.Range(0, totalWeight);
+            foreach (var effect in effects)
+            {
+                if (roll < effect.Weight)
+                {
+                    slots.Add(effect.Effect);
+                    break;
+                }
+
+                roll -= effect.Weight;
+            }
+        }
+    }
+}
