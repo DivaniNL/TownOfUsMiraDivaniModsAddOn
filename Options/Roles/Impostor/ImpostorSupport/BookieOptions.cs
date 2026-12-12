@@ -18,9 +18,9 @@ public sealed class BookieOptions : AbstractOptionGroup<BookieRole>
     [ModdedNumberOption("DivaniMods.Options.Bookie.KillsPerExtraUse", 1f, 5f, 1f, MiraNumberSuffixes.None)]
     public float KillsPerExtraUse { get; set; } = 3f;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectSlots", 1f, 10f, 1f, MiraNumberSuffixes.None)]
-    public float PositiveEffectSlots { get; set; } = 6f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectSlots", 1f, 2f, 1f, MiraNumberSuffixes.None)]
+    public float PositiveEffectSlots { get; set; } = 2f;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectSlots", 1f, 10f, 1f, MiraNumberSuffixes.None)]
-    public float NegativeEffectSlots { get; set; } = 7f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectSlots", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float NegativeEffectSlots { get; set; } = 5f;
 }

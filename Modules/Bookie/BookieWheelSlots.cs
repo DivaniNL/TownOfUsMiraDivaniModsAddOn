@@ -51,17 +51,25 @@ public static class BookieWheelSlots
 
     private static void AddSlots(List<BookieEffect> slots, bool isBuff, int count)
     {
-        var effects = Table.Where(x => x.IsBuff == isBuff).ToArray();
-        var totalWeight = effects.Sum(x => x.Weight);
+        var availableEffects = Table.Where(x => x.IsBuff == isBuff).ToList();
+        var slotCount = Math.Clamp(count, 0, availableEffects.Count);
 
-        for (var i = 0; i < count; i++)
+        for (var i = 0; i < slotCount; i++)
         {
-            var roll = UnityEngine.Random.Range(0, totalWeight);
-            foreach (var effect in effects)
+            var totalWeight = availableEffects.Sum(x => x.Weight);
+            if (totalWeight <= 0)
             {
+                break;
+            }
+
+            var roll = UnityEngine.Random.Range(0, totalWeight);
+            for (var j = 0; j < availableEffects.Count; j++)
+            {
+                var effect = availableEffects[j];
                 if (roll < effect.Weight)
                 {
                     slots.Add(effect.Effect);
+                    availableEffects.RemoveAt(j);
                     break;
                 }
 
