@@ -94,11 +94,15 @@
     <string name="DivaniMods.Role.VengefulSoul.Notification.KillerSurvived">The Vengeful Soul failed to take its revenge. You live to fight another day.</string>
 <!-- Sentinel -->
     <string name="DivaniMods.Role.Sentinel">Sentinel</string>
-    <string name="DivaniMods.Role.Sentinel.Description">Monitor rooms!</string>
-    <string name="DivaniMods.Role.Sentinel.MedDescription">Place a Beacon in a room to monitor its activity</string>
-    <string name="DivaniMods.Role.Sentinel.LongDescription">Place beacons in rooms to track who&#10;passes through them.&#10;During meetings you can see who&#10;passed through each beacon's room.</string>
+    <string name="DivaniMods.Role.Sentinel.Description">Monitor and disable rooms!</string>
+    <string name="DivaniMods.Role.Sentinel.MedDescription">Place Beacons to monitor room activity and disable abilities in a room</string>
+    <string name="DivaniMods.Role.Sentinel.LongDescription">Place beacons in rooms to track whopasses through them. &#10;During meetings,you can see who passed through each beacon's room. &#10; After the next meeting, open your map and select a beacon to disable abilities for everyone else in that room.</string>
     <string name="DivaniMods.Role.Sentinel.Ability.PlaceBeacon">Place Beacon</string>
     <string name="DivaniMods.Role.Sentinel.Ability.PlaceBeacon.Description">Place a Beacon in a room to monitor its activity</string>
+    <string name="DivaniMods.Role.Sentinel.Ability.DisableRoom">Sabotage</string>
+    <string name="DivaniMods.Role.Sentinel.Ability.DisableRoom.Description">Open your map and select a Beacon to disable abilities in its room</string>
+    <string name="DivaniMods.Role.Sentinel.Modifier.Disabled">Abilities Disabled</string>
+    <string name="DivaniMods.Role.Sentinel.Timer.AbilitiesDisabled">ABILITIES DISABLED</string>
     <string name="DivaniMods.Role.Sentinel.Notification.PlacingBeacon">Placing beacon...</string>
     <string name="DivaniMods.Role.Sentinel.Notification.BeaconPlaced">Beacon [beacon] placed in [room]!</string>
     <string name="DivaniMods.Role.Sentinel.Report.Title">Beacon Report</string>
@@ -111,6 +115,8 @@
     <string name="DivaniMods.Options.Sentinel.MaxBeacons">Max Beacons</string>
     <string name="DivaniMods.Options.Sentinel.PlaceBeaconCooldown">Place Beacon Cooldown</string>
     <string name="DivaniMods.Options.Sentinel.PlaceBeaconDuration">Place Beacon Duration</string>
+    <string name="DivaniMods.Options.Sentinel.DisableRoomDuration">Room Disable Duration</string>
+    <string name="DivaniMods.Options.Sentinel.DisableRoomCooldown">Room Disable Cooldown</string>
     <string name="DivaniMods.Options.Sentinel.ShowRoomActivityInChat">Show Room Activity In Chat</string>
     <string name="DivaniMods.Options.Sentinel.ShowBodiesFoundInBeaconRooms">Show Bodies Found In Beacon Rooms</string>
 <!-- Retributionist -->
@@ -1013,6 +1019,7 @@
     <string name="DivaniMods.Options.Bookie.NegativeEffectSlots">How many Negative Effects you spin with</string>
     <string name="DivaniMods.Options.Bookie.PositiveEffectRounds">How many rounds Positive Effects last</string>
     <string name="DivaniMods.Options.Bookie.NegativeEffectRounds">How many rounds Negative Effects last</string>
+    <string name="DivaniMods.Options.Bookie.EnableLightHeadedness">Enable Light Headedness Effect</string>
     <string name="DivaniMods.Role.Bookie">Bookie</string>
     <string name="DivaniMods.Role.Bookie.Description">Gamble Away!</string>
     <string name="DivaniMods.Role.Bookie.LongDescription">Spin the wheel for a random effect until the next meeting. All effects are client sided</string>

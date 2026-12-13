@@ -22,6 +22,7 @@ public static class SentinelPatch
     public static void ResetOnGameStart()
     {
         BeaconManager.Reset();
+        SentinelDisablerManager.Reset();
         _flashActive = false;
     }
 
@@ -30,6 +31,7 @@ public static class SentinelPatch
     public static void ResetOnGameEnd()
     {
         BeaconManager.Reset();
+        SentinelDisablerManager.Reset();
         _flashActive = false;
     }
 
@@ -38,6 +40,7 @@ public static class SentinelPatch
     public static void ResetOnLobby()
     {
         BeaconManager.Reset();
+        SentinelDisablerManager.Reset();
         _flashActive = false;
     }
 

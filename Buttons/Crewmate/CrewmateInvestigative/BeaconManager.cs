@@ -23,6 +23,7 @@ public static class BeaconManager
         public Vector2 Position { get; set; }
         public string RoomName { get; set; } = string.Empty;
         public GameObject? Visual { get; set; }
+        public bool DisableUnlocked { get; set; }
         public HashSet<string> PlayersPassedThrough { get; } = new();
         public HashSet<byte> PlayersInRoom { get; } = new();
         public HashSet<byte> BodiesFound { get; } = new();
@@ -31,6 +32,14 @@ public static class BeaconManager
     public static List<BeaconData> Beacons { get; } = new();
 
     public static int BeaconsPlaced => Beacons.Count;
+
+    public static void UnlockDisablerBeacons()
+    {
+        foreach (var beacon in Beacons)
+        {
+            beacon.DisableUnlocked = true;
+        }
+    }
 
     public static bool IsInRoom(Vector2 position)
     {

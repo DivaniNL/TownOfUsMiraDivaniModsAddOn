@@ -35,6 +35,11 @@ public sealed class SentinelRole(IntPtr cppPtr)
             MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Ability.PlaceBeacon"),
             MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Ability.PlaceBeacon.Description"),
             DivaniAssets.SentinelPlaceBeaconButton
+        ),
+        new(
+            MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Ability.DisableRoom"),
+            MiraLocaleManager.Get("DivaniMods.Role.Sentinel.Ability.DisableRoom.Description"),
+            DivaniAssets.SentinelPlaceBeaconButton
         )
     ];
 

@@ -24,6 +24,9 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> FragPassButton { get; } = new LoadableResourceAsset($"{ShortPath}.FragPass.png");
     public static LoadableAsset<Sprite> DeadlockLockdownButton { get; } = new LoadableResourceAsset($"{ShortPath}.DeadlockLockdown.png");
     public static LoadableAsset<Sprite> SentinelPlaceBeaconButton { get; } = new LoadableResourceAsset($"{ShortPath}.BeaconPlace.png");
+    public static LoadableAsset<Sprite> SentinelDisableMapIcon { get; } = new LoadableResourceAsset($"{ShortPath}.SentinelDisable.png");
+    public static LoadableAsset<Sprite> SentinelDisableOverlay { get; } = new LoadableResourceAsset($"{ShortPath}.SentinelDisabledOverlay.png");
+    public static LoadableAsset<Sprite> SentinelDisableButton { get; } = new LoadableResourceAsset($"{ShortPath}.SentinelDisableButton.png");
     public static LoadableAsset<Sprite> DomesmithPlaceDomeButton { get; } = new LoadableResourceAsset($"{ShortPath}.DomesmithPlaceDome.png");
     public static LoadableAsset<Sprite> PlagueDoctorInfectButton { get; } = new LoadableResourceAsset($"{ShortPath}.PlagueDoctorInfect.png");
     public static LoadableAsset<Sprite> SproutCollectButton { get; } = new LoadableResourceAsset($"{ShortPath}.Collect.png", 100);

@@ -8,6 +8,7 @@ using DivaniMods.Buttons.Crewmate.CrewmateProtective;
 using DivaniMods.Modules;
 using DivaniMods.Buttons.Neutral.NeutralKilling;
 using DivaniMods.Buttons.Crewmate.CrewmateSupport;
+using DivaniMods.Buttons.Crewmate.CrewmateInvestigative;
 
 namespace DivaniMods.Patches;
 
@@ -62,6 +63,7 @@ public static class DivaniUpdateRegistration
 
         // 0.25s (250ms) - Player tracking, notifications, heavier operations
         DivaniUpdateManager.Register("SentinelBeacons", SentinelPatch.UpdateBeacons, 0.25f);
+        DivaniUpdateManager.Register("SentinelRoomDisable", SentinelDisablerManager.Update, 0f);
         DivaniUpdateManager.Register("MoleVentTimer", MoleVentTimeLimitPatch.UpdateVentTimer, 0.25f);
         DivaniUpdateManager.Register("PlagueDoctorStatus", PlagueDoctorPatch.UpdateStatus, 0.25f);
         DivaniUpdateManager.Register("RoundChatManager", RoundChatManager.UpdateChat, 0.25f);
