@@ -376,7 +376,7 @@ public static class DuelManager
 
     private static IEnumerator CoReturnCountdown(PlayerControl winner, PlayerControl loser)
     {
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var icon = DivaniAssets.DuelistIcon.LoadAsset();
 
         for (var seconds = 5; seconds >= 1; seconds--)
@@ -431,7 +431,7 @@ public static class DuelManager
             return;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var icon = DivaniAssets.DuelistIcon.LoadAsset();
 
         if (local.PlayerId == winner.PlayerId)
@@ -463,7 +463,7 @@ public static class DuelManager
             return;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var icon = DivaniAssets.DuelistIcon.LoadAsset();
 
         var text =

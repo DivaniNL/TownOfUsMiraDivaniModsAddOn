@@ -23,7 +23,7 @@ public static class MoleVentTimeLimitPatch
             return;
         }
 
-        var limit = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit.Value;
+        var limit = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit;
         var button = CustomButtonSingleton<MoleVentButton>.Instance;
         var vent = Vent.currentVent;
 

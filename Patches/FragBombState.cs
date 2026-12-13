@@ -344,7 +344,7 @@ public static class FragBombState
         catch (System.Exception ex)
         {
             _heartbeatUnavailable = true;
-            DivaniPlugin.Instance.Log.LogWarning($"Frag: heartbeat sfx unavailable: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Frag: heartbeat sfx unavailable: {ex.Message}");
         }
     }
 
@@ -373,7 +373,7 @@ public static class FragBombState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Frag: give/pass sfx unavailable: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Frag: give/pass sfx unavailable: {ex.Message}");
         }
     }
 
@@ -537,8 +537,9 @@ public static class FragBombPatches
         return false;
     }
 
-    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
     [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
     public static void OnGameEndPostfix()
     {
         FragBombState.Clear();

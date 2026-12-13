@@ -174,7 +174,7 @@ public static class DuelistEvents
             yield break;
         }
 
-        var hex = ColorUtility.ToHtmlStringRGB(DuelistRole.DuelistColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Duelist);
         var text = duelist.AmOwner
             ? MiraLocaleManager.Get("DivaniMods.Role.Duelist.Notification.YouWon")
             : MiraLocaleManager.Get("DivaniMods.Role.Duelist.Notification.PlayerWon")

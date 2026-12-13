@@ -1,15 +1,16 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Impostor.ImpostorConcealing;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Impostor.ImpostorConcealing;
 
-public class CunctatorOptions : AbstractRoleOptionGroup<CunctatorRole>
+public sealed class CunctatorOptions : AbstractOptionGroup<CunctatorRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Cunctator", "Cunctator");
 
-    public ModdedNumberOption BodyDelay { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cunctator.BodyDelay"), 10f, 1f, 30f, 1f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Cunctator.BodyDelay", 1f, 30f, 1f, MiraNumberSuffixes.Seconds)]
+    public float BodyDelay { get; set; } = 10f;
 }

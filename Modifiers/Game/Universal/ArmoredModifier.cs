@@ -41,7 +41,7 @@ public class ArmoredModifier : UniversalGameModifier, IWikiDiscoverable
     {
         var max = MaxAttacks > 0
             ? MaxAttacks
-            : (int)OptionGroupSingleton<ArmoredOptions>.Instance.AttacksToSurvive.Value;
+            : (int)OptionGroupSingleton<ArmoredOptions>.Instance.AttacksToSurvive;
 
         var descriptionKey = max == 1
             ? "DivaniMods.Modifier.Armored.Description.Singular"
@@ -67,7 +67,7 @@ public class ArmoredModifier : UniversalGameModifier, IWikiDiscoverable
 
     public override void OnActivate()
     {
-        MaxAttacks = (int)OptionGroupSingleton<ArmoredOptions>.Instance.AttacksToSurvive.Value;
+        MaxAttacks = (int)OptionGroupSingleton<ArmoredOptions>.Instance.AttacksToSurvive;
         AttacksRemaining = MaxAttacks;
 
         if (AttacksRemaining > 0 && !Player.HasModifier<ArmoredShieldModifier>())

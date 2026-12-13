@@ -55,7 +55,7 @@ public static class MentorEvents
 
             student.RpcRemoveModifier<MentorTaughtModifier>();
 
-            student.RpcAddModifier<MentorInsomniaModifier>((int)options.InsomniaRounds.Value);
+            student.RpcAddModifier<MentorInsomniaModifier>((int)options.InsomniaRounds);
         }
 
         foreach (var player in PlayerControl.AllPlayerControls)

@@ -43,7 +43,7 @@ public static class MageEvents
         }
 
         if (button is not IKillButton &&
-            !OptionGroupSingleton<MageOptions>.Instance.ShockShieldReactsToInteractions.Value)
+            !OptionGroupSingleton<MageOptions>.Instance.ShockShieldReactsToInteractions)
         {
             return;
         }
@@ -94,7 +94,7 @@ public static class MageEvents
             target.RpcCustomMurder(source, MeetingCheck.OutsideMeeting);
 
             var shield = target.GetModifier<ShockShieldModifier>();
-            if (shield?.Mage != null && OptionGroupSingleton<MageOptions>.Instance.MageNotifiedOnAttack.Value)
+            if (shield?.Mage != null && OptionGroupSingleton<MageOptions>.Instance.MageNotifiedOnAttack)
             {
                 MageRole.RpcShockShieldAttacked(shield.Mage, source, target);
             }

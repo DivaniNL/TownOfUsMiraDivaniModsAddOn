@@ -22,7 +22,7 @@ internal static class MentorTaughtDisplay
             // Builds/registers the TMP sprite asset so the <sprite> tag resolves.
             _ = DivaniAssets.MentorTaughtTmp;
 
-            var hex = ColorUtility.ToHtmlStringRGBA(MentorRole.MentorColor);
+            var hex = ColorUtility.ToHtmlStringRGBA(DivaniColors.Mentor);
             return _chunk ??= $"<color=#{hex}> (</color>{DivaniAssets.MentorTaughtSpriteTag}<color=#{hex}>)</color>";
         }
     }

@@ -5,7 +5,7 @@ using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
 using DivaniMods.Assets;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Impostor.ImpostorSupport;
 using DivaniMods.Roles.Impostor.ImpostorSupport;
 using System.Collections;
 using TownOfUs.Buttons;
@@ -13,15 +13,15 @@ using UnityEngine;
 
 namespace DivaniMods.Buttons.Impostor.ImpostorSupport;
 
-public class LockdownButton : TownOfUsButton
+public sealed class LockdownButton : TownOfUsButton
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown");
-    public override float Cooldown => OptionGroupSingleton<DeadlockOptions>.Instance.LockdownCooldown.Value;
-    public override float EffectDuration => OptionGroupSingleton<DeadlockOptions>.Instance.LockdownDuration.Value;
-    public override int MaxUses => (int)OptionGroupSingleton<DeadlockOptions>.Instance.InitialCharges.Value;
+    public override float Cooldown => OptionGroupSingleton<DeadlockOptions>.Instance.LockdownCooldown;
+    public override float EffectDuration => OptionGroupSingleton<DeadlockOptions>.Instance.LockdownDuration;
+    public override int MaxUses => (int)OptionGroupSingleton<DeadlockOptions>.Instance.InitialCharges;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.DeadlockLockdownButton;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Deadlock;
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
 
     public static bool IsLockdownActive { get; private set; }
@@ -29,7 +29,7 @@ public class LockdownButton : TownOfUsButton
     public static LockdownButton? Instance { get; private set; }
     private static bool _lockdownClosedDoors;
 
-    public static int ChargesPerKill => (int)OptionGroupSingleton<DeadlockOptions>.Instance.ChargesPerKill.Value;
+    public static int ChargesPerKill => (int)OptionGroupSingleton<DeadlockOptions>.Instance.ChargesPerKill;
     private static int LockdownMode => (int)OptionGroupSingleton<DeadlockOptions>.Instance.LockdownEffects.Value;
     public static bool ControlsDoorsAndSabotage =>
         LockdownMode == (int)DeadlockLockdownMode.DoorsOnly || LockdownMode == (int)DeadlockLockdownMode.Both;
@@ -40,9 +40,10 @@ public class LockdownButton : TownOfUsButton
 
     private void ApplyUses(int amount)
     {
+        amount = Mathf.Max(0, amount);
         if (Button == null)
         {
-            UsesLeft = Mathf.Max(0, amount);
+            UsesLeft = amount;
             return;
         }
 
@@ -60,9 +61,30 @@ public class LockdownButton : TownOfUsButton
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || player.Data == null || player.Data.IsDead) return false;
+        if (player == null || player.Data == null || player.Data.IsDead)
+        {
+            return false;
+        }
 
-        if (!base.CanUse()) return false;
+        if (MeetingHud.Instance || ExileController.Instance)
+        {
+            return false;
+        }
+
+        if (PlayerTask.PlayerHasTaskOfType<IHudOverrideTask>(player))
+        {
+            return false;
+        }
+
+        if (!EffectActive && LimitedUses && UsesLeft <= 0)
+        {
+            return false;
+        }
+
+        if (!base.CanUse())
+        {
+            return false;
+        }
 
         if (!EffectActive)
         {
@@ -75,103 +97,116 @@ public class LockdownButton : TownOfUsButton
             }
         }
 
-        return (Timer <= 0 && !EffectActive) || (EffectActive && Timer <= EffectDuration - 2f);
+        return (Timer <= 0f && !EffectActive) ||
+               (EffectActive && Timer <= EffectDuration - 2f);
     }
 
-    public override bool IsEffectCancellable() => Timer <= EffectDuration - 2f;
+    public override bool IsEffectCancellable() =>
+        IsLockdownActive && Timer <= EffectDuration - 2f;
 
     public override void ClickHandler()
     {
-        if (!CanUse())
+        if (EffectActive)
         {
+            if (!CanUse() || !IsEffectCancellable())
+            {
+                return;
+            }
+
+            var player = PlayerControl.LocalPlayer;
+            if (player == null)
+            {
+                return;
+            }
+
+            RpcEndLockdown(player);
+            EffectActive = false;
+            Timer = Cooldown;
+            Button?.SetDisabled();
             return;
         }
 
-        OnClick();
-        Button?.SetDisabled();
-
-        if (EffectActive)
-        {
-            Timer = Cooldown;
-            EffectActive = false;
-        }
-        else if (HasEffect)
-        {
-            EffectActive = true;
-            Timer = EffectDuration;
-        }
-        else
-        {
-            Timer = Cooldown;
-        }
+        base.ClickHandler();
     }
 
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null) return;
-
-        if (!EffectActive)
+        if (player == null)
         {
-            if (UsesLeft > 0)
-            {
-                ApplyUses(UsesLeft - 1);
-            }
-
-            var duration = OptionGroupSingleton<DeadlockOptions>.Instance.LockdownDuration.Value;
-            RpcStartLockdown(player, duration);
+            return;
         }
-        else
+
+        RpcStartLockdown(player);
+    }
+
+    public override void OnEffectEnd()
+    {
+        if (!IsLockdownActive)
+        {
+            return;
+        }
+
+        var player = PlayerControl.LocalPlayer;
+        if (player != null && player.AmOwner)
         {
             RpcEndLockdown(player);
         }
     }
 
-    public override void OnEffectEnd()
-    {
-        if (!IsLockdownActive) return;
-
-        RpcEndLockdown(PlayerControl.LocalPlayer);
-    }
-
     [MethodRpc((uint)DivaniRpcCalls.StartLockdown)]
-    public static void RpcStartLockdown(PlayerControl source, float duration)
+    private static void RpcStartLockdown(PlayerControl sender)
     {
-        StartLockdownLocal(duration);
-    }
+        if (sender == null)
+        {
+            return;
+        }
 
-    [MethodRpc((uint)DivaniRpcCalls.EndLockdown)]
-    public static void RpcEndLockdown(PlayerControl source)
-    {
-        EndLockdownLocal();
-    }
+        if (IsLockdownActive)
+        {
+            return;
+        }
 
-    private static void StartLockdownLocal(float duration)
-    {
         IsLockdownActive = true;
-        LockdownTimeRemaining = duration;
+        LockdownTimeRemaining = OptionGroupSingleton<DeadlockOptions>.Instance.LockdownDuration;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Button.Unlock"));
+
+        if (ControlsDoorsAndSabotage)
+        {
+            _lockdownClosedDoors = true;
+            SetDoorsLocked(true);
+        }
 
         if (DisablesTasks)
         {
             KickPlayersFromTasks();
         }
 
-        _lockdownClosedDoors = ControlsDoorsAndSabotage;
-        if (_lockdownClosedDoors)
-        {
-            SetDoorsLocked(true);
-        }
+        Coroutines.Start(LockdownTimerCoroutine(LockdownTimeRemaining));
 
-        Coroutines.Start(LockdownTimerCoroutine(duration));
-
-        if (Instance != null)
+        if (sender.AmOwner)
         {
-            Instance.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Button.Unlock"));
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deadlock);
+            MiraAPI.Utilities.Helpers.CreateAndShowNotification(
+                $"<b><color=#{colorHex}>{MiraLocaleManager.Get(ControlsDoorsAndSabotage ? "DivaniMods.Role.Deadlock.Notification.LockdownStarted" : "DivaniMods.Role.Deadlock.Notification.TaskLockdownStarted")}</color></b>",
+                Color.white,
+                new Vector3(0f, 1f, -20f),
+                spr: DivaniAssets.DeadlockIcon.LoadAsset());
         }
     }
 
-    private static void EndLockdownLocal()
+    [MethodRpc((uint)DivaniRpcCalls.EndLockdown)]
+    private static void RpcEndLockdown(PlayerControl sender)
     {
+        if (sender == null)
+        {
+            return;
+        }
+
+        var wasActive = IsLockdownActive;
+        IsLockdownActive = false;
+        LockdownTimeRemaining = 0f;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
         if (_lockdownClosedDoors)
         {
             SetDoorsLocked(false);
@@ -179,12 +214,14 @@ public class LockdownButton : TownOfUsButton
             _lockdownClosedDoors = false;
         }
 
-        IsLockdownActive = false;
-        LockdownTimeRemaining = 0;
-
-        if (Instance != null)
+        if (wasActive && sender.AmOwner)
         {
-            Instance.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
+            var colorHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Deadlock);
+            MiraAPI.Utilities.Helpers.CreateAndShowNotification(
+                $"<b><color=#{colorHex}>{MiraLocaleManager.Get(ControlsDoorsAndSabotage ? "DivaniMods.Role.Deadlock.Notification.LockdownEnded" : "DivaniMods.Role.Deadlock.Notification.TaskLockdownEnded")}</color></b>",
+                Color.white,
+                new Vector3(0f, 1f, -20f),
+                spr: DivaniAssets.DeadlockIcon.LoadAsset());
         }
     }
 
@@ -193,33 +230,82 @@ public class LockdownButton : TownOfUsButton
         LockdownTimeRemaining = duration;
         var doorRefreshTimer = 0f;
 
-        while (LockdownTimeRemaining > 0 && IsLockdownActive)
+        while (IsLockdownActive && LockdownTimeRemaining > 0f)
         {
+            if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || AmongUsClient.Instance == null)
+            {
+                ResetLockdown();
+                yield break;
+            }
+
             if (!MeetingHud.Instance && !ExileController.Instance &&
                 !TownOfUs.Modules.TimeLordRewindSystem.IsRewinding)
             {
                 LockdownTimeRemaining -= Time.deltaTime;
                 doorRefreshTimer += Time.deltaTime;
-
                 if (_lockdownClosedDoors && doorRefreshTimer >= 1f)
                 {
                     SetDoorsLocked(true);
                     doorRefreshTimer = 0f;
                 }
             }
+
             yield return null;
         }
 
-        if (IsLockdownActive)
+        if (!IsLockdownActive)
         {
-            EndLockdownLocal();
+            yield break;
+        }
 
-            if (Instance != null)
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || AmongUsClient.Instance == null)
+        {
+            ResetLockdown();
+            yield break;
+        }
+
+        var localPlayer = PlayerControl.LocalPlayer;
+        var isDeadlock = localPlayer != null && localPlayer.Data?.Role is DeadlockRole;
+        var isHostFallback = !isDeadlock && AmongUsClient.Instance.AmHost && localPlayer != null && !HasConnectedDeadlock();
+
+        if (isDeadlock || isHostFallback)
+        {
+            RpcEndLockdown(localPlayer!);
+        }
+        else
+        {
+            IsLockdownActive = false;
+            LockdownTimeRemaining = 0f;
+            Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
+            if (_lockdownClosedDoors)
             {
-                Instance.Timer = Instance.Cooldown;
-                Instance.EffectActive = false;
+                SetDoorsLocked(false);
+                RestartDecontaminationDoorTimers();
+                _lockdownClosedDoors = false;
             }
         }
+
+        if (Instance != null)
+        {
+            Instance.Timer = Instance.Cooldown;
+            Instance.EffectActive = false;
+        }
+    }
+
+    private static bool HasConnectedDeadlock()
+    {
+        var client = AmongUsClient.Instance;
+        if (client == null) return false;
+
+        foreach (var p in PlayerControl.AllPlayerControls)
+        {
+            if (p != null && p.Data?.Role is DeadlockRole && client.GetClient(p.OwnerId) != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void SetDoorsLocked(bool locked)
@@ -231,9 +317,8 @@ public class LockdownButton : TownOfUsButton
             return;
         }
 
-        for (var i = 0; i < ship.AllDoors.Count; i++)
+        foreach (var door in ship.AllDoors)
         {
-            var door = ship.AllDoors[i];
             if (door != null && door.IsOpen == locked)
             {
                 door.SetDoorway(!locked);
@@ -273,15 +358,12 @@ public class LockdownButton : TownOfUsButton
     private static void KickPlayersFromTasks()
     {
         var localPlayer = PlayerControl.LocalPlayer;
-        if (localPlayer == null) return;
-
-        if (localPlayer.Data.Role.IsImpostor) return;
-
-        var minigame = Minigame.Instance;
-        if (minigame != null)
+        if (localPlayer == null || localPlayer.Data?.Role.IsImpostor == true)
         {
-            minigame.Close();
+            return;
         }
+
+        Minigame.Instance?.Close();
     }
 
     public static void ResetLockdown()
@@ -289,20 +371,30 @@ public class LockdownButton : TownOfUsButton
         if (_lockdownClosedDoors)
         {
             SetDoorsLocked(false);
+            RestartDecontaminationDoorTimers();
             _lockdownClosedDoors = false;
         }
 
         IsLockdownActive = false;
-        LockdownTimeRemaining = 0;
+        LockdownTimeRemaining = 0f;
+        Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
+        if (Instance != null)
+        {
+            Instance.EffectActive = false;
+            Instance.Timer = Instance.Cooldown;
+        }
         Instance?.ResetCharges();
     }
 
     public void AddCharges(int amount)
     {
-        if (amount != 0)
+        if (amount == 0)
         {
-            ApplyUses(UsesLeft + amount);
+            return;
         }
+
+        var cap = MaxUses > 0 ? MaxUses : int.MaxValue;
+        ApplyUses((int)Math.Clamp((long)UsesLeft + amount, 0L, cap));
     }
 
     public void ResetCharges()

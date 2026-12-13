@@ -3,11 +3,11 @@ using MiraAPI.GameOptions.Attributes;
 using MiraAPI.Translation;
 using DivaniMods.Modifiers.Game.Impostor.ImpostorPassive;
 using UnityEngine;
-using TownOfUs.Options;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Modifiers.Game.Impostor.ImpostorPassive;
 
-public class NullifiedOptions : AbstractTouModifierOptionGroup<NullifiedModifier>
+public sealed class NullifiedOptions : AbstractTouModifierOptionGroup<NullifiedModifier>
 {
     public override Func<bool> GroupVisible => () => RoleOptions.IsClassicRoleAssignment;
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Modifier.Nullified", "Nullified");
@@ -15,5 +15,5 @@ public class NullifiedOptions : AbstractTouModifierOptionGroup<NullifiedModifier
     public override uint GroupPriority => 41;
 
     [ModdedToggleOption("DivaniMods.Options.Nullified.SilencesCelebrity")]
-    public bool SilencesCelebrity { get; set; } = false;
+    public bool SilencesCelebrity { get; set; }
 }

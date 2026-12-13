@@ -83,7 +83,7 @@ public static class LockdownPatch
             var text = MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Timer.LockdownActive");
             DivaniTimers.Set(
                 TimerId,
-                $"<b><color=#ff4444>{text}</color></b>  <color=#FFAA33>{Mathf.CeilToInt(LockdownButton.LockdownTimeRemaining)}s</color>",
+                $"<b><color=#ff4444>{text}</color></b>",
                 GetDeadlockRoleIcon(),
                 LockdownButton.LockdownTimeRemaining,
                 useLocalTimeDelta: false,
@@ -180,26 +180,12 @@ public static class LockdownPatch
         
     public static void UpdateLockdownButtonTimer()
     {
-        var instance = LockdownButton.Instance;
-        if (instance == null) return;
-
-        var button = instance.Button;
-        if (button == null) return;
-
-        if (LockdownButton.IsLockdownActive && LockdownButton.LockdownTimeRemaining > 0)
-        {
-            button.buttonLabelText.color = new Color(1f, 0.3f, 0.3f);
-        }
-        else
-        {
-            button.buttonLabelText.color = Color.white;
-        }
-
         SyncLockdownTimer();
     }
     
-    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
     [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
     public static void OnGameEndPostfix()
     {
         LockdownButton.ResetLockdown();

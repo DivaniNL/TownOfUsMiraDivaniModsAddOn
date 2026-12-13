@@ -1,9 +1,10 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 
 public enum ClockstopperTriggerMode
 {
@@ -16,41 +17,31 @@ public sealed class ClockstopperAbilityOptions : AbstractOptionGroup
     public override string GroupName =>
         MiraLocaleManager.Get("DivaniMods.Role.ClockstopperAbility.Name", "Clockstopper Ability");
 
-    public ModdedToggleOption Enabled { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.Enabled"), true);
+    [ModdedToggleOption("DivaniMods.Options.Clockstopper.Enabled")]
+    public bool Enabled { get; set; } = true;
 
-    public ModdedEnumOption<ClockstopperTriggerMode> TriggerMode { get; } = new(
+    public ModdedEnumOption<ClockstopperTriggerMode> TriggerMode { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.TriggerMode"),
         ClockstopperTriggerMode.AbilityButton);
 
-    // 0 = infinite/unlimited uses
-    public ModdedNumberOption MaxCharges { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.MaxCharges"), 3f, 0f, 10f, 1f, MiraNumberSuffixes.None)
-    {
-        Visible = () => OptionGroupSingleton<ClockstopperAbilityOptions>.Instance.TriggerMode.Value == ClockstopperTriggerMode.AbilityButton
-    };
+    [ModdedNumberOption("DivaniMods.Options.Clockstopper.MaxCharges", 0f, 10f, 1f, "0", "∞", MiraNumberSuffixes.None)]
+    public float MaxCharges { get; set; } = 3f;
 
-    public ModdedNumberOption StartingCharges { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.StartingCharges"), 1f, 0f, 10f, 1f, MiraNumberSuffixes.None)
-    {
-        Visible = () => OptionGroupSingleton<ClockstopperAbilityOptions>.Instance.TriggerMode.Value == ClockstopperTriggerMode.AbilityButton
-    };
+    [ModdedNumberOption("DivaniMods.Options.Clockstopper.StartingCharges", 0f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float StartingCharges { get; set; } = 1f;
 
-    public ModdedNumberOption TasksPerTrigger { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.TasksPerTrigger"), 2f, 1f, 10f, 1f, MiraNumberSuffixes.None)
-    {
-        Visible = () => OptionGroupSingleton<ClockstopperAbilityOptions>.Instance.TriggerMode.Value == ClockstopperTriggerMode.TasksCompleted
-    };
+    [ModdedNumberOption("DivaniMods.Options.Clockstopper.TasksPerTrigger", 1f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float TasksPerTrigger { get; set; } = 2f;
 
-    public ModdedToggleOption ResetNeutralBenign { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.ResetNeutralBenign"), false);
+    [ModdedToggleOption("DivaniMods.Options.Clockstopper.ResetNeutralBenign")]
+    public bool ResetNeutralBenign { get; set; }
 
-    public ModdedToggleOption ResetNeutralEvil { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.ResetNeutralEvil"), true);
+    [ModdedToggleOption("DivaniMods.Options.Clockstopper.ResetNeutralEvil")]
+    public bool ResetNeutralEvil { get; set; } = true;
 
-    public ModdedToggleOption ResetNeutralKilling { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.ResetNeutralKilling"), true);
+    [ModdedToggleOption("DivaniMods.Options.Clockstopper.ResetNeutralKilling")]
+    public bool ResetNeutralKilling { get; set; } = true;
 
-    public ModdedToggleOption ResetNeutralOutlier { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Clockstopper.ResetNeutralOutlier"), true);
+    [ModdedToggleOption("DivaniMods.Options.Clockstopper.ResetNeutralOutlier")]
+    public bool ResetNeutralOutlier { get; set; } = true;
 }

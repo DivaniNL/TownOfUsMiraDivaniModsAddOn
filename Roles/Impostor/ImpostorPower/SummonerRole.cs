@@ -31,7 +31,7 @@ public sealed class SummonerRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Summoner.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Summoner.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Summoner.LongDescription");
-    public Color RoleColor => TownOfUsColors.Impostor;
+    public Color RoleColor => DivaniColors.Summoner;
     public ModdedRoleTeams Team => ModdedRoleTeams.Impostor;
     public RoleAlignment RoleAlignment => RoleAlignment.ImpostorPower;
 
@@ -55,13 +55,13 @@ public sealed class SummonerRole(IntPtr cppPtr)
         if (RevenantActive())
         {
             sb.AppendLine(TownOfUsPlugin.Culture,
-                 $"<b>{TownOfUsColors.Impostor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Summoner.Tab.RevenantActive")}</color></b>");
+                 $"<b>{DivaniColors.Summoner.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Summoner.Tab.RevenantActive")}</color></b>");
             sb.AppendLine($"<b>{MiraLocaleManager.Get("DivaniMods.Role.Summoner.Tab.RecruitAfterDeath")}</b>");
         }
         else if (SummonerState.SummonReady)
         {
             sb.AppendLine(TownOfUsPlugin.Culture,
-                $"<b>{TownOfUsColors.Impostor.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Summoner.Tab.SummonActive")}</color></b>");
+                $"<b>{DivaniColors.Summoner.ToTextColor()}{MiraLocaleManager.Get("DivaniMods.Role.Summoner.Tab.SummonActive")}</color></b>");
         }
 
         return sb;

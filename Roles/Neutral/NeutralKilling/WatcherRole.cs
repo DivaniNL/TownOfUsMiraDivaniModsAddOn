@@ -11,7 +11,7 @@ using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Neutral.NeutralKilling;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Modules.Wiki;
@@ -28,7 +28,6 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 public sealed class WatcherRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
-    public static readonly Color WatcherColor = new Color32(0xD3, 0xA6, 0x35, 255);
     public static readonly Color GreenLightColor = new Color32(0x7C, 0xCE, 0x34, 255);
     public static readonly Color RedLightColor = new Color32(0xE4, 0x33, 0x22, 255);
 
@@ -37,7 +36,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Watcher.LongDescription");
-    public Color RoleColor => WatcherColor;
+    public Color RoleColor => DivaniColors.Watcher;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -52,7 +51,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
     {
         var desc = RoleLongDescription;
 
-        var grace = OptionGroupSingleton<WatcherOptions>.Instance.RedLightGracePeriod.Value;
+        var grace = OptionGroupSingleton<WatcherOptions>.Instance.RedLightGracePeriod;
         if (grace > 0f)
         {
             desc += "\n" + MiraLocaleManager.Get("DivaniMods.Role.Watcher.Advanced.GracePeriod")
@@ -68,7 +67,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
     public StringBuilder SetTabText()
     {
         var sb = ITownOfUsRole.SetNewTabText(this);
-        var req = (int)OptionGroupSingleton<WatcherOptions>.Instance.KillsPerExtraCharge.Value;
+        var req = (int)OptionGroupSingleton<WatcherOptions>.Instance.KillsPerExtraCharge;
         var button = CustomButtonSingleton<WatcherWatchButton>.Instance;
         var charges = button?.CurrentCharges ?? 0;
         var kills = button != null ? Math.Min(button.KillsTowardCharge, req) : 0;
@@ -106,7 +105,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
         Icon = DivaniAssets.WatcherIcon,
         IntroSound = DivaniAssets.WatcherIntroSound,
         MaxRoleCount = 1,
-        CanUseVent = OptionGroupSingleton<WatcherOptions>.Instance.CanVent.Value,
+        CanUseVent = OptionGroupSingleton<WatcherOptions>.Instance.CanVent,
         GhostRole = (RoleTypes)RoleId.Get<NeutralGhostRole>(),
     };
 
@@ -130,10 +129,10 @@ public sealed class WatcherRole(IntPtr cppPtr)
         {
             CustomButtonSingleton<WatcherWatchButton>.Instance?.ResetCharges();
 
-            if (OptionGroupSingleton<WatcherOptions>.Instance.CanVent.Value)
+            if (OptionGroupSingleton<WatcherOptions>.Instance.CanVent)
             {
                 HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.WatcherVentButton.LoadAsset();
-                HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(WatcherColor);
+                HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Watcher);
             }
         }
     }
@@ -143,7 +142,7 @@ public sealed class WatcherRole(IntPtr cppPtr)
         RoleBehaviourStubs.Deinitialize(this, targetPlayer);
         TouRoleUtils.ClearTaskHeader(Player);
 
-        if (Player.AmOwner && OptionGroupSingleton<WatcherOptions>.Instance.CanVent.Value)
+        if (Player.AmOwner && OptionGroupSingleton<WatcherOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = TouAssets.VentSprite.LoadAsset();
             HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(TownOfUsColors.Impostor);

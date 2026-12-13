@@ -31,7 +31,7 @@ public static class SummonerState
     }
 
     public static int Required =>
-        (int)OptionGroupSingleton<SummonerOptions>.Instance.KillsRequiredForSummon.Value;
+        (int)OptionGroupSingleton<SummonerOptions>.Instance.KillsRequiredForSummon;
 
     public static bool FinalFourOrLess =>
         Helpers.GetAlivePlayers().Count(p => p?.Data?.Role is not TownOfUs.Roles.IGhostRole) <= 4;

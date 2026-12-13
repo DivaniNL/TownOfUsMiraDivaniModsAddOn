@@ -59,22 +59,22 @@ public static class DivaniModAnnouncementPatch
 
         try
         {
-            var asm = typeof(DivaniPlugin).Assembly;
+            var asm = typeof(DivaniModsPlugin).Assembly;
             using var stream = asm.GetManifestResourceStream(EmbeddedNewsResource);
             if (stream == null)
             {
-                DivaniPlugin.Instance.Log.LogWarning(
+                DivaniModsPlugin.Instance.Log.LogWarning(
                     $"Divani mod news: embedded resource not found ({EmbeddedNewsResource}).");
                 return;
             }
 
             using var reader = new StreamReader(stream);
             ParseJson(reader.ReadToEnd());
-            DivaniPlugin.Instance.Log.LogInfo($"Divani mod news: loaded {AllModNews.Count} entr(y/ies).");
+            DivaniModsPlugin.Instance.Log.LogInfo($"Divani mod news: loaded {AllModNews.Count} entr(y/ies).");
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Divani mod news: failed to load — {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Divani mod news: failed to load — {ex.Message}");
         }
     }
 

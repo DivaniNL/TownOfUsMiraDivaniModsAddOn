@@ -29,7 +29,7 @@ public sealed class BearTrapModifier : TouGameModifier, IWikiDiscoverable
 
     public override string GetDescription()
     {
-        var duration = OptionGroupSingleton<BearTrapOptions>.Instance.FreezeDuration.Value;
+        var duration = OptionGroupSingleton<BearTrapOptions>.Instance.FreezeDuration;
         return MiraLocaleManager.Get("DivaniMods.Modifier.BearTrap.Description")
             .Replace("<seconds>", duration.ToString("0"));
     }

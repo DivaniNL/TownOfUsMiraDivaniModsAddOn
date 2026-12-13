@@ -23,7 +23,7 @@ namespace DivaniMods.Buttons.Modifiers;
 
 public class ShuffleButton : TownOfUsButton
 {
-    private static ManualLogSource Log => DivaniPlugin.Instance.Log;
+    private static ManualLogSource Log => DivaniModsPlugin.Instance.Log;
 
     private const float MiniOffset = 0.2233912f * 0.75f;
     private const float TransformOffset = 0.3636f;
@@ -55,9 +55,9 @@ public class ShuffleButton : TownOfUsButton
     }
 
     public override string Name => MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle");
-    public override float Cooldown => OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleCooldown;
     public override float EffectDuration => 0f;
-    public override int MaxUses => (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<ShuffleOptions>.Instance.ShuffleUses;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ShuffleButton;
     public override Color TextOutlineColor => new Color32(0, 255, 30, 255);
     public override BaseKeybind Keybind => Keybinds.ModifierAction;
@@ -210,7 +210,11 @@ public class ShuffleButton : TownOfUsButton
     [MethodRpc((uint)DivaniRpcCalls.DoShuffle)]
     public static void RpcShuffle(PlayerControl sender, string data)
     {
-        
+        if (string.IsNullOrEmpty(data) || LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            return;
+        }
+
         var entries = data.Split(';');
         var playerCoordinates = new Dictionary<byte, Vector2>();
         var bodyCoordinates = new Dictionary<byte, Vector2>();
@@ -258,7 +262,7 @@ public class ShuffleButton : TownOfUsButton
             if (Minigame.Instance)
             {
                 try { Minigame.Instance.Close(); }
-                catch (System.Exception ex) { DivaniPlugin.Instance?.Log.LogWarning($"ShuffleButton: failed to close minigame: {ex.Message}"); }
+                catch (System.Exception ex) { DivaniModsPlugin.Instance?.Log.LogWarning($"ShuffleButton: failed to close minigame: {ex.Message}"); }
             }
             
             if (localPlayer.inVent)
@@ -309,29 +313,33 @@ public class ShuffleButton : TownOfUsButton
             stone.body.transform.position = new Vector3(kvp.Value.x, kvp.Value.y, kvp.Value.y / 1000f);
         }
         
-        if (playerCoordinates.TryGetValue(PlayerControl.LocalPlayer.PlayerId, out var localPos))
-        {
-            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(localPos);
-        }
-        
         var local = PlayerControl.LocalPlayer;
-        
+        if (local == null) return;
+
+        if (playerCoordinates.TryGetValue(local.PlayerId, out var localPos) && local.NetTransform != null)
+        {
+            local.NetTransform.RpcSnapTo(localPos);
+        }
+
         if (local.walkingToVent)
         {
             local.inVent = false;
             Vent.currentVent = null;
             local.moveable = true;
-            local.MyPhysics.StopAllCoroutines();
+            local.MyPhysics?.StopAllCoroutines();
         }
-        
+
         if (local.onLadder)
         {
             local.onLadder = false;
             local.moveable = true;
-            local.MyPhysics.StopAllCoroutines();
-            local.SetPetPosition(local.MyPhysics.transform.position);
-            local.MyPhysics.ResetAnimState();
-            local.Collider.enabled = true;
+            local.MyPhysics?.StopAllCoroutines();
+            if (local.MyPhysics != null)
+            {
+                local.SetPetPosition(local.MyPhysics.transform.position);
+                local.MyPhysics.ResetAnimState();
+            }
+            if (local.Collider != null) local.Collider.enabled = true;
         }
         
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(

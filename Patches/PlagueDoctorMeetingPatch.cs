@@ -16,9 +16,8 @@ public static class PlagueDoctorMeetingPatch
     [HarmonyPostfix]
     public static void Postfix(ref string __result, PlayerControl player, bool hidden = false)
     {
-        if (PlayerControl.LocalPlayer == null) return;
-
         var localPlayer = PlayerControl.LocalPlayer;
+        if (localPlayer == null || localPlayer.Data == null) return;
 
         bool isLocalPD = localPlayer.Data.Role is PlagueDoctorRole ||
                          (PlagueDoctorRole.PlagueDoctorPlayer != null &&
@@ -32,7 +31,7 @@ public static class PlagueDoctorMeetingPatch
 
         if (PlagueDoctorRole.GetDisplayedInfectionState(player, out _))
         {
-            var colorHex = ColorUtility.ToHtmlStringRGBA(PlagueDoctorRole.PlagueDoctorColor);
+            var colorHex = ColorUtility.ToHtmlStringRGBA(DivaniColors.PlagueDoctor);
             __result += $"<color=#{colorHex}> {InfectedSymbol}</color>";
         }
     }

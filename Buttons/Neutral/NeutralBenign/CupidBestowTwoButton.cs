@@ -30,8 +30,8 @@ public sealed class CupidBestowTwoButton : TownOfUsRoleButton<CupidRole>
     }
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => LabelColor;
-    public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.ProtectCooldown.Value + MapCooldown, 5f, 120f);
-    public override float EffectDuration => OptionGroupSingleton<CupidOptions>.Instance.ProtectDuration.Value;
+    public override float Cooldown => Math.Clamp(OptionGroupSingleton<CupidOptions>.Instance.ProtectCooldown + MapCooldown, 5f, 120f);
+    public override float EffectDuration => OptionGroupSingleton<CupidOptions>.Instance.ProtectDuration;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.CupidProtectTwoButton;
 
     public override bool Enabled(RoleBehaviour? role)

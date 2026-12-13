@@ -17,7 +17,7 @@ public abstract class PortalTeleportButtonBase : TownOfUsButton
     protected abstract int PortalIndex { get; }
 
     public override string Name => PortalManager.GetPortalRoomName(PortalIndex);
-    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown.Value;
+    public override float Cooldown => OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
     public override float InitialCooldown => 0f;
     public override float EffectDuration => 0f;
     public override int MaxUses => 0;

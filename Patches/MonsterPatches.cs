@@ -87,14 +87,19 @@ public static class MonsterPatches
 
         if (meetingHud == null) yield break;
 
-        var areas = meetingHud.playerStates.ToArray();
+        var areas = meetingHud.playerStates.Where(x => x != null).ToArray();
 
         foreach (var area in areas)
         {
-            if (area != null && !area.AmDead && pendingIds.Contains(area.PlayerId))
+            if (!area.AmDead && pendingIds.Contains(area.PlayerId))
             {
                 area.SetDead(true);
             }
+        }
+
+        if (areas.Length == 0)
+        {
+            yield break;
         }
 
         var slots = areas
@@ -127,11 +132,15 @@ public static class MonsterPatches
             if (player == null || player.Data?.Role is not MonsterRole || MonsterState.CountHeldBy(player.PlayerId) <= 0)
                 continue;
 
-            MonsterRole.RpcDigest(player);
+            if (MonsterState.ShouldHandleDigest(player))
+                MonsterRole.RpcDigest(player);
 
-            var button = CustomButtonSingleton<MonsterDevourButton>.Instance;
-            if (button != null)
-                button.SetUses((int)OptionGroupSingleton<MonsterOptions>.Instance.MaxDevouredPerRound);
+            if (player.AmOwner)
+            {
+                var button = CustomButtonSingleton<MonsterDevourButton>.Instance;
+                if (button != null)
+                    button.SetUses((int)OptionGroupSingleton<MonsterOptions>.Instance.MaxDevouredPerRound);
+            }
         }
     }
 

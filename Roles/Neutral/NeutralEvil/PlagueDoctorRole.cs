@@ -15,7 +15,7 @@ using Reactor.Networking.Attributes;
 using DivaniMods.Assets;
 using DivaniMods.Interfaces;
 using DivaniMods.Modifiers.Neutral.NeutralEvil;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralEvil;
 using DivaniMods.Patches;
 using TownOfUs;
 using TownOfUs.Assets;
@@ -37,8 +37,6 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public RoleBehaviour CrewVariant =>
         RoleManager.Instance.GetRole((RoleTypes)RoleId.Get<ClericRole>());
 
-    public static readonly Color PlagueDoctorColor = new Color32(255, 192, 0, 255);
-
     public static Dictionary<byte, float> InfectionProgress { get; } = new();
     public static Dictionary<byte, bool> DeadPlayers { get; } = new();
     public static Dictionary<byte, float> FrozenProgress { get; } = new();
@@ -58,7 +56,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.PlagueDoctor.LongDescription");
-    public Color RoleColor => PlagueDoctorColor;
+    public Color RoleColor => DivaniColors.PlagueDoctor;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.PlagueDoctorIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
@@ -92,7 +90,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public override void Initialize(PlayerControl targetPlayer)
     {
         RoleBehaviourStubs.Initialize(this, targetPlayer);
-        
+
         var previous = PlagueDoctorPlayer;
         PlagueDoctorPlayer = targetPlayer;
         if (previous == null || previous.PlayerId != targetPlayer.PlayerId)
@@ -102,7 +100,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
         if (Player.AmOwner)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.PlagueDoctorVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(PlagueDoctorColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.PlagueDoctor);
         }
 
         AboutToTorment = false;
@@ -140,7 +138,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
         FrozenProgress.Clear();
         FrozenInfected.Clear();
         PlagueDoctorPlayer = null;
-        NumInfectionsRemaining = (int)OptionGroupSingleton<PlagueDoctorOptions>.Instance.MaxInfections.Value;
+        NumInfectionsRemaining = (int)OptionGroupSingleton<PlagueDoctorOptions>.Instance.MaxInfections;
         MeetingFlag = false;
         ImmunityTimer = 0f;
         InfectionWarningShown = false;
@@ -205,7 +203,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
             return;
         }
 
-        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration.Value;
+        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration;
         InfectionProgress[player.PlayerId] = infectDuration;
     }
 
@@ -236,8 +234,8 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
         LastSpreadAttempt[source.PlayerId] = now;
 
         var opts = OptionGroupSingleton<PlagueDoctorOptions>.Instance;
-        var infectDistance = opts.InfectDistance.Value;
-        var infectDuration = opts.InfectDuration.Value;
+        var infectDistance = opts.InfectDistance;
+        var infectDuration = opts.InfectDuration;
 
         foreach (var target in PlayerControl.AllPlayerControls)
         {
@@ -361,7 +359,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
 
     public static void OnRoundStart(bool triggeredByIntro)
     {
-        var immunityTime = OptionGroupSingleton<PlagueDoctorOptions>.Instance.ImmunityTime.Value;
+        var immunityTime = OptionGroupSingleton<PlagueDoctorOptions>.Instance.ImmunityTime;
         ImmunityTimer = immunityTime;
         MeetingFlag = false;
 
@@ -444,13 +442,13 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     public static void OnPlagueDoctorDeath(PlayerControl? killer)
     {
         var localPlayer = PlayerControl.LocalPlayer;
-        
+
         if (localPlayer == null) return;
         if (killer == null) return;
         if (PlagueDoctorPlayer == null || localPlayer != PlagueDoctorPlayer) return;
 
         var infectKiller = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectKiller;
-        
+
         if (infectKiller)
         {
             InfectPlayer(killer);
@@ -529,7 +527,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
                         !IsPlagueDoctor(p) &&
                         !GetDisplayedInfectionState(p, out _));
 
-        if (uninfectedLeft <= 0 || uninfectedLeft > options.NotifyWhenUninfectedLeft.Value)
+        if (uninfectedLeft <= 0 || uninfectedLeft > options.NotifyWhenUninfectedLeft)
         {
 
             InfectionWarningShown = false;

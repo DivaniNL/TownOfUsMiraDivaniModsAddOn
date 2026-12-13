@@ -43,6 +43,11 @@ public static class DivaniUpdateManager
             Initialize();
         }
 
+        if (AmongUsClient.Instance == null || LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            return;
+        }
+
         var now = Time.time;
         for (int i = 0; i < _callbacks.Count; i++)
         {
@@ -56,7 +61,7 @@ public static class DivaniUpdateManager
                 }
                 catch (Exception ex)
                 {
-                    DivaniPlugin.Instance?.Log.LogWarning($"DivaniUpdateManager [{cb.Name}]: {ex.Message}");
+                    DivaniModsPlugin.Instance?.Log.LogWarning($"DivaniUpdateManager [{cb.Name}]: {ex.Message}");
                 }
             }
         }

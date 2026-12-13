@@ -9,7 +9,7 @@ using MiraAPI.Translation;
 using Reactor.Utilities.Extensions;
 using TMPro;
 using DivaniMods.Interfaces;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralEvil;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
@@ -29,7 +29,6 @@ namespace DivaniMods.Roles.Neutral.NeutralEvil;
 public sealed class OpportunistRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, IGuessable, IProgressTally, INeutralEvilWinOutcomeRole
 {
-    public static readonly Color OpportunistColor = new Color32(216, 184, 90, 255); // gold
     public static Dictionary<byte, OpportunistRole> ActiveOpportunists { get; } = new();
 
     // Per-meeting state
@@ -53,7 +52,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Opportunist.LongDescription");
-    public Color RoleColor => OpportunistColor;
+    public Color RoleColor => DivaniColors.Opportunist;
 
     public LoadableAsset<Sprite> WinIcon => DivaniAssets.OpportunistIcon;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
@@ -62,7 +61,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public string GetAdvancedDescription()
     {
-        var maxVotes = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting.Value;
+        var maxVotes = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
 
         return MiraLocaleManager.Get("DivaniMods.Role.Opportunist.AdvancedDescription")
             .Replace("<max>", maxVotes.ToString(TownOfUsPlugin.Culture))
@@ -101,9 +100,9 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public string GetVoteTally()
     {
-        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
+        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
         var capped = Math.Min(VotesCollected, needed);
-        return $"{RoleColor.ToTextColor()}({capped}/{needed})</color>";
+        return $"{DivaniColors.Opportunist.ToTextColor()}({capped}/{needed})</color>";
     }
 
     public bool ProgressOnName(bool localDead, bool inMeeting, bool amOwner, out string progress)
@@ -124,7 +123,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     {
         get
         {
-            var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
+            var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
             var capped = Math.Min(VotesCollected, needed);
 
             return MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Progress.VotesCollected")
@@ -137,8 +136,8 @@ public sealed class OpportunistRole(IntPtr cppPtr)
     public StringBuilder SetTabText()
     {
         var stringB = ITownOfUsRole.SetNewTabText(this);
-        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded.Value;
-        var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting.Value;
+        var needed = (int)OptionGroupSingleton<OpportunistOptions>.Instance.VotesNeeded;
+        var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
         var capped = Math.Min(VotesCollected, needed);
         var votesText = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Progress.VotesCollected")
             .Replace("<count>", capped.ToString(TownOfUsPlugin.Culture))
@@ -151,7 +150,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
         stringB.AppendLine($"<b>{maxVotesText}</b>");
 
-        if (OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard.Value)
+        if (OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard)
         {
             var wildcardText = WildcardUsed
                 ? MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Tab.WildcardUsed")
@@ -196,19 +195,34 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
         var meeting = MeetingHud.Instance;
         if (Player == null || !Player.AmOwner || meeting == null || WildcardUsed ||
-            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard.Value)
+            !OptionGroupSingleton<OpportunistOptions>.Instance.CanUseWildcard)
         {
             return;
         }
 
         var skip = meeting.SkipVoteButton;
+        if (skip == null || skip.transform.parent == null)
+        {
+            return;
+        }
+
         WildcardButton = Instantiate(skip, skip.transform.parent);
         WildcardButton.Parent = meeting;
         WildcardButton.SetPlayerId(250);
         WildcardButton.transform.localPosition = skip.transform.localPosition + new Vector3(0f, -0.17f, 0f);
 
-        WildcardButton.gameObject.GetComponentInChildren<TextTranslatorTMP>().Destroy();
-        WildcardButton.gameObject.GetComponentInChildren<TextMeshPro>().text = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Button.Wildcard");
+        var translator = WildcardButton.gameObject.GetComponentInChildren<TextTranslatorTMP>();
+        if (translator != null)
+        {
+            translator.Destroy();
+        }
+
+        var tmp = WildcardButton.gameObject.GetComponentInChildren<TextMeshPro>();
+        if (tmp != null)
+        {
+            tmp.text = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Button.Wildcard");
+        }
+
         WildcardButton.gameObject.name = "button_wildcardButton";
 
         skip.transform.localPosition += new Vector3(0f, 0.20f, 0f);
@@ -216,7 +230,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public void FixedUpdate()
     {
-        if (Player == null || Player.Data.Role is not OpportunistRole)
+        if (Player == null || Player.Data == null || Player.Data.Role is not OpportunistRole)
         {
             return;
         }
@@ -230,7 +244,10 @@ public sealed class OpportunistRole(IntPtr cppPtr)
         if (PendingWildcardSkip && meeting.state == MeetingHud.MeetingStates.NotVoted)
         {
             PendingWildcardSkip = false;
-            meeting.SkipVoteButton.gameObject.GetComponentInChildren<PassiveButton>()?.OnClick.Invoke();
+            if (meeting.SkipVoteButton != null)
+            {
+                meeting.SkipVoteButton.gameObject.GetComponentInChildren<PassiveButton>()?.OnClick.Invoke();
+            }
         }
 
         WildcardButton.gameObject.SetActive(!WildcardUsed && meeting.state == MeetingHud.MeetingStates.NotVoted);
@@ -250,7 +267,10 @@ public sealed class OpportunistRole(IntPtr cppPtr)
             WildcardButton.SetEnabled();
         }
 
-        WildcardButton.VoteComplete = meeting.SkipVoteButton.VoteComplete;
+        if (meeting.SkipVoteButton != null)
+        {
+            WildcardButton.VoteComplete = meeting.SkipVoteButton.VoteComplete;
+        }
     }
 
     public override bool CanUse(IUsable usable)

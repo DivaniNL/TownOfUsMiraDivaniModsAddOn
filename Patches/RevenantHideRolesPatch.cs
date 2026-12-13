@@ -10,12 +10,13 @@ public static class RevenantHideRolesPatch
 {
     public static void UpdateHiddenRoles()
     {
-        if (PlayerControl.LocalPlayer?.Data?.Role is not RevenantRole)
+        var local = PlayerControl.LocalPlayer;
+        if (local == null || local.Data == null || local.Data.Role is not RevenantRole)
         {
             return;
         }
 
-        if (OptionGroupSingleton<SummonerOptions>.Instance.RevenantSeesRoles.Value)
+        if (OptionGroupSingleton<SummonerOptions>.Instance.RevenantSeesRoles)
         {
             return;
         }
@@ -27,7 +28,7 @@ public static class RevenantHideRolesPatch
                 continue;
             }
 
-            var nameText = pc.cosmetics?.nameText;
+            var nameText = pc.cosmetics != null ? pc.cosmetics.nameText : null;
             if (nameText != null && nameText.text != pc.Data.PlayerName)
             {
                 nameText.text = pc.Data.PlayerName;
@@ -38,12 +39,12 @@ public static class RevenantHideRolesPatch
         {
             foreach (var pva in MeetingHud.Instance.playerStates)
             {
-                if (pva?.NameText == null)
+                if (pva == null || pva.NameText == null)
                 {
                     continue;
                 }
 
-                var target = GameData.Instance?.GetPlayerById(pva.PlayerId)?.Object;
+                var target = GameData.Instance != null ? GameData.Instance.GetPlayerById(pva.PlayerId)?.Object : null;
                 if (ShouldHide(target) && pva.NameText.text != target!.Data.PlayerName)
                 {
                     pva.NameText.text = target.Data.PlayerName;
@@ -54,6 +55,6 @@ public static class RevenantHideRolesPatch
 
     private static bool ShouldHide(PlayerControl? pc)
     {
-        return pc?.Data != null && !pc.HasDied() && !pc.IsImpostorAligned();
+        return pc != null && pc.Data != null && !pc.HasDied() && !pc.IsImpostorAligned();
     }
 }

@@ -126,7 +126,7 @@ public static class SniperSerialKillerKill
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogWarning($"Sniper: SerialKiller patch skipped: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogWarning($"Sniper: SerialKiller patch skipped: {ex.Message}");
         }
     }
 

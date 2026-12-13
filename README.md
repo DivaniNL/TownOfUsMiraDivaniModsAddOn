@@ -15,6 +15,9 @@ Join the Discord:
 [Link](https://discord.gg/dqzQrcxqdx)
 <p align="center">
   <img src="./Resources/Headers/CrewInvestigative.png" alt="Crewmate Investigative"/>
+  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#chameleon"><img width="10%" src="./Resources/Icons/Chameleon.png" alt="Chameleon"/></a>
+  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#decryptor"><img width="10%" src="./Resources/Icons/Decryptor.png" alt="Decryptor"/></a>
+  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#inspector"><img width="10%" src="./Resources/Icons/Inspector.png" alt="Inspector"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#sentinel"><img width="10%" src="./Resources/Icons/Sentinel.png" alt="Sentinel"/></a>
   <img src="./Resources/Headers/CrewKilling.png" alt="Crewmate Killing"/>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#retributionist"><img width="10%" src="./Resources/Icons/Retributionist.png" alt="Retributionist"/></a>
@@ -36,8 +39,10 @@ Join the Discord:
   <img src="./Resources/Headers/ImpKilling.png" alt="Impostor Killing"/>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#deathnote"><img width="10%" src="./Resources/Icons/Deathnote.png" alt="Deathnote"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#mosquito"><img width="10%" src="./Resources/Icons/Mosquito.png" alt="Mosquito"/></a>
+  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#ritualist"><img width="10%" src="./Resources/Icons/Ritualist.png" alt="Ritualist"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#silencer"><img width="10%" src="./Resources/Icons/Silencer.png" alt="Silencer"/></a>
   <img src="./Resources/Headers/ImpPower.png" alt="Impostor Power"/>
+  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#disruptor"><img width="10%" src="./Resources/Icons/Disruptor.png" alt="Disruptor"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#obfuscator"><img width="10%" src="./Resources/Icons/Obfuscator.png" alt="Obfuscator"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#recruiter"><img width="10%" src="./Resources/Icons/Recruiter.png" alt="Recruiter"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#summoner"><img width="10%" src="./Resources/Icons/Summoner.png" alt="Summoner"/></a>

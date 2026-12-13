@@ -1,30 +1,28 @@
 using MiraAPI.GameOptions;
 using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
-using MiraAPI.Utilities;
+using MiraAPI.Translation;
 using DivaniMods.Roles.Impostor.ImpostorKilling;
-namespace DivaniMods.Options;
+using TownOfUs.Modules.Localization;
 
-public class DeathnoteOptions : AbstractRoleOptionGroup<DeathnoteRole>
+namespace DivaniMods.Options.Roles.Impostor.ImpostorKilling;
+
+public sealed class DeathnoteOptions : AbstractOptionGroup<DeathnoteRole>
 {
-    public override string GroupName => "Deathnote";
+    public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Deathnote", "Deathnote");
 
-    [ModdedToggleOption("DivaniMods.Options.Deathnote.CanNoteFirstRound")]
-    public bool CanNoteFirstRound { get; set; } = false;
+    [ModdedNumberOption("DivaniMods.Options.Deathnote.NoteCooldown", 5f, 60f, 5f, MiraNumberSuffixes.Seconds)]
+    public float NoteCooldown { get; set; } = 15f;
 
-    public ModdedNumberOption MaxNotesPerGame { get; } = new(
-        MiraAPI.Translation.MiraLocaleManager.Get("DivaniMods.Options.Deathnote.MaxNotesPerGame"), 3f, 0f, 10f, 1f, MiraNumberSuffixes.None, "0", true);
+    [ModdedNumberOption("DivaniMods.Options.Deathnote.NoteDuration", 0f, 120f, 5f, "0", "Permanent", MiraNumberSuffixes.Seconds)]
+    public float NoteDuration { get; set; }
 
-    public ModdedNumberOption StartingCharges { get; } = new(
-        MiraAPI.Translation.MiraLocaleManager.Get("DivaniMods.Options.Deathnote.StartingCharges"), 1f, 0f, 10f, 1f, MiraNumberSuffixes.None, "0", true);
+    [ModdedNumberOption("DivaniMods.Options.Deathnote.MaxNotes", 1f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float MaxNotes { get; set; } = 3f;
 
-    public ModdedNumberOption KillsPerExtraCharge { get; } = new(
-        MiraAPI.Translation.MiraLocaleManager.Get("DivaniMods.Options.Deathnote.KillsPerExtraCharge"), 2f, 0f, 10f, 1f, MiraNumberSuffixes.None, "0", true);
+    [ModdedToggleOption("DivaniMods.Options.Deathnote.NotesRevealedOnDeath")]
+    public bool NotesRevealedOnDeath { get; set; } = true;
 
-    public ModdedNumberOption NoteCooldown { get; } = new(
-        MiraAPI.Translation.MiraLocaleManager.Get("DivaniMods.Options.Deathnote.NoteCooldown"), 35f, 0f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
-    
-    [ModdedToggleOption("DivaniMods.Options.Deathnote.CooldownSync")]
-    public bool DeathnoteCooldownSync { get; set; } = false;
+    [ModdedToggleOption("DivaniMods.Options.Deathnote.SuicideTriggersNotes")]
+    public bool SuicideTriggersNotes { get; set; }
 }
-

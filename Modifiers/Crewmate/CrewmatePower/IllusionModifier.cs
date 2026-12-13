@@ -20,7 +20,7 @@ namespace DivaniMods.Modifiers.Crewmate.CrewmatePower;
 public sealed class IllusionModifier(PlayerControl mage) : TimedModifier, IVisualAppearance
 {
     public override string ModifierName => MiraLocaleManager.Get("DivaniMods.Modifier.Illusion", "Swooped");
-    public override float Duration => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration.Value;
+    public override float Duration => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration;
     public override bool AutoStart => true;
     public override bool HideOnUi => true;
     public bool VisualPriority => true;
@@ -53,9 +53,9 @@ public sealed class IllusionModifier(PlayerControl mage) : TimedModifier, IVisua
         return alignment switch
         {
             RoleAlignment.NeutralKilling => true,
-            RoleAlignment.CrewmateKilling => !opts.CrewKillingSeesIllusioned.Value,
-            RoleAlignment.NeutralEvil => !opts.NeutralEvilSeesIllusioned.Value,
-            RoleAlignment.NeutralBenign => !opts.NeutralBenignSeesIllusioned.Value,
+            RoleAlignment.CrewmateKilling => !opts.CrewKillingSeesIllusioned,
+            RoleAlignment.NeutralEvil => !opts.NeutralEvilSeesIllusioned,
+            RoleAlignment.NeutralBenign => !opts.NeutralBenignSeesIllusioned,
             _ => false,
         };
     }
@@ -87,7 +87,7 @@ public sealed class IllusionModifier(PlayerControl mage) : TimedModifier, IVisua
         _lastFooled = IsLocalObserverFooled();
         _applied = true;
 
-        if (Player.AmOwner && OptionGroupSingleton<MageOptions>.Instance.IllusionTargetKnows.Value)
+        if (Player.AmOwner && OptionGroupSingleton<MageOptions>.Instance.IllusionTargetKnows)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
                 $"<b><color=#1586A2FF>{MiraLocaleManager.Get("DivaniMods.Modifier.Illusion.Notification")}</color></b>",
@@ -99,7 +99,7 @@ public sealed class IllusionModifier(PlayerControl mage) : TimedModifier, IVisua
                 IllusionTimerId,
                 $"<color=#1586A2FF>{MiraLocaleManager.Get("DivaniMods.Modifier.Illusion.Timer")}</color>",
                 DivaniAssets.MageIllusionButton.LoadAsset(),
-                OptionGroupSingleton<MageOptions>.Instance.IllusionDuration.Value);
+                OptionGroupSingleton<MageOptions>.Instance.IllusionDuration);
         }
     }
 

@@ -51,7 +51,7 @@ public static class TelecomChatPatch
 
             MiscUtils.AddTeamChat(
                 local.Data,
-                $"<color=#{TelecomRole.TelecomColor.ToHtmlStringRGBA()}>{local.Data.PlayerName} ({chatLabel})</color>",
+                $"<color=#{DivaniColors.Telecom.ToHtmlStringRGBA()}>{local.Data.PlayerName} ({chatLabel})</color>",
                 blockedText,
                 blackoutText: false,
                 bubbleType: BubbleType.None,

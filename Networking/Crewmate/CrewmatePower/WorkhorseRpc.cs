@@ -20,7 +20,8 @@ public static class WorkhorseRpc
             return;
         }
 
-        if (player == null || player.Data == null || ShipStatus.Instance == null || GameData.Instance == null)
+        if (player == null || player.Data == null || ShipStatus.Instance == null || GameData.Instance == null ||
+            string.IsNullOrEmpty(taskTypeIds))
         {
             return;
         }

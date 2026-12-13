@@ -1,9 +1,12 @@
 using HarmonyLib;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
+using MiraAPI.LocalSettings;
+using MiraAPI.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Crewmate.CrewmateSupport;
 using DivaniMods.Options;
+using TownOfUs;
 using UnityEngine;
 
 namespace DivaniMods.Patches;
@@ -155,6 +158,16 @@ public static class UseButtonOverridePatch
 
     public static void ApplyOverride()
     {
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            if (_active)
+            {
+                ResetState();
+            }
+
+            return;
+        }
+
         if (!_active && !UsePortalButton.ShouldDriveUseButton())
         {
             return;
@@ -196,6 +209,8 @@ public static class UseButtonOverridePatch
         var portalCooldown = PortalCooldownRemaining();
 
         var enabled = portalCooldown <= 0f;
+        var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown;
+        var cooldownMax = portalCooldown > 0f ? maxCooldown : 1f;
 
         if (enabled)
         {
@@ -207,15 +222,12 @@ public static class UseButtonOverridePatch
             useButton.SetDisabled();
         }
 
-        if (portalCooldown > 0f)
-        {
-            var maxCooldown = OptionGroupSingleton<PortalmakerOptions>.Instance.UsePortalCooldown.Value;
-            useButton.SetCoolDown(portalCooldown, maxCooldown);
-        }
-        else
-        {
-            useButton.SetCoolDown(0f, 1f);
-        }
+        useButton.SetCoolDown(portalCooldown, cooldownMax);
+        var cooldownFormat = LocalSettingsTabSingleton<TouLocalTabButtons>.Instance.PreciseCooldownsToggle.Value &&
+                             portalCooldown <= 10f
+            ? "0.0"
+            : "0";
+        useButton.SetCooldownFormat(portalCooldown, cooldownMax, cooldownFormat);
 
         if (useButton.graphic != null && sprite != null && useButton.graphic.sprite != sprite)
         {
@@ -299,7 +311,7 @@ public static class UseButtonOverridePatch
             return;
         }
 
-        if (_savedSpriteValid && useButton.graphic != null)
+        if (_savedSpriteValid && _savedSprite != null && useButton.graphic != null)
         {
             useButton.graphic.sprite = _savedSprite;
             useButton.graphic.SetCooldownNormalizedUvs();
@@ -318,11 +330,20 @@ public static class UseButtonOverridePatch
             useButton.SetDisabled();
         }
 
+        ResetState();
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    private static void ResetState()
+    {
         _savedSprite = null;
         _savedSpriteValid = false;
         _savedLabel = null;
         _savedLabelValid = false;
         _active = false;
+        RendererCache.Clear();
     }
 
     private static bool ComputeKind()

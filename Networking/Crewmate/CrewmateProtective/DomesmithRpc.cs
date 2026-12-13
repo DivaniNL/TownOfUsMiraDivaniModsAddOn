@@ -1,6 +1,6 @@
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
-using DivaniMods.Buttons.Crewmate.CrewmateProtective;
+using DivaniMods.Modules;
 using DivaniMods.Roles.Crewmate.CrewmateProtective;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -41,7 +41,7 @@ public static class DomesmithRpc
 
         if (local.PlayerId == sender.PlayerId || local.PlayerId == ownerId)
         {
-            Coroutines.Start(MiscUtils.CoFlash(DomesmithRole.DomesmithColor, alpha: 0.5f));
+            Coroutines.Start(MiscUtils.CoFlash(DivaniColors.Domesmith, alpha: 0.5f));
         }
     }
 }

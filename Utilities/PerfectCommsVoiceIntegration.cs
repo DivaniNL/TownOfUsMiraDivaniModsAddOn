@@ -8,7 +8,7 @@ namespace DivaniMods.Utilities;
 
 internal static class PerfectCommsVoiceIntegration
 {
-    private const string Mod = DivaniPlugin.Id;
+    private const string Mod = DivaniModsPlugin.Id;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
     internal static void Register()

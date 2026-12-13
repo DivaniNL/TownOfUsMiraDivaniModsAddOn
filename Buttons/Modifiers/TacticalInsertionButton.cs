@@ -20,9 +20,9 @@ public sealed class TacticalInsertionButton : TownOfUsButton
     public override ButtonLocation Location => ButtonLocation.BottomLeft;
 
     public override float Cooldown =>
-        Math.Clamp(OptionGroupSingleton<TacticalInsertionOptions>.Instance.Cooldown.Value + MapCooldown, 5f, 120f);
+        Math.Clamp(OptionGroupSingleton<TacticalInsertionOptions>.Instance.Cooldown + MapCooldown, 5f, 120f);
 
-    public override int MaxUses => (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses.Value;
+    public override int MaxUses => (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses;
 
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.TacticalInsertionButton;
 

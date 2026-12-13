@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralKilling;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralKilling;
 
 public enum FragRewindBehavior
 {
@@ -12,27 +13,25 @@ public enum FragRewindBehavior
     Rewind
 }
 
-public class FragOptions : AbstractRoleOptionGroup<FragRole>
+public sealed class FragOptions : AbstractOptionGroup<FragRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Frag", "Frag");
 
-    public ModdedNumberOption BombTimer { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Frag.BombTimer"), 20f, 10f, 45f, 5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Frag.BombTimer", 10f, 45f, 5f, MiraNumberSuffixes.Seconds)]
+    public float BombTimer { get; set; } = 20f;
 
-    public ModdedNumberOption GiveBombCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Frag.GiveBombCooldown"), 25f, 10f, 60f, 5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Frag.GiveBombCooldown", 10f, 60f, 5f, MiraNumberSuffixes.Seconds)]
+    public float GiveBombCooldown { get; set; } = 25f;
 
-    public ModdedToggleOption CanVent { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Frag.CanVent"), false);
+    [ModdedToggleOption("DivaniMods.Options.Frag.CanVent")]
+    public bool CanVent { get; set; }
 
-    public ModdedToggleOption ClericCanDefuse { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Frag.ClericCanDefuse"), true);
+    [ModdedToggleOption("DivaniMods.Options.Frag.ClericCanDefuse")]
+    public bool ClericCanDefuse { get; set; } = true;
 
-    public ModdedToggleOption NegatesVeteranAlert { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Frag.NegatesVeteranAlert"), true);
+    [ModdedToggleOption("DivaniMods.Options.Frag.NegatesVeteranAlert")]
+    public bool NegatesVeteranAlert { get; set; } = true;
 
-    public ModdedEnumOption<FragRewindBehavior> OnTimelordRewind { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Frag.OnTimelordRewind"), FragRewindBehavior.Pause,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Frag.OnTimelordRewind.Pause"),
-            MiraLocaleManager.Get("DivaniMods.Options.Frag.OnTimelordRewind.Rewind")
-        ]
-        );
+    public ModdedEnumOption<FragRewindBehavior> OnTimelordRewind { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Frag.OnTimelordRewind"), FragRewindBehavior.Pause);
 }

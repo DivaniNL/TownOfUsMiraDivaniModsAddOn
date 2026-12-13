@@ -8,9 +8,11 @@ using MiraAPI.GameOptions;
 using MiraAPI.Utilities;
 using Reactor.Utilities;
 using System.Collections;
+using InnerNet;
 using TownOfUs.Modules;
 using TownOfUs.Modules.ControlSystem;
 using TownOfUs.Networking;
+using TownOfUs.Patches.Options;
 using TownOfUs.Roles.Impostor;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -21,6 +23,7 @@ public static class MonsterState
 {
     private static readonly Dictionary<byte, List<byte>> stomachs = [];
     private static readonly Dictionary<byte, byte> eatenBy = [];
+    private static readonly Dictionary<byte, NetworkedPlayerInfo> missingStomachVitals = [];
     private static readonly HashSet<byte> pendingDigestSort = [];
     private static IEnumerator? spectateRoutine;
 
@@ -60,6 +63,11 @@ public static class MonsterState
             stomachs[MonsterId] = list = [];
         list.Add(victimId);
         eatenBy[victimId] = MonsterId;
+        if (victim.Data != null && !missingStomachVitals.ContainsKey(victimId))
+        {
+            missingStomachVitals[victimId] = victim.Data;
+            VitalsBodyPatches.AddMissingPlayer(victim.Data);
+        }
 
         BreakControllingEffects(victim);
 
@@ -129,6 +137,39 @@ public static class MonsterState
     {
         MonsterDevourAnimation.RemoveHidingVictim(victimId);
         pendingDigestSort.Remove(victimId);
+        if (missingStomachVitals.Remove(victimId, out var playerInfo))
+        {
+            VitalsBodyPatches.RemoveMissingPlayer(playerInfo);
+            if (Minigame.Instance is VitalsMinigame vitals)
+            {
+                foreach (var panel in vitals.GetComponentsInChildren<VitalsPanel>(true))
+                {
+                    if (panel == null || panel.PlayerInfo == null || panel.PlayerInfo.PlayerId != playerInfo.PlayerId)
+                    {
+                        continue;
+                    }
+
+                    if (playerInfo.IsDead)
+                    {
+                        panel.SetDead();
+                    }
+                    else if (playerInfo.Disconnected)
+                    {
+                        panel.SetDisconnected();
+                    }
+                    else
+                    {
+                        panel.SetAlive();
+                    }
+                }
+            }
+        }
+    }
+
+    internal static bool ShouldHandleDigest(PlayerControl monster)
+    {
+        var client = AmongUsClient.Instance;
+        return monster.AmOwner || (client != null && client.AmHost && client.GetClient(monster.OwnerId) == null);
     }
 
     public static void DigestAll(byte MonsterId)
@@ -158,7 +199,10 @@ public static class MonsterState
                     if (collider != null) collider.enabled = true;
 
                     if (Monster != null)
-                        Monster.RpcSpecialMurder(victim,true,true,true,false,false,false,false,true,"Monster");
+                    {
+                        if (ShouldHandleDigest(Monster))
+                            Monster.RpcSpecialMurder(victim,true,true,true,false,false,false,false,true,"Monster");
+                    }
                     else
                         victim.Die(DeathReason.Kill, false);
 
@@ -270,13 +314,20 @@ public static class MonsterState
         foreach (var victimId in eatenBy.Keys.ToList())
         {
             var victim = MiscUtils.PlayerById(victimId);
-            if (victim == null) continue;
+            if (victim != null)
+            {
+                victim.Visible = true;
+                victim.moveable = true;
+                var collider = victim.GetComponent<Collider2D>();
+                if (collider != null) collider.enabled = true;
+            }
 
-            victim.Visible = true;
-            victim.moveable = true;
-            var collider = victim.GetComponent<Collider2D>();
-            if (collider != null) collider.enabled = true;
-            MonsterDevourAnimation.RemoveHidingVictim(victimId);
+            ClearVictimHideState(victimId);
+        }
+
+        foreach (var victimId in missingStomachVitals.Keys.ToList())
+        {
+            ClearVictimHideState(victimId);
         }
 
         stomachs.Clear();
@@ -298,7 +349,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (parasite on victim) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (parasite on victim) failed: {ex.Message}");
         }
 
         try
@@ -312,7 +363,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (puppeteer on victim) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (puppeteer on victim) failed: {ex.Message}");
         }
 
         try
@@ -322,7 +373,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim parasite) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim parasite) failed: {ex.Message}");
         }
 
         try
@@ -332,7 +383,7 @@ public static class MonsterState
         }
         catch (System.Exception ex)
         {
-            DivaniPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim puppeteer) failed: {ex.Message}");
+            DivaniModsPlugin.Instance?.Log.LogWarning($"MonsterState: BreakControllingEffects (victim puppeteer) failed: {ex.Message}");
         }
     }
 
@@ -406,7 +457,7 @@ public static class MonsterState
 
     private static void Notify(PlayerControl player, string message)
     {
-        var hex = ColorUtility.ToHtmlStringRGB(MonsterRole.MonsterColor);
+        var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Monster);
         var notification = Helpers.CreateAndShowNotification(
             $"<b><color=#{hex}>{message}</color></b>",
             Color.white,

@@ -73,7 +73,7 @@ public class UAVModifier : UniversalGameModifier, IWikiDiscoverable, IButtonModi
         {
             if (_usesRemaining < 0)
             {
-                _usesRemaining = (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses.Value;
+                _usesRemaining = (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses;
             }
 
             return _usesRemaining;
@@ -83,6 +83,6 @@ public class UAVModifier : UniversalGameModifier, IWikiDiscoverable, IButtonModi
 
     public override void OnActivate()
     {
-        _usesRemaining = (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses.Value;
+        _usesRemaining = (int)OptionGroupSingleton<UAVOptions>.Instance.UavUses;
     }
 }

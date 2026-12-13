@@ -12,7 +12,7 @@ public sealed class MageChangeSpellButton : TownOfUsRoleButton<MageRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Mage.Ability.ChangeSpell");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
-    public override Color TextOutlineColor => MageRole.MageColor;
+    public override Color TextOutlineColor => DivaniColors.Mage;
     public override float Cooldown => 0.0001f;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.MageChangeSpellButton;
 

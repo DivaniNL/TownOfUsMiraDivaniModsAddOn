@@ -18,14 +18,14 @@ public sealed class MoleDigButton : TownOfUsRoleButton<MoleRole>
 {
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Mole.Ability.Dig");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => MoleRole.MoleColor;
+    public override Color TextOutlineColor => DivaniColors.Mole;
 
     public override float Cooldown =>
         Math.Clamp(OptionGroupSingleton<MoleOptions>.Instance.DigCooldown + MapCooldown, 5f, 120f);
 
     public override float EffectDuration =>
-        OptionGroupSingleton<MoleOptions>.Instance.VentVisibility is MoleVentVisibility.Immediate
-            ? OptionGroupSingleton<MoleOptions>.Instance.DigDelay.Value + 0.001f
+        OptionGroupSingleton<MoleOptions>.Instance.VentVisibility.Value is MoleVentVisibility.Immediate
+            ? OptionGroupSingleton<MoleOptions>.Instance.DigDelay + 0.001f
             : 0.001f;
 
     public override int MaxUses => (int)OptionGroupSingleton<MoleOptions>.Instance.MaxVents;
@@ -82,7 +82,7 @@ public sealed class MoleDigButton : TownOfUsRoleButton<MoleRole>
             return;
         }
 
-        var visibility = OptionGroupSingleton<MoleOptions>.Instance.VentVisibility;
+        var visibility = OptionGroupSingleton<MoleOptions>.Instance.VentVisibility.Value;
 
         // After Next Meeting: queue silently, no sound/anim/vent until the meeting ends.
         if (visibility == MoleVentVisibility.AfterNextMeeting)
@@ -90,7 +90,7 @@ public sealed class MoleDigButton : TownOfUsRoleButton<MoleRole>
             Role.PendingVents.Add(SavedPos.Value);
 
             var roomName = MiscUtils.GetRoomName(SavedPos.Value);
-            var hex = ColorUtility.ToHtmlStringRGB(MoleRole.MoleColor);
+            var hex = ColorUtility.ToHtmlStringRGB(DivaniColors.Mole);
             var notificationText = MiraLocaleManager
                 .Get("DivaniMods.Role.Mole.Notification.VentActivatesNextMeeting")
                 .Replace("<room>", roomName);

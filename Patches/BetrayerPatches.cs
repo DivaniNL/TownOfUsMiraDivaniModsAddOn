@@ -287,7 +287,7 @@ public static class BetrayerPatches
         var fullCooldown = __instance.GetKillCooldown();
         if (Mathf.Abs(time - lobbyCooldown) < 0.01f || Mathf.Abs(time - fullCooldown) < 0.01f)
         {
-            time = OptionGroupSingleton<BetrayerOptions>.Instance.KillCooldown.Value;
+            time = OptionGroupSingleton<BetrayerOptions>.Instance.KillCooldown;
         }
     }
 
@@ -343,14 +343,14 @@ public static class BetrayerPatches
     [HarmonyPrefix]
     public static bool SabotageClickPrefix()
     {
-        return !(IsLocalBetrayer() && !OptionGroupSingleton<BetrayerOptions>.Instance.CanSabotage.Value);
+        return !(IsLocalBetrayer() && !OptionGroupSingleton<BetrayerOptions>.Instance.CanSabotage);
     }
 
     // Same UI TOU:Mira uses when sabotages are disabled: sabotage map mode is blocked and the
     // sabotage button stays visible but greyed out (instead of being hidden).
     private static bool BetrayerCannotSabotage()
     {
-        return IsLocalBetrayer() && !OptionGroupSingleton<BetrayerOptions>.Instance.CanSabotage.Value;
+        return IsLocalBetrayer() && !OptionGroupSingleton<BetrayerOptions>.Instance.CanSabotage;
     }
 
     [HarmonyPatch(typeof(HudManager), nameof(HudManager.ToggleMapVisible))]
@@ -408,7 +408,7 @@ public static class BetrayerPatches
         }
 
         if (!player.Object.HasModifier<BetrayerModifier>() ||
-            OptionGroupSingleton<BetrayerOptions>.Instance.HasImpostorVision.Value)
+            OptionGroupSingleton<BetrayerOptions>.Instance.HasImpostorVision)
         {
             return;
         }

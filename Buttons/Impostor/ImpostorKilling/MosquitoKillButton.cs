@@ -22,7 +22,7 @@ public sealed class MosquitoKillButton : TownOfUsKillRoleButton<MosquitoRole, Pl
 {
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.KillLabel, "Kill");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => TownOfUsColors.Impostor;
+    public override Color TextOutlineColor => DivaniColors.Mosquito;
     public override float Cooldown => PlayerControl.LocalPlayer.GetKillCooldown();
     public override LoadableAsset<Sprite> Sprite => TouAssets.KillSprite;
 
@@ -67,47 +67,42 @@ public sealed class MosquitoKillButton : TownOfUsKillRoleButton<MosquitoRole, Pl
         Timer = Cooldown;
     }
 
+    public override bool Enabled(RoleBehaviour? role)
+    {
+        return role is MosquitoRole;
+    }
+
     public override bool IsTargetValid(PlayerControl? target)
     {
-        if (!base.IsTargetValid(target) || target == null)
-        {
-            return false;
-        }
-
-        var player = PlayerControl.LocalPlayer;
-        if (player == null)
-        {
-            return false;
-        }
-
-        if (player.IsImpostorAligned() && target.IsImpostorAligned() &&
-            !BetrayerRevealedModifier.AllowsImpostorTarget(player, target))
-        {
-            return false;
-        }
-
-
-        return true;
+        return base.IsTargetValid(target) && target != null && !target.IsImpostorAligned();
     }
 
     public override PlayerControl? GetTarget()
     {
-        var genOpt = OptionGroupSingleton<GeneralOptions>.Instance;
-        var saboOpt = OptionGroupSingleton<AdvancedSabotageOptions>.Instance;
-        var closePlayer = PlayerControl.LocalPlayer.GetClosestLivingPlayer(true, Distance);
-
-        var includePostors = genOpt.FFAImpostorMode ||
-                             (PlayerControl.LocalPlayer.IsLover() &&
-                              OptionGroupSingleton<LoversOptions>.Instance.LoverKillTeammates) ||
-                             (saboOpt.KillDuringCamoComms &&
-                              closePlayer?.GetAppearanceType() == TownOfUsAppearances.Camouflage);
-
-        if (!OptionGroupSingleton<LoversOptions>.Instance.LoversKillEachOther && PlayerControl.LocalPlayer.IsLover())
+        var player = PlayerControl.LocalPlayer;
+        if (player == null)
         {
-            return PlayerControl.LocalPlayer.GetClosestLivingPlayer(includePostors, Distance, false,
-                x => !x.IsLover());
+            return null;
         }
 
-        return PlayerControl.LocalPlayer.GetClosestLivingPlayer(includePostors, Distance, false);
+        var generalOptions = OptionGroupSingleton<GeneralOptions>.Instance;
+        var sabotageOptions = OptionGroupSingleton<AdvancedSabotageOptions>.Instance;
+        var closestPlayer = player.GetClosestLivingPlayer(true, Distance);
+        var includeImpostors = generalOptions.FFAImpostorMode ||
+                               (player.IsLover() &&
+                                OptionGroupSingleton<LoversOptions>.Instance.LoverKillTeammates) ||
+                               (sabotageOptions.KillDuringCamoComms &&
+                                closestPlayer?.GetAppearanceType() == TownOfUsAppearances.Camouflage);
+
+        if (!OptionGroupSingleton<LoversOptions>.Instance.LoversKillEachOther && player.IsLover())
+        {
+            return player.GetClosestLivingPlayer(
+                includeImpostors,
+                Distance,
+                false,
+                target => !target.IsLover());
+        }
+
+        return player.GetClosestLivingPlayer(includeImpostors, Distance, false);
     }
 }

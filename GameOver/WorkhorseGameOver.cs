@@ -27,7 +27,7 @@ public sealed class WorkhorseGameOver : CustomGameOver
 
     public override void AfterEndGameSetup(EndGameManager endGameManager)
     {
-        var winColor = WorkhorseRole.WorkhorseColor;
+        var winColor = DivaniColors.Workhorse;
         var winText = MiraLocaleManager.Get("DivaniMods.GameOver.WorkhorseWins");
 
         endGameManager.BackgroundBar.material.SetColor(ShaderID.Color, winColor);

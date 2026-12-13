@@ -39,7 +39,7 @@ public static class CupidLoverReviveEvents
     [RegisterEvent]
     public static void OnPlayerRevive(PlayerReviveEvent evt)
     {
-        if (!OptionGroupSingleton<CupidOptions>.Instance.CupidRevivedOnLoversRevive.Value ||
+        if (!OptionGroupSingleton<CupidOptions>.Instance.CupidRevivedOnLoversRevive ||
             !OptionGroupSingleton<LoversOptions>.Instance.BothLoversDie)
         {
             return;
@@ -91,7 +91,7 @@ public static class CupidLoverReviveEvents
                 revived: cupid,
                 position: pos,
                 roleWhenAlive: liveRole,
-                flashColor: CupidRole.CupidColor,
+                flashColor: DivaniColors.Cupid,
                 revivedOwnerNotificationText: MiraLocaleManager.Get("DivaniMods.Role.Cupid.Notification.RevivedWithLovers"),
                 reviverOwnerNotificationText: null,
                 notificationIcon: DivaniAssets.CupidIcon.LoadAsset());

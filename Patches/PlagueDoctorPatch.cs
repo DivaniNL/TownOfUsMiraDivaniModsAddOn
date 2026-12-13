@@ -35,6 +35,14 @@ public static class PlagueDoctorPatch
         PlagueDoctorRole.OnRoundStart(evt.TriggeredByIntro);
     }
 
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    public static void OnGameEndPostfix()
+    {
+        PlagueDoctorRole.ClearAndReload();
+    }
+
     internal static void TryClearStalePlagueDoctorStateIfNeeded()
     {
         if (PlagueDoctorRole.PlagueDoctorPlayer == null)
@@ -159,7 +167,7 @@ public static class PlagueDoctorPatch
 
     private static string BuildInfectionStatusText()
     {
-        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration.Value;
+        var infectDuration = OptionGroupSingleton<PlagueDoctorOptions>.Instance.InfectDuration;
         StatusBuilder.Clear();
 
         if (PlagueDoctorRole.ImmunityTimer > 0f)

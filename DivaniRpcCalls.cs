@@ -61,5 +61,21 @@ public enum DivaniRpcCalls : uint
     MonsterDigest = 256,
     RecruiterSetRecruited = 257,
     MentorSetLessonTarget = 258,
-    MentorLesson = 259
+    MentorLesson = 259,
+    RetributionistStartRevenge = 260,
+    RetributionistRevenge = 261,
+    RetributionistRevengeFailed = 262,
+    BookieCleanBody = 263,
+    BookieResetCooldowns = 264,
+    SentinelDisableRoom = 265,
+
+    DeathnoteNotePlayer = 300,
+    DeathnoteClearNotes = 301,
+    DeathnoteTriggerNotes = 302,
+
+    DecryptorAlert = 303,
+    InspectorPublish = 304,
+    DiplomatReveal = 305,
+    RitualistRitualize = 306,
+    RitualistEliminate = 307,
 }

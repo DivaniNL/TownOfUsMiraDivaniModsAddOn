@@ -44,11 +44,11 @@ public static class RevenantOutlinePatch
                 continue;
             }
 
-            body.SetOutline(RevenantRole.RevenantColor);
+            body.SetOutline(DivaniColors.Revenant);
 
             var c = body.color;
-            body.color = new Color(RevenantRole.RevenantColor.r, RevenantRole.RevenantColor.g,
-                RevenantRole.RevenantColor.b, c.a);
+            body.color = new Color(DivaniColors.Revenant.r, DivaniColors.Revenant.g,
+                DivaniColors.Revenant.b, c.a);
 
             var mat = body.material;
             if (mat != null && mat.HasProperty("_OutlineWidth"))

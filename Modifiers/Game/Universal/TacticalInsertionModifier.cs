@@ -77,7 +77,7 @@ public sealed class TacticalInsertionModifier : UniversalGameModifier, IWikiDisc
         {
             if (_usesRemaining < 0)
             {
-                _usesRemaining = (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses.Value;
+                _usesRemaining = (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses;
             }
 
             return _usesRemaining;
@@ -87,7 +87,7 @@ public sealed class TacticalInsertionModifier : UniversalGameModifier, IWikiDisc
 
     public override void OnActivate()
     {
-        _usesRemaining = (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses.Value;
+        _usesRemaining = (int)OptionGroupSingleton<TacticalInsertionOptions>.Instance.Uses;
     }
 
     [MethodRpc((uint)DivaniRpcCalls.TacticalInsertionMark)]

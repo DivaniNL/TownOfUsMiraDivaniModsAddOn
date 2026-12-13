@@ -10,7 +10,7 @@ public static class WatcherMeetingBlockPatch
 {
     public static bool ShouldBlock =>
         WatcherLightSystem.IsActive &&
-        OptionGroupSingleton<WatcherOptions>.Instance.DisableEmergencyButton.Value;
+        OptionGroupSingleton<WatcherOptions>.Instance.DisableEmergencyButton;
 
     [HarmonyPatch(typeof(EmergencyMinigame), nameof(EmergencyMinigame.Begin))]
     [HarmonyPrefix]

@@ -16,10 +16,10 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
 {
     public override string Name => TranslationController.Instance.GetStringWithDefault(StringNames.VentLabel, "Vent");
     public override BaseKeybind Keybind => Keybinds.VentAction;
-    public override Color TextOutlineColor => MoleRole.MoleColor;
-    public override float Cooldown => OptionGroupSingleton<MoleOptions>.Instance.VentCooldown.Value;
+    public override Color TextOutlineColor => DivaniColors.Mole;
+    public override float Cooldown => OptionGroupSingleton<MoleOptions>.Instance.VentCooldown;
     public override float InitialCooldown => 0.001f;
-    public override float EffectDuration => OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit.Value;
+    public override float EffectDuration => OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.MoleVentButton;
     public override bool ShouldPauseInVent => false;
 
@@ -46,7 +46,7 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
             return false;
         }
 
-        return OptionGroupSingleton<MoleOptions>.Instance.VentUsage switch
+        return OptionGroupSingleton<MoleOptions>.Instance.VentUsage.Value switch
         {
             MoleVentUsage.Anyone => true,
             MoleVentUsage.Crewmates => role.IsCrewmate(),
@@ -58,7 +58,7 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
     {
         if (Target != null && !PlayerControl.LocalPlayer.HasDied())
         {
-            Target.SetOutline(active, true, MoleRole.MoleColor);
+            Target.SetOutline(active, true, DivaniColors.Mole);
         }
     }
 

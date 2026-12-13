@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Neutral.NeutralOutlier;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Neutral.NeutralOutlier;
 
 public enum DuelistWinType
 {
@@ -19,35 +20,25 @@ public enum DuelSpawnType
     Random,
 }
 
-public class DuelistOptions : AbstractRoleOptionGroup<DuelistRole>
+public sealed class DuelistOptions : AbstractOptionGroup<DuelistRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Duelist", "Duelist");
 
-    public ModdedNumberOption DuelCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.DuelCooldown"), 40f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float DuelCooldown { get; set; } = 40f;
 
-    public ModdedNumberOption DuelSpeed { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.DuelSpeed"), 1.10f, 1.00f, 1.50f, 0.05f, MiraNumberSuffixes.Multiplier);
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelSpeed", 1.00f, 1.50f, 0.05f, MiraNumberSuffixes.Multiplier)]
+    public float DuelSpeed { get; set; } = 1.10f;
 
-    public ModdedNumberOption DuelsToWin { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.DuelsToWin"), 4f, 1f, 10f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsToWin", 1f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float DuelsToWin { get; set; } = 4f;
 
-    public ModdedNumberOption DuelsLostToDie { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.DuelsLostToDie"), 2f, 1f, 10f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsLostToDie", 1f, 10f, 1f, MiraNumberSuffixes.None)]
+    public float DuelsLostToDie { get; set; } = 2f;
 
-    public ModdedEnumOption<DuelistWinType> WinType { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.WinType"), DuelistWinType.WinAlone,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Duelist.WinType.WinAlone"),
-            MiraLocaleManager.Get("DivaniMods.Options.Duelist.WinType.LeaveInVictory")
-        ]
-        );
+    public ModdedEnumOption<DuelistWinType> WinType { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Duelist.WinType"), DuelistWinType.WinAlone);
 
-    public ModdedEnumOption<DuelSpawnType> SpawnType { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Duelist.SpawnType"), DuelSpawnType.Close,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Duelist.SpawnType.Close"),
-            MiraLocaleManager.Get("DivaniMods.Options.Duelist.SpawnType.Far"),
-            MiraLocaleManager.Get("DivaniMods.Options.Duelist.SpawnType.Random")
-        ]);
+    public ModdedEnumOption<DuelSpawnType> SpawnType { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Duelist.SpawnType"), DuelSpawnType.Close);
 }

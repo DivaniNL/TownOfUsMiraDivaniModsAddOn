@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reflection;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Crewmate.CrewmatePower;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 using Il2CppInterop.Runtime.Attributes;
 using Il2CppSystem.Runtime.InteropServices;
 using MiraAPI.GameOptions;
@@ -43,12 +43,12 @@ public sealed class MentorRole(IntPtr cppPtr)
     private int meetingCount;
     private int tasksCompletedAtLastLesson = -1;
     private readonly HashSet<byte> taughtPlayers = new();
-    public static readonly Color MentorColor = new Color32(150, 150, 200, 255);
+
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mentor", "Mentor");
     public string LocaleKey => "Mentor";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Mentor.Description", "Teach the Crewmates!");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Mentor.LongDescription", "Teach players to learn skills of roles for one round.\nYour lesson fails if it targets a Non-Crewmate.");
-    public Color RoleColor => MentorColor;
+    public Color RoleColor => DivaniColors.Mentor;
     public ModdedRoleTeams Team => ModdedRoleTeams.Crewmate;
     public RoleAlignment RoleAlignment => RoleAlignment.CrewmatePower;
 
@@ -158,12 +158,12 @@ public sealed class MentorRole(IntPtr cppPtr)
     {
         var options = OptionGroupSingleton<MentorOptions>.Instance;
 
-        if (!options.CanTeachRoundOne.Value && meetingCount <= 1)
+        if (!options.CanTeachRoundOne && meetingCount <= 1)
         {
             return false;
         }
 
-        var tasksNeeded = (int)options.TasksNeededToTeachAgain.Value;
+        var tasksNeeded = (int)options.TasksNeededToTeachAgain;
         if (tasksNeeded > 0 && tasksCompletedAtLastLesson >= 0 && CompletedTasks() - tasksCompletedAtLastLesson < tasksNeeded)
         {
             return false;
@@ -187,7 +187,7 @@ public sealed class MentorRole(IntPtr cppPtr)
             return true;
         }
 
-        if (!OptionGroupSingleton<MentorOptions>.Instance.CanTeachOnSamePlayerAgain.Value && taughtPlayers.Contains(voteArea.PlayerId))
+        if (!OptionGroupSingleton<MentorOptions>.Instance.CanTeachOnSamePlayerAgain && taughtPlayers.Contains(voteArea.PlayerId))
         {
             return true;
         }
@@ -328,8 +328,8 @@ public sealed class MentorRole(IntPtr cppPtr)
     [HideFromIl2Cpp]
     private static void ApplyMenuTheme(AmbassadorSelectionMinigame menu)
     {
-        menu.StatusText.color = MentorColor;
-        menu.RoleTeam.color = MentorColor;
+        menu.StatusText.color = DivaniColors.Mentor;
+        menu.RoleTeam.color = DivaniColors.Mentor;
 
         RecolourMenuRenderers(menu.RedRing);
         RecolourMenuRenderers(menu.WarpRing);
@@ -381,7 +381,7 @@ public sealed class MentorRole(IntPtr cppPtr)
             return cached;
         }
 
-        Color.RGBToHSV(MentorColor, out var hue, out _, out _);
+        Color.RGBToHSV(DivaniColors.Mentor, out var hue, out _, out _);
 
         // Use the sprite's FULL rect, not textureRect: these sprites have tight meshes, so textureRect is only
         // the trimmed bounds. Rebuilding from it while keeping the original pivot is what shifted the wheel.
@@ -479,9 +479,9 @@ public sealed class MentorRole(IntPtr cppPtr)
         var options = OptionGroupSingleton<MentorOptions>.Instance;
         return touRole.RoleAlignment switch
         {
-            RoleAlignment.CrewmateKilling => options.CanTeachCrewKilling.Value,
-            RoleAlignment.CrewmatePower => options.CanTeachCrewPower.Value,
-            RoleAlignment.CrewmateInvestigative => options.CanTeachCrewInves.Value,
+            RoleAlignment.CrewmateKilling => options.CanTeachCrewKilling,
+            RoleAlignment.CrewmatePower => options.CanTeachCrewPower,
+            RoleAlignment.CrewmateInvestigative => options.CanTeachCrewInves,
             _ => true,
         };
     }
@@ -521,7 +521,7 @@ public sealed class MentorRole(IntPtr cppPtr)
         if (adjusted)
         {
             var notif = Helpers.CreateAndShowNotification(
-                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.Redirected").Replace("<player>", $"{MentorColor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
+                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.Redirected").Replace("<player>", $"{DivaniColors.Mentor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
                 Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.MentorIcon.LoadAsset());
 
             notif.AdjustNotification();
@@ -529,7 +529,7 @@ public sealed class MentorRole(IntPtr cppPtr)
         else
         {
             var notif = Helpers.CreateAndShowNotification(
-                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.WillTeach").Replace("<player>", $"{MentorColor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
+                $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Mentor.Notification.WillTeach").Replace("<player>", $"{DivaniColors.Mentor.ToTextColor()}{target.Data.PlayerName}</color>").Replace("<role>", $"{roleObj?.RoleColor.ToTextColor()}{roleObj?.RoleName}</color>")}</b>",
                 Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.MentorIcon.LoadAsset());
 
             notif.AdjustNotification();
@@ -591,7 +591,7 @@ public sealed class MentorRole(IntPtr cppPtr)
 
         if (!target.IsCrewmate())
         {
-            if (options.NotifyTargetOfRoleOnAttempt.Value)
+            if (options.NotifyTargetOfRoleOnAttempt)
             {
                 if (target.AmOwner)
                 {
@@ -604,7 +604,7 @@ public sealed class MentorRole(IntPtr cppPtr)
                     notif.AdjustNotification();
                 }
             }
-            else if (options.NotifyTargetOnAttempt.Value)
+            else if (options.NotifyTargetOnAttempt)
             {
                 if (target.AmOwner)
                 {
@@ -620,7 +620,7 @@ public sealed class MentorRole(IntPtr cppPtr)
 
         if (AmongUsClient.Instance.AmHost)
         {
-            target.RpcAddModifier<MentorInsomniaModifier>((int)options.InsomniaRounds.Value);
+            target.RpcAddModifier<MentorInsomniaModifier>((int)options.InsomniaRounds);
 
             var originalRole = (ushort)target.Data.Role.Role;
             if (canApplyRole)

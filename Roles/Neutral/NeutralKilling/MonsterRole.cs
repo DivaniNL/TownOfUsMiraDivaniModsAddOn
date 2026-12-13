@@ -2,7 +2,7 @@ using AmongUs.GameOptions;
 using DivaniMods.Assets;
 using DivaniMods.Interfaces;
 using DivaniMods.Modules.Monster;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using Il2CppInterop.Runtime.Attributes;
 using MiraAPI.Colors;
 using MiraAPI.GameOptions;
@@ -30,13 +30,12 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 
 public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRole, IProgressTally, IWikiDiscoverable
 {
-    public static readonly Color MonsterColor = new Color32(107, 179, 48, 255);
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Monster", "Monster");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Monster.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Monster.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Monster.LongDescription");
     public static DoomableType DoomHintType => DoomableType.Hunter;
-    public Color RoleColor => MonsterColor;
+    public Color RoleColor => DivaniColors.Monster;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
     public bool HasImpostorVision => true;
@@ -57,7 +56,7 @@ public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRol
         ),
     ];
     public string GetAdvancedDescription() => RoleLongDescription + MiscUtils.AppendOptionsText(GetType());
-    
+
     private static string GetIcon(TMP_SpriteAsset asset) => $"<sprite name=\"{asset.name}\">";
 
     private static string GetIconColored(TMP_SpriteAsset asset, string color) =>
@@ -132,7 +131,7 @@ public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRol
         Icon = DivaniAssets.MonsterIcon,
         IntroSound = DivaniAssets.MonsterIntroSound,
         MaxRoleCount = 1,
-        CanUseVent = OptionGroupSingleton<MonsterOptions>.Instance.CanVent.Value,
+        CanUseVent = OptionGroupSingleton<MonsterOptions>.Instance.CanVent,
         GhostRole = (RoleTypes)RoleId.Get<NeutralGhostRole>(),
     };
 
@@ -166,10 +165,10 @@ public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRol
     {
         RoleBehaviourStubs.Initialize(this, targetPlayer);
 
-        if (Player.AmOwner && OptionGroupSingleton<MonsterOptions>.Instance.CanVent.Value)
+        if (Player.AmOwner && OptionGroupSingleton<MonsterOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.MonsterVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(MonsterColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Monster);
         }
     }
 
@@ -181,7 +180,7 @@ public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRol
         RoleBehaviourStubs.Deinitialize(this, targetPlayer);
         TouRoleUtils.ClearTaskHeader(Player);
 
-        if (Player.AmOwner && OptionGroupSingleton<MonsterOptions>.Instance.CanVent.Value)
+        if (Player.AmOwner && OptionGroupSingleton<MonsterOptions>.Instance.CanVent)
         {
             HudManager.Instance.ImpostorVentButton.graphic.sprite = TouAssets.VentSprite.LoadAsset();
             HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(TownOfUsColors.Impostor);

@@ -56,8 +56,8 @@ public static class BetrayerEvents
 
         var options = OptionGroupSingleton<BetrayerOptions>.Instance;
         var threshold = ImpostorAlignedAtStart > 2
-            ? options.RevealAtPlayersLeftMultiImp.Value
-            : options.RevealAtPlayersLeftDuoImp.Value;
+            ? options.RevealAtPlayersLeftMultiImp
+            : options.RevealAtPlayersLeftDuoImp;
 
         if (Helpers.GetAlivePlayers().Count > threshold)
         {

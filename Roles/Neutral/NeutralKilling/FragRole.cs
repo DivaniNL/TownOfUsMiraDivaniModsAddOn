@@ -11,7 +11,7 @@ using MiraAPI.Utilities;
 using Reactor.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Buttons.Neutral.NeutralKilling;
-using DivaniMods.Options;
+using DivaniMods.Options.Roles.Neutral.NeutralKilling;
 using TownOfUs;
 using TownOfUs.Assets;
 using TownOfUs.Buttons;
@@ -29,13 +29,11 @@ namespace DivaniMods.Roles.Neutral.NeutralKilling;
 public sealed class FragRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {
-    public static readonly Color FragColor = new Color32(232, 168, 124, 255);
-
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Frag", "Frag");
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.Description");
     public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.MedDescription");
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Frag.LongDescription");
-    public Color RoleColor => FragColor;
+    public Color RoleColor => DivaniColors.Frag;
     public ModdedRoleTeams Team => ModdedRoleTeams.Custom;
     public RoleAlignment RoleAlignment => RoleAlignment.NeutralKilling;
 
@@ -69,7 +67,7 @@ public sealed class FragRole(IntPtr cppPtr)
         Icon = DivaniAssets.FragIcon,
         IntroSound = DivaniAssets.FragIntroSound,
         MaxRoleCount = 1,
-        CanUseVent = OptionGroupSingleton<FragOptions>.Instance.CanVent.Value,
+        CanUseVent = OptionGroupSingleton<FragOptions>.Instance.CanVent,
         GhostRole = (RoleTypes)RoleId.Get<NeutralGhostRole>(),
     };
 
@@ -87,7 +85,7 @@ public sealed class FragRole(IntPtr cppPtr)
 
     public void OffsetButtons()
     {
-        var beforeVent = !OptionGroupSingleton<FragOptions>.Instance.CanVent.Value;
+        var beforeVent = !OptionGroupSingleton<FragOptions>.Instance.CanVent;
         Coroutines.Start(MiscUtils.CoMoveButtonIndex(CustomButtonSingleton<FragGiveBombButton>.Instance, beforeVent));
         Coroutines.Start(MiscUtils.CoMoveButtonIndex(CustomButtonSingleton<FragBombButton>.Instance, beforeVent));
     }
@@ -99,7 +97,7 @@ public sealed class FragRole(IntPtr cppPtr)
         {
             OffsetButtons();
             HudManager.Instance.ImpostorVentButton.graphic.sprite = DivaniAssets.FragVentButton.LoadAsset();
-            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(FragColor);
+            HudManager.Instance.ImpostorVentButton.buttonLabelText.SetOutlineColor(DivaniColors.Frag);
             CustomButtonSingleton<FakeVentButton>.Instance.Show = false;
         }
     }

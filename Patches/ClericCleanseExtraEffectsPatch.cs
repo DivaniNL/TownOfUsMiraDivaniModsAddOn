@@ -31,7 +31,7 @@ public static class ClericCleanseExtraEffectsPatch
 
     private static void TryDefuseFrag(PlayerControl target)
     {
-        if (!OptionGroupSingleton<FragOptions>.Instance.ClericCanDefuse.Value) return;
+        if (!OptionGroupSingleton<FragOptions>.Instance.ClericCanDefuse) return;
         if (!FragBombState.IsHolder(target.PlayerId)) return;
 
         var local = PlayerControl.LocalPlayer;
@@ -52,7 +52,7 @@ public static class ClericCleanseExtraEffectsPatch
         if (local == null) return;
 
         var clericHex = ColorUtility.ToHtmlStringRGB(TownOfUsColors.Cleric);
-        var fragHex = ColorUtility.ToHtmlStringRGB(FragRole.FragColor);
+        var fragHex = ColorUtility.ToHtmlStringRGB(DivaniColors.Frag);
         var icon = DivaniAssets.FragIcon.LoadAsset();
 
         if (local.PlayerId == holderId || local.PlayerId == fragId)

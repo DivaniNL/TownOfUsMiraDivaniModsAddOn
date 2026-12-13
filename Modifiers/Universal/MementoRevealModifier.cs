@@ -7,6 +7,7 @@ using MiraAPI.Roles;
 using MiraAPI.Utilities;
 using DivaniMods.Modifiers.Game.Universal;
 using DivaniMods.Options;
+using DivaniMods.Options.Modifiers.Game.Universal;
 using DivaniMods.Patches;
 using TownOfUs.Modifiers;
 using TownOfUs.Modules;
@@ -94,7 +95,7 @@ public sealed class MementoRevealModifier(RoleBehaviour role) : BaseRevealModifi
 
     public override string ExtraNameText
     {
-        get => OptionGroupSingleton<MementoOptions>.Instance.ShowHeldModifiers.Value && Player != null
+        get => OptionGroupSingleton<MementoOptions>.Instance.ShowHeldModifiers && Player != null
             ? HeldModifiersText(Player)
             : string.Empty;
         set { }

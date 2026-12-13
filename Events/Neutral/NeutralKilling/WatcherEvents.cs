@@ -35,7 +35,7 @@ public static class WatcherEvents
         {
             var manual = WatcherLightSystem.IsManualKill(@event.Target.PlayerId);
             if (manual && killer.AmOwner
-                && OptionGroupSingleton<WatcherOptions>.Instance.KillsDuringLightsCount.Value)
+                && OptionGroupSingleton<WatcherOptions>.Instance.KillsDuringLightsCount)
             {
                 CustomButtonSingleton<WatcherWatchButton>.Instance?.AccrueKill();
             }

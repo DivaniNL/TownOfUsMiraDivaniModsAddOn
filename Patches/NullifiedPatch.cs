@@ -50,7 +50,7 @@ public static class NullifiedPatch
             var touAssembly = Assembly.Load("TownOfUsMira");
             if (touAssembly == null)
             {
-                DivaniPlugin.Instance.Log.LogWarning("Nullified: TownOfUsMira assembly not found");
+                DivaniModsPlugin.Instance.Log.LogWarning("Nullified: TownOfUsMira assembly not found");
                 return;
             }
 
@@ -89,7 +89,7 @@ public static class NullifiedPatch
         }
         catch (Exception ex)
         {
-            DivaniPlugin.Instance.Log.LogError($"Nullified: Failed to initialize: {ex.Message}");
+            DivaniModsPlugin.Instance.Log.LogError($"Nullified: Failed to initialize: {ex.Message}");
         }
     }
 }

@@ -33,7 +33,7 @@ public sealed class SniperModifier : TouGameModifier, IWikiDiscoverable
 
     public override string GetDescription()
     {
-        var multiplier = OptionGroupSingleton<SniperOptions>.Instance.KillDistanceMultiplier.Value;
+        var multiplier = OptionGroupSingleton<SniperOptions>.Instance.KillDistanceMultiplier;
         return MiraLocaleManager.Get("DivaniMods.Modifier.Sniper.Description")
             .Replace("<multiplier>", multiplier.ToString("0.0"));
     }
@@ -66,7 +66,7 @@ public sealed class SniperModifier : TouGameModifier, IWikiDiscoverable
             return baseDistance;
         }
 
-        var multiplier = OptionGroupSingleton<SniperOptions>.Instance.KillDistanceMultiplier.Value;
+        var multiplier = OptionGroupSingleton<SniperOptions>.Instance.KillDistanceMultiplier;
         return Mathf.Min(baseDistance * multiplier, MaxSniperDistance);
     }
 }

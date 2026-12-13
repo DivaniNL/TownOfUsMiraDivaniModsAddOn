@@ -7,12 +7,12 @@ using DivaniMods.Assets;
 using DivaniMods.Modifiers.Crewmate.CrewmatePower;
 using DivaniMods.Options;
 using DivaniMods.Roles.Crewmate.CrewmatePower;
-using TownOfUs;
 using TownOfUs.Buttons;
 using TownOfUs.Modifiers;
 using TownOfUs.Modifiers.Neutral;
 using TownOfUs.Utilities;
 using UnityEngine;
+using DivaniMods.Options.Roles.Crewmate.CrewmatePower;
 
 namespace DivaniMods.Buttons.Crewmate.CrewmatePower;
 
@@ -22,13 +22,13 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
 
     public string CurrentName = MiraLocaleManager.Get("DivaniMods.Role.Mage.Ability.ShockShield");
     public override BaseKeybind Keybind => Keybinds.PrimaryAction;
-    public override Color TextOutlineColor => MageRole.MageColor;
+    public override Color TextOutlineColor => DivaniColors.Mage;
     public override float Cooldown =>
-        System.Math.Clamp(OptionGroupSingleton<MageOptions>.Instance.SpellCooldown.Value + MapCooldown, 5f, 120f);
+        System.Math.Clamp(OptionGroupSingleton<MageOptions>.Instance.SpellCooldown + MapCooldown, 5f, 120f);
     public override float EffectDuration => CurrentSpell switch
     {
-        MageSpell.ShockShield => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration.Value,
-        MageSpell.Illusion => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration.Value,
+        MageSpell.ShockShield => OptionGroupSingleton<MageOptions>.Instance.ShockShieldDuration,
+        MageSpell.Illusion => OptionGroupSingleton<MageOptions>.Instance.IllusionDuration,
         _ => 0f,
     };
     private string ActiveLabel => CurrentSpell switch
@@ -75,9 +75,24 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
         };
     }
 
-    public bool CurrentSpellLimited => CurrentSpellUses() != -1 && CurrentSpellUses() != -2;
-    public string CurrentSpellText => CurrentSpellUses().ToString(TownOfUsPlugin.Culture);
+    public bool CurrentSpellLimited => CurrentSpellUses() >= 0;
     public bool CanUseSpell => !CurrentSpellLimited || CurrentSpellUses() > 0;
+
+    private void UpdateUsesDisplay()
+    {
+        if (Button == null)
+        {
+            return;
+        }
+
+        Button.usesRemainingText.gameObject.SetActive(CurrentSpellLimited);
+        Button.usesRemainingSprite.gameObject.SetActive(CurrentSpellLimited);
+
+        if (CurrentSpellLimited)
+        {
+            SetUses(CurrentSpellUses());
+        }
+    }
 
     public override void CreateButton(Transform parent)
     {
@@ -116,7 +131,7 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
             }
         }
 
-        Button!.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        UpdateUsesDisplay();
 
         OnClick();
 
@@ -134,7 +149,8 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
 
     public override void OnEffectEnd()
     {
-        Button?.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        Button?.OverrideText(CurrentName);
+        UpdateUsesDisplay();
     }
 
     protected override void OnClick()
@@ -180,7 +196,8 @@ public sealed class MageSpellButton : TownOfUsRoleButton<MageRole, PlayerControl
     public override void OverrideName(string name)
     {
         CurrentName = name;
-        Button?.OverrideText(CurrentSpellLimited ? (CurrentName + " - " + CurrentSpellText) : CurrentName);
+        Button?.OverrideText(CurrentName);
+        UpdateUsesDisplay();
     }
 
     public override PlayerControl? GetTarget()

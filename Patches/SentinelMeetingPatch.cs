@@ -11,6 +11,21 @@ internal static class SentinelMeetingPatch
 {
     private static void Postfix()
     {
+        var sentinelAlive = false;
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (player != null && player.Data != null && !player.Data.IsDead && player.Data.Role is SentinelRole)
+            {
+                sentinelAlive = true;
+                break;
+            }
+        }
+
+        if (sentinelAlive)
+        {
+            BeaconManager.UnlockDisablerBeacons();
+        }
+
         var localPlayer = PlayerControl.LocalPlayer;
         if (localPlayer == null || localPlayer.Data == null || localPlayer.Data.IsDead) return;
 

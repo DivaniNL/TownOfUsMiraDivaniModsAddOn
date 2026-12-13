@@ -7,6 +7,7 @@ using DivaniMods.Assets;
 using DivaniMods.Events.Crewmate.CrewmateSupport;
 using DivaniMods.Networking.Crewmate.CrewmateSupport;
 using DivaniMods.Options;
+using DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 using TownOfUs.Buttons;
 using TownOfUs.Buttons.Crewmate;
 using TownOfUs.Modules;
@@ -29,12 +30,12 @@ public sealed class ClockstopperButton : TownOfUsButton
     public override float Cooldown =>
         Math.Clamp(OptionGroupSingleton<TimeLordOptions>.Instance.RewindCooldown + TownOfUsButton.MapCooldown, 5f, 120f);
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.ResetButton;
-    public override int MaxUses => Options.MaxCharges.Value == 0 ? -1 : (int)Options.MaxCharges.Value;
+    public override int MaxUses => Options.MaxCharges == 0 ? -1 : (int)Options.MaxCharges;
     public override ButtonLocation Location { get; set; } = ButtonLocation.BottomRight;
 
     private static ClockstopperAbilityOptions Options => OptionGroupSingleton<ClockstopperAbilityOptions>.Instance;
     private static ClockstopperTriggerMode TriggerMode => Options.TriggerMode.Value;
-    private static bool IsUnlimited => Options.MaxCharges.Value == 0;
+    private static bool IsUnlimited => Options.MaxCharges == 0;
 
     public override bool Enabled(RoleBehaviour? role)
     {
@@ -68,7 +69,7 @@ public sealed class ClockstopperButton : TownOfUsButton
             return;
 
         var taskCount = GetCompletedTaskCount(player);
-        var tasksPerTrigger = (int)Options.TasksPerTrigger.Value;
+        var tasksPerTrigger = (int)Options.TasksPerTrigger;
         if (tasksPerTrigger <= 0) return;
 
         var completedTriggers = taskCount / tasksPerTrigger;
@@ -123,8 +124,8 @@ public sealed class ClockstopperButton : TownOfUsButton
 
     public static void ResetCharges()
     {
-        var maxCharges = (int)Options.MaxCharges.Value;
-        _charges = maxCharges == 0 ? 0 : Math.Clamp((int)Options.StartingCharges.Value, 0, maxCharges);
+        var maxCharges = (int)Options.MaxCharges;
+        _charges = maxCharges == 0 ? 0 : Math.Clamp((int)Options.StartingCharges, 0, maxCharges);
         _lastKnownTaskCount = GetLocalCompletedTaskCount();
         Instance?.SetUses(_charges);
     }

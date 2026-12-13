@@ -1,10 +1,11 @@
 using MiraAPI.GameOptions;
+using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
-using MiraAPI.Utilities;
 using DivaniMods.Roles.Impostor.ImpostorKilling;
+using TownOfUs.Modules.Localization;
 
-namespace DivaniMods.Options;
+namespace DivaniMods.Options.Roles.Impostor.ImpostorKilling;
 
 public enum MosquitoTargetMode
 {
@@ -12,26 +13,22 @@ public enum MosquitoTargetMode
     PlayerSelection,
 }
 
-public class MosquitoOptions : AbstractRoleOptionGroup<MosquitoRole>
+public sealed class MosquitoOptions : AbstractOptionGroup<MosquitoRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Mosquito", "Mosquito");
 
-    public ModdedEnumOption<MosquitoTargetMode> TargetMode { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mosquito.TargetMode"), MosquitoTargetMode.PlayerSelection,
-        [
-            MiraLocaleManager.Get("DivaniMods.Options.Mosquito.TargetMode.Furthest"),
-            MiraLocaleManager.Get("DivaniMods.Options.Mosquito.TargetMode.SelectionTablet")
-        ]
-        );
+    public ModdedEnumOption<MosquitoTargetMode> TargetMode { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Mosquito.TargetMode"), MosquitoTargetMode.PlayerSelection);
 
-    public ModdedNumberOption StingCooldown { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mosquito.StingCooldown"), 25f, 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
+    [ModdedNumberOption("DivaniMods.Options.Mosquito.StingCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
+    public float StingCooldown { get; set; } = 25f;
 
-    public ModdedNumberOption StingCharges { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mosquito.StingCharges"), 1f, 0f, 5f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Mosquito.StingCharges", 0f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float StingCharges { get; set; } = 1f;
 
-    public ModdedNumberOption ChargesPerKill { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mosquito.ChargesPerKill"), 1f, 0f, 3f, 1f, MiraNumberSuffixes.None);
+    [ModdedNumberOption("DivaniMods.Options.Mosquito.ChargesPerKill", 0f, 3f, 1f, MiraNumberSuffixes.None)]
+    public float ChargesPerKill { get; set; } = 1f;
 
-    public ModdedToggleOption AimbotMode { get; } = new(MiraLocaleManager.Get("DivaniMods.Options.Mosquito.AimbotMode"), true);
+    [ModdedToggleOption("DivaniMods.Options.Mosquito.AimbotMode")]
+    public bool AimbotMode { get; set; } = true;
 }
