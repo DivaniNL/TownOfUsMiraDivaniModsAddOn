@@ -6,11 +6,12 @@ using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 using MiraAPI.Modifiers;
 using DivaniMods.Buttons.Impostor.ImpostorSupport;
-using TMPro;
+using TownOfUs.Modifiers.Other;
 using TownOfUs.Options.Modifiers.Assailant;
 using TownOfUs.Utilities;
 using TownOfUs.Utilities.Appearances;
 using UnityEngine;
+using TownOfUs.Modifiers.Game.Universal;
 
 namespace DivaniMods.Modifiers.Impostor;
 
@@ -57,18 +58,16 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
     private readonly List<ActivePing> _activePings = [];
     private readonly Dictionary<byte, byte> _cosmeticSources = new();
     private readonly HashSet<byte> _cosmeticsApplied = [];
-
+    private int _roundsSurvived;
     public BookieEffect Effect { get; } = effect;
-
-    /// <summary>How many times this effect has been rolled this round.</summary>
-    public int Stacks { get; private set; } = 1;
-    public bool IsLightHeadedShaking =>
-        Effect == BookieEffect.LightHeadedness && _lightHeadedShakeDuration > 0f;
-    public bool IsAdhdSpeedActive => Effect == BookieEffect.ADHD && _adhdSpeedActive;
-    public BookieSupportAbility BorrowedSupportAbility { get; set; }
     public override bool Unique => false;
-    public override string ModifierName => "Bookie Effect";
-    public override bool HideOnUi => true;
+    public int Stacks { get; private set; } = 1;
+
+    public BookieSupportAbility BorrowedSupportAbility { get; set; }
+
+    public bool IsAdhdSpeedActive => Effect == BookieEffect.ADHD && _adhdSpeedActive;
+
+    public bool IsLightHeadedShaking => Effect == BookieEffect.LightHeadedness && _lightHeadedShakeDuration > 0f;
 
     public override void OnActivate()
     {
@@ -98,7 +97,11 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
             _nextHallucinationTimer = UnityEngine.Random.Range(8f, 12f);
             _nextAudioHallucinationTimer = UnityEngine.Random.Range(6f, 10f);
         }
-        else if (Effect == BookieEffect.ReducedVision)
+        else if (Effect == BookieEffect.Drunk)
+        {
+            Player.AddModifier<DrunkModifier>();
+        }
+        else if (Effect is BookieEffect.Vision or BookieEffect.ReducedVision)
         {
             Player.AdjustLighting();
         }
@@ -110,13 +113,14 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
         var players = GetOtherPlayers();
         CaptureNameLabels(players);
-
         CreateShuffledLabels(players);
+        CreateShuffledCosmetics(players);
     }
 
     public void AddStack()
     {
         Stacks++;
+        _roundsSurvived = 0; // Reset round counter when effect is refreshed
 
         if (Effect is BookieEffect.Vision or BookieEffect.ReducedVision)
         {
@@ -152,7 +156,18 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
             return;
         }
 
-        if (Effect == BookieEffect.LowerCooldown)
+        if (Effect is BookieEffect.Vision or BookieEffect.ReducedVision)
+        {
+            var stacks = Effect == BookieEffect.Vision
+                ? Stacks - StacksOf(BookieEffect.ReducedVision)
+                : Stacks - StacksOf(BookieEffect.Vision);
+
+            if (stacks > 0)
+            {
+                Player.AdjustLighting();
+            }
+        }
+        else if (Effect == BookieEffect.LowerCooldown)
         {
             // Stacks of the opposite effect cancel out one for one.
             var stacks = Stacks - StacksOf(BookieEffect.MoreCooldown);
@@ -181,7 +196,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 return;
             }
 
-            // Compounds the slowdown without ever freezing the cooldown completely.
             var multiplier = 1f - Mathf.Pow(
                 1f - OptionGroupSingleton<OverclockerOptions>.Instance.UnderclockMultiplier.Value, stacks);
             foreach (var button in CustomButtonManager.Buttons)
@@ -222,7 +236,22 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
     public override void OnMeetingStart()
     {
-        RemoveSelf();
+        if (!Player.AmOwner)
+        {
+            return;
+        }
+
+        _roundsSurvived++;
+
+        var options = OptionGroupSingleton<BookieOptions>.Instance;
+        var maxRounds = BookieWheelSlots.IsBuff(Effect)
+            ? (int)options.PositiveEffectRounds
+            : (int)options.NegativeEffectRounds;
+
+        if (_roundsSurvived >= maxRounds)
+        {
+            RemoveSelf();
+        }
     }
 
     public override void OnDeath(DeathReason reason)
@@ -237,6 +266,11 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         RestoreNameLabels();
         RestoreCosmetics();
 
+        if (Effect == BookieEffect.Drunk && Player && Player.AmOwner)
+        {
+            Player.RemoveModifier<DrunkModifier>();
+        }
+
         if (Effect == BookieEffect.ReducedVision && Player && Player.AmOwner)
         {
             Coroutines.Start(RefreshLightingAfterDeactivation(Player));
@@ -248,6 +282,11 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         yield return null;
         if (player)
         {
+            if (player.lightSource != null)
+            {
+                player.lightSource.SetFlashlightEnabled(false);
+            }
+
             player.AdjustLighting();
         }
     }
@@ -531,7 +570,11 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
             BookiePingSpawner.KeepPulsing(activePing.Ping);
         }
 
-        // Keeps pinging until the meeting, where OnMeetingStart removes this effect.
+        if (MeetingHud.Instance || ExileController.Instance)
+        {
+            return;
+        }
+
         _nextPingTimer -= Time.deltaTime;
         if (_nextPingTimer > 0f)
         {
@@ -553,7 +596,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 continue;
             }
 
-            // The position is captured once, so the ping marks where they were, without following them.
             _activePings.Add(new ActivePing(
                 BookiePingSpawner.CreateAt(Player.transform, target.transform.position)));
         }
@@ -606,7 +648,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
         foreach (var player in GetOtherPlayers())
         {
-            // Leave disguised or hidden players alone, and re-apply once they are back to normal.
             if (player.GetAppearanceType() != TownOfUsAppearances.Default || !player.IsVisibleToOthers())
             {
                 _cosmeticsApplied.Remove(player.PlayerId);

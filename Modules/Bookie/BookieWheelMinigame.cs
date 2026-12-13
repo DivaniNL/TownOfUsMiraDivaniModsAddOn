@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Impostor;
+using DivaniMods.Options.Roles.Impostor.ImpostorSupport;
 using Il2CppInterop.Runtime.Attributes;
 using MiraAPI.Hud;
 using MiraAPI.Patches.Stubs;
@@ -140,13 +141,31 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
 
     private static IEnumerator CoOpen(BookieWheelMinigame minigame)
     {
-        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen started, waiting for ExileController...");
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen: started");
         float waitTime = 0f;
         while (ExileController.Instance && waitTime < 10f)
         {
+            if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+            {
+                break;
+            }
+
             yield return new WaitForSeconds(0.65f);
             waitTime += 0.65f;
-            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Still waiting for ExileController... ({waitTime:F1}s)");
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoOpen: waiting for ExileController... ({waitTime:F1}s)");
+        }
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoOpen: ExileController done (waitTime={waitTime:F1}s)");
+
+        var local = PlayerControl.LocalPlayer;
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || MeetingHud.Instance != null ||
+            local == null || local.Data == null || local.Data.IsDead)
+        {
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen: invalid state, destroying");
+            if (minigame != null && minigame.gameObject != null)
+            {
+                Destroy(minigame.gameObject);
+            }
+            yield break;
         }
 
         if (ExileController.Instance)
@@ -154,25 +173,25 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
             DivaniModsPlugin.Instance?.Log.LogWarning("[Bookie] ExileController still active after 10s, proceeding anyway");
         }
 
-        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] ExileController done, activating minigame...");
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen: activating minigame...");
         if (minigame != null && minigame.gameObject != null)
         {
-            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Setting GameObject active: {minigame.gameObject.name}");
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoOpen: Setting GameObject active: {minigame.gameObject.name}");
             minigame.gameObject.SetActive(true);
-            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] GameObject active: {minigame.gameObject.activeInHierarchy}");
-            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Calling Setup()...");
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoOpen: GameObject active: {minigame.gameObject.activeInHierarchy}");
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoOpen: Calling Setup()...");
             minigame.Setup();
         }
         else
         {
-            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] Minigame or gameObject is null in CoOpen!");
+            DivaniModsPlugin.Instance?.Log.LogError("[Bookie] CoOpen: Minigame or gameObject is null!");
         }
     }
 
     public override void Close()
     {
         DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Close called");
-        if (HudManager.Instance != null)
+        if (HudManager.InstanceExists)
         {
             HudManager.Instance.StartCoroutine(HudManager.Instance.CoFadeFullScreen(Background, Color.clear));
         }
@@ -182,10 +201,11 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
     private void Setup()
     {
         DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Setup() called");
-        if (HudManager.Instance != null)
+        if (HudManager.InstanceExists)
         {
             HudManager.Instance.StartCoroutine(HudManager.Instance.CoFadeFullScreen(Color.clear, Background));
         }
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Setup: fade started");
 
         if (StatusText != null) StatusText.gameObject.SetActive(true);
         if (EffectName != null) EffectName.gameObject.SetActive(true);
@@ -274,12 +294,16 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
     [HideFromIl2Cpp]
     private IEnumerator CoSpin()
     {
+        DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoSpin: starting spin");
         yield return new WaitForSeconds(0.6f);
 
         var winner = UnityEngine.Random.RandomRangeInt(0, _slots.Count);
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpin: winner index {winner}, effect {_slots[winner]}");
         yield return CoSpinTo(winner, SpinSeconds, Laps);
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpin: CoSpinTo returned, interrupted={Interrupted()}");
         if (Interrupted())
         {
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] CoSpin: interrupted after spin, breaking");
             yield break;
         }
 
@@ -332,17 +356,9 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
             yield break;
         }
 
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpin: invoking callback with effect {wonEffect}");
         _onPicked(wonEffect);
-
-        var notificationText = MiraLocaleManager.Get($"DivaniMods.Role.Bookie.Notification.Effect.{wonEffect}");
-
-        var notificationIcon = BookieWheelSlots.GetIcon(wonEffect).LoadAsset() ?? DivaniAssets.BookieIcon.LoadAsset();
-
-        Helpers.CreateAndShowNotification(
-            $"<b><color=#{ColorUtility.ToHtmlStringRGB(DivaniColors.Bookie)}>{notificationText}</color></b>",
-            Color.white,
-            new Vector3(0f, 1f, -20f),
-            spr: notificationIcon);
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpin: callback returned, closing");
 
         Close();
     }
@@ -358,6 +374,7 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
         {
             if (Interrupted())
             {
+                DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpinTo: interrupted at elapsed={elapsed:F2}s");
                 yield break;
             }
 
@@ -376,20 +393,31 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
         {
             Highlight(winner);
         }
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] CoSpinTo: completed spin to winner={winner}");
     }
 
     private bool Interrupted()
     {
         if (!this)
         {
+            DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Interrupted: !this");
             return true;
         }
 
-        if (!MeetingHud.Instance && !PlayerControl.LocalPlayer.Data.IsDead)
+        var local = PlayerControl.LocalPlayer;
+        var shipStatus = ShipStatus.Instance != null;
+        var lobbyBehaviour = LobbyBehaviour.Instance == null;
+        var meetingHud = !MeetingHud.Instance;
+        var localExists = local != null;
+        var localData = local?.Data != null;
+        var localAlive = local?.Data?.IsDead == false;
+
+        if (shipStatus && lobbyBehaviour && meetingHud && localExists && localData && localAlive)
         {
             return false;
         }
 
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Interrupted: shipStatus={shipStatus}, lobbyBehaviour={lobbyBehaviour}, meetingHud={meetingHud}, localExists={localExists}, localData={localData}, localAlive={localAlive}");
         Close();
         return true;
     }

@@ -7,6 +7,7 @@ using DivaniMods.Modifiers.Impostor;
 using DivaniMods.Modules.Bookie;
 using DivaniMods.Options.Roles.Impostor.ImpostorSupport;
 using DivaniMods.Roles.Impostor.ImpostorSupport;
+using DivaniMods.Utilities;
 using TownOfUs.Buttons;
 using TownOfUs.Utilities;
 using UnityEngine;
@@ -19,6 +20,7 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override Color TextOutlineColor => DivaniColors.Bookie;
+    public override float EffectDuration => 7f;
     public override float Cooldown => OptionGroupSingleton<BookieOptions>.Instance.RollCooldown;
     public override int MaxUses => Mathf.Max(1, (int)OptionGroupSingleton<BookieOptions>.Instance.StartingUses);
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.GambleButton;
@@ -70,9 +72,15 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
 
         var hasSafetyNet = uses.ConsumeSafetyNet();
         DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Opening wheel minigame...");
-        wheel.Open(BookieWheelSlots.Build(), effect =>
+        var slots = BookieWheelSlots.Build();
+        int GetRounds(BookieEffect effect) => BookieWheelSlots.IsBuff(effect)
+            ? (int)OptionGroupSingleton<BookieOptions>.Instance.PositiveEffectRounds
+            : (int)OptionGroupSingleton<BookieOptions>.Instance.NegativeEffectRounds;
+
+        wheel.Open(slots, effect =>
         {
-            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Effect picked: {effect}");
+            var rounds = GetRounds(effect);
+            DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Callback invoked: effect={effect}, rounds={rounds}");
             if (effect == BookieEffect.SafetyNet)
             {
                 uses.GrantSafetyNet();
@@ -92,27 +100,34 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
             if (effect != BookieEffect.BorrowedSupportAbility && existingEffects.Length > 0)
             {
                 existingEffects[0].AddStack();
+                ShowEffectNotification(effect, rounds);
                 return;
-            }
-
-            // A new borrowed ability replaces the old one.
-            foreach (var existingEffect in existingEffects)
-            {
-                localPlayer.RpcRemoveModifier(existingEffect.UniqueId);
             }
 
             if (effect == BookieEffect.BorrowedSupportAbility)
             {
+                // Add a new borrowed support ability (stack) instead of replacing.
                 localPlayer.RpcAddModifier<BookieEffectModifier>(
                     (int)effect,
                     (int)BookieSupportAbilities.Random());
+                ShowEffectNotification(effect, rounds);
                 return;
+            }
+
+            // For other effects, replace existing.
+            foreach (var existingEffect in existingEffects)
+            {
+                localPlayer.RpcRemoveModifier(existingEffect.UniqueId);
             }
 
             if (localPlayer.AddModifier<BookieEffectModifier>(effect) == null)
             {
                 DivaniModsPlugin.Instance?.Log.LogError(
                     $"[Bookie] Failed to apply selected effect: {effect}");
+            }
+            else
+            {
+                ShowEffectNotification(effect, rounds);
             }
         }, hasSafetyNet);
     }
@@ -135,6 +150,25 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
         {
             SetUses(uses.UsesRemaining);
         }
+    }
+
+    private void ShowEffectNotification(BookieEffect effect, int rounds)
+    {
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] ShowEffectNotification called for {effect}, rounds={rounds}");
+        var localeKey = $"DivaniMods.Role.Bookie.Notification.Effect.{effect}";
+        var rawText = MiraLocaleManager.Get(localeKey);
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Raw locale text: '{rawText}'");
+        var notificationText = rawText.Replace("<rounds>", rounds.ToString());
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Final notification text: '{notificationText}'");
+
+        var notificationIcon = BookieWheelSlots.GetIcon(effect).LoadAsset() ?? DivaniAssets.BookieIcon.LoadAsset();
+
+        Helpers.CreateAndShowNotification(
+            $"<b><color=#{ColorUtility.ToHtmlStringRGB(DivaniColors.Bookie)}>{notificationText}</color></b>",
+            Color.white,
+            new Vector3(0f, 1f, -20f),
+            spr: notificationIcon);
+        DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Notification created successfully");
     }
 
     protected override void FixedUpdate(PlayerControl playerControl)

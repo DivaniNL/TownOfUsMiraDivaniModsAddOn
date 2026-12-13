@@ -50,7 +50,7 @@ public static class BookieWheelSlots
         var options = OptionGroupSingleton<BookieOptions>.Instance;
         var slots = new List<BookieEffect>();
         AddSlots(slots, true, (int)options.PositiveEffectSlots);
-        AddSlots(slots, false, (int)options.NegativeEffectSlots);
+        AddSlots(slots, false, (int)options.NegativeEffectSlots, options.EnableLightHeadedness);
 
         for (var i = slots.Count - 1; i > 0; i--)
         {
@@ -79,9 +79,15 @@ public static class BookieWheelSlots
         };
     }
 
-    private static void AddSlots(List<BookieEffect> slots, bool isBuff, int count)
+    private static void AddSlots(List<BookieEffect> slots, bool isBuff, int count, bool enableLightHeadedness = true)
     {
         var availableEffects = Table.Where(x => x.IsBuff == isBuff && !IsUsedUp(x.Effect)).ToList();
+
+        if (!enableLightHeadedness)
+        {
+            availableEffects = availableEffects.Where(x => x.Effect != BookieEffect.LightHeadedness).ToList();
+        }
+
         var slotCount = Math.Clamp(count, 0, availableEffects.Count);
 
         for (var i = 0; i < slotCount; i++)
