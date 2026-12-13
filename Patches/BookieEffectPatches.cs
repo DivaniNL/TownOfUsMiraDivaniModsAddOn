@@ -1,6 +1,8 @@
 using HarmonyLib;
 using MiraAPI.Modifiers;
 using DivaniMods.Modifiers.Impostor;
+using TownOfUs.Modifiers.Game.Universal;
+using TownOfUs.Modifiers.Other;
 using TownOfUs.Utilities;
 
 namespace DivaniMods.Patches;
@@ -22,13 +24,16 @@ public static class BookieVisionPatch
         }
 
         var effects = playerControl.GetModifiers<BookieEffectModifier>().ToArray();
-        if (effects.Any(effect => effect.Effect == BookieEffect.Vision))
+        var vision = effects.FirstOrDefault(effect => effect.Effect == BookieEffect.Vision);
+        if (vision != null)
         {
-            __result *= 1.75f;
+            __result *= 1f + 0.75f * vision.Stacks;
         }
-        if (effects.Any(effect => effect.Effect == BookieEffect.ReducedVision))
+
+        var reducedVision = effects.FirstOrDefault(effect => effect.Effect == BookieEffect.ReducedVision);
+        if (reducedVision != null)
         {
-            __result *= 0.65f;
+            __result *= Mathf.Pow(0.65f, reducedVision.Stacks);
         }
     }
 }
@@ -49,39 +54,39 @@ public static class BookieReducedVisionFlashlightPatch
     }
 }
 
-[HarmonyPatch(typeof(PlayerPhysics), "FixedUpdate")]
-public static class BookieDrunkControlsPatch
-{
-    private static readonly System.Reflection.FieldInfo? BodyField =
-        AccessTools.Field(typeof(PlayerPhysics), "body");
-
-    public static void Postfix(PlayerPhysics __instance)
-    {
-        var player = PlayerControl.LocalPlayer;
-        if (player == null || !player.AmOwner || player.MyPhysics != __instance ||
-            !player.CanMove || player.Data == null || player.Data.IsDead ||
-            !player.HasModifier<BookieEffectModifier>(effect => effect.Effect == BookieEffect.Drunk))
-        {
-            return;
-        }
-
-        if (BodyField?.GetValue(__instance) is Rigidbody2D body)
-        {
-            body.velocity *= -1f;
-        }
-    }
-}
-
 [HarmonyPatch(typeof(LogicOptions), nameof(LogicOptions.GetPlayerSpeedMod))]
 public static class BookieAdhdSpeedPatch
 {
     public static void Postfix(PlayerControl pc, ref float __result)
     {
         if (pc && pc.AmOwner &&
-            pc.HasModifier<BookieEffectModifier>(effect => effect.IsAdhdSpeedActive))
+            pc.TryGetModifier<BookieEffectModifier>(out var adhd, effect => effect.IsAdhdSpeedActive))
         {
-            __result *= 1.5f;
+            __result *= 1f + 0.5f * adhd.Stacks;
         }
+    }
+}
+
+[HarmonyPatch(typeof(PlayerPhysics), nameof(PlayerPhysics.FixedUpdate))]
+public static class BookieDrunkPhysicsPatch
+{
+    public static void Postfix(PlayerPhysics __instance)
+    {
+        var player = __instance.myPlayer;
+        if (!__instance.AmOwner || !player || !GameData.Instance || !player.CanMove || player.Data.IsDead ||
+            !player.HasModifier<BookieEffectModifier>(effect => effect.Effect == BookieEffect.Drunk))
+        {
+            return;
+        }
+
+        // Town of Us already inverts in these cases; inverting again would cancel it out.
+        if (player.HasModifier<DrunkModifier>() ||
+            player.HasModifier<RoleblockedModifier>(mod => mod.InvertControls))
+        {
+            return;
+        }
+
+        __instance.body.velocity *= -1;
     }
 }
 
@@ -145,7 +150,7 @@ public static class BookieLightHeadednessShakePatch
         _appliedOffset = new Vector3(
             Mathf.Sin(time * 47f) * 0.035f,
             Mathf.Sin(time * 59f) * 0.025f,
-            0f);
+            0f) * lightHeadedness.Stacks;
         __instance.transform.position += _appliedOffset;
     }
 }

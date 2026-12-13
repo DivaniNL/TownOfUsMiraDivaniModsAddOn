@@ -1,50 +1,36 @@
-using AmongUs.GameOptions;
-using HarmonyLib;
+using PowerTools;
+using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Modules.Bookie;
 
+/// <summary>
+/// Creates Hide and Seek style pings (PingBehaviour) that point at a fixed last known location.
+/// </summary>
 public static class BookiePingSpawner
 {
-    private static readonly System.Reflection.FieldInfo? DeathArrowPrefabField =
-        AccessTools.Field(typeof(NoisemakerRole), "deathArrowPrefab");
-
-    public static NoisemakerArrow CreateAt(Vector3 position, Vector2 target, float duration)
+    public static PingBehaviour CreateAt(Transform parent, Vector3 lastKnownPosition)
     {
-        var roleManager = DestroyableSingleton<RoleManager>.Instance;
-        var noisemakerRole = roleManager != null
-            ? roleManager.GetRole(RoleTypes.Noisemaker) as NoisemakerRole
-            : null;
-        if (noisemakerRole == null ||
-            DeathArrowPrefabField?.GetValue(noisemakerRole) is not GameObject prefab)
-        {
-            throw new InvalidOperationException("The vanilla Noisemaker arrow prefab is unavailable.");
-        }
-
-        var arrowObject = UnityEngine.Object.Instantiate(prefab, position, Quaternion.identity);
-        var arrow = arrowObject != null ? arrowObject.GetComponent<NoisemakerArrow>() : null;
-        if (arrow == null)
-        {
-            if (arrowObject != null)
-            {
-                UnityEngine.Object.Destroy(arrowObject);
-            }
-
-            throw new InvalidOperationException("The vanilla Noisemaker prefab has no arrow component.");
-        }
-
-        arrow.SetDuration(duration);
-        arrow.alwaysMaxSize = true;
-        arrow.target = target;
-        arrow.gameObject.SetActive(true);
-        return arrow;
+        var ping = MiscUtils.CreatePing(parent, DivaniColors.Bookie);
+        ping.target = lastKnownPosition;
+        ping.Update();
+        return ping;
     }
 
-    public static void Reclaim(NoisemakerArrow arrow)
+    public static void KeepPulsing(PingBehaviour ping)
     {
-        if (arrow != null)
+        var animation = ping.GetComponent<SpriteAnim>();
+        if (animation && !animation.IsPlaying())
         {
-            UnityEngine.Object.Destroy(arrow.gameObject);
+            animation.Play();
+        }
+    }
+
+    public static void Reclaim(PingBehaviour ping)
+    {
+        if (ping != null)
+        {
+            UnityEngine.Object.Destroy(ping.gameObject);
         }
     }
 }

@@ -1,6 +1,7 @@
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Impostor;
 using DivaniMods.Options.Roles.Impostor.ImpostorSupport;
+using MiraAPI.Modifiers;
 using MiraAPI.Utilities.Assets;
 using TownOfUs.Assets;
 
@@ -60,9 +61,27 @@ public static class BookieWheelSlots
         return slots;
     }
 
+    // Drunk and Safety Net do not stack, so they leave the wheel once rolled in a round.
+    private static bool IsUsedUp(BookieEffect effect)
+    {
+        var player = PlayerControl.LocalPlayer;
+        if (player == null)
+        {
+            return false;
+        }
+
+        return effect switch
+        {
+            BookieEffect.Drunk => player.HasModifier<BookieEffectModifier>(mod => mod.Effect == BookieEffect.Drunk),
+            BookieEffect.SafetyNet => player.TryGetModifier<BookieUsesModifier>(out var uses) &&
+                                      uses.RolledSafetyNetThisRound,
+            _ => false
+        };
+    }
+
     private static void AddSlots(List<BookieEffect> slots, bool isBuff, int count)
     {
-        var availableEffects = Table.Where(x => x.IsBuff == isBuff).ToList();
+        var availableEffects = Table.Where(x => x.IsBuff == isBuff && !IsUsedUp(x.Effect)).ToList();
         var slotCount = Math.Clamp(count, 0, availableEffects.Count);
 
         for (var i = 0; i < slotCount; i++)

@@ -66,6 +66,7 @@ public enum DivaniRpcCalls : uint
     RetributionistRevenge = 261,
     RetributionistRevengeFailed = 262,
     BookieCleanBody = 263,
+    BookieResetCooldowns = 264,
 
     DeathnoteNotePlayer = 300,
     DeathnoteClearNotes = 301,

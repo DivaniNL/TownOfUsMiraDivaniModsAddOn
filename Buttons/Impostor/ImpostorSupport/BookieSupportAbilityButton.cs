@@ -42,6 +42,11 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
             TownOfUsTargetButton<DeadBody>.MapCooldown,
             5f,
             120f),
+        BookieSupportAbility.BootleggerRoleblock => Math.Clamp(
+            OptionGroupSingleton<BootleggerOptions>.Instance.RoleblockCooldown.Value +
+            TownOfUsTargetButton<DeadBody>.MapCooldown,
+            5f,
+            120f),
         _ => 30f
     };
     public override float EffectDuration =>
@@ -60,6 +65,7 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
         var ability = role is BookieRole
             ? GetAbility(PlayerControl.LocalPlayer)
             : BookieSupportAbility.None;
+
         UpdateDisplayedAbility(ability);
         return role is BookieRole && ability != BookieSupportAbility.None;
     }
@@ -68,6 +74,7 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
     {
         var player = PlayerControl.LocalPlayer;
         var ability = GetAbility(player);
+
         return player != null && ability != BookieSupportAbility.None && base.CanUse() &&
                !player.inVent &&
                !Minigame.Instance && !MeetingHud.Instance && !ExileController.Instance &&
@@ -82,9 +89,10 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
             return null;
         }
 
-        return GetAbility(player) switch
+        var ability = GetAbility(player);
+        return ability switch
         {
-            BookieSupportAbility.JanitorClean => GetNearestBody(player, player.MaxReportDistance),
+            BookieSupportAbility.JanitorClean => player.GetNearestDeadBody(Distance),
             BookieSupportAbility.Blackmail =>
                 GetPlayerTarget(player, includeImpostors: true, IsValidBlackmailTarget),
             BookieSupportAbility.BootleggerRoleblock => GetPlayerTarget(player, includeImpostors: true),
@@ -104,7 +112,8 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
 
         return GetAbility(PlayerControl.LocalPlayer) switch
         {
-            BookieSupportAbility.JanitorClean or BookieSupportAbility.UndertakerDrag =>
+            BookieSupportAbility.JanitorClean => target is DeadBody,
+            BookieSupportAbility.UndertakerDrag =>
                 target is DeadBody body && !body.Reported,
             BookieSupportAbility.Blackmail =>
                 target is PlayerControl blackmailTarget && IsValidBlackmailTarget(blackmailTarget),
@@ -142,17 +151,28 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
             return;
         }
 
-        switch (GetAbility(player))
+        var ability = GetAbility(player);
+
+        switch (ability)
         {
-            case BookieSupportAbility.JanitorClean when Target is DeadBody body:
-                _cleaningBody = body;
+            case BookieSupportAbility.JanitorClean when Target is DeadBody cleanTarget:
+                // The body is cleaned when the effect ends, the same as a real Janitor.
+                _cleaningBody = cleanTarget;
                 OverrideName(MiraLocaleManager.Get("TownOfUsMira.Role.JanitorCleaning", "Cleaning"));
                 break;
             case BookieSupportAbility.Blackmail when Target is PlayerControl blackmailTarget:
                 BlackmailerRole.RpcBlackmail(player, blackmailTarget);
                 break;
             case BookieSupportAbility.BootleggerRoleblock when Target is PlayerControl roleblockTarget:
-                BarkeeperRole.RpcRoleblock(player, roleblockTarget);
+                // An error here must not stop the button from going on cooldown.
+                try
+                {
+                    BarkeeperRole.RpcRoleblock(player, roleblockTarget);
+                }
+                catch (Exception exception)
+                {
+                    DivaniModsPlugin.Instance?.Log.LogError($"[Bookie] Borrowed roleblock failed: {exception}");
+                }
                 break;
             case BookieSupportAbility.Hypnotize when Target is PlayerControl hypnotizeTarget:
                 hypnotizeTarget.RpcAddModifier<HypnotisedModifier>(player);
@@ -172,19 +192,22 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
 
     public override void OnEffectEnd()
     {
-        if (_cleaningBody != null)
-        {
-            var player = PlayerControl.LocalPlayer;
-            if (player != null && HasAbility(player, BookieSupportAbility.JanitorClean))
-            {
-                BookieSupportAbilityRpc.RpcCleanBody(player, _cleaningBody.ParentId);
-            }
+        base.OnEffectEnd();
 
-            _cleaningBody = null;
-            OverrideName(GetName(GetAbility(player), IsDragging(player)));
+        var player = PlayerControl.LocalPlayer;
+        var body = _cleaningBody;
+        _cleaningBody = null;
+        if (player == null || GetAbility(player) != BookieSupportAbility.JanitorClean)
+        {
+            return;
         }
 
-        base.OnEffectEnd();
+        OverrideName(GetName(BookieSupportAbility.JanitorClean));
+        if (body != null && body == Target)
+        {
+            BookieSupportAbilityRpc.RpcCleanBody(player, body.ParentId);
+            TouAudio.PlaySound(TouAudio.JanitorCleanSound);
+        }
     }
 
     protected override void FixedUpdate(PlayerControl playerControl)
@@ -278,11 +301,15 @@ public sealed class BookieSupportAbilityButton : TownOfUsRoleButton<BookieRole, 
 
         _displayedAbility = ability;
         _displayedDragging = isDragging;
+        if (abilityChanged)
+        {
+            _cleaningBody = null;
+            EffectActive = false;
+        }
+
         if (abilityChanged && ability != BookieSupportAbility.None)
         {
             Timer = 0f;
-            EffectActive = false;
-            _cleaningBody = null;
         }
 
         if (Button != null)

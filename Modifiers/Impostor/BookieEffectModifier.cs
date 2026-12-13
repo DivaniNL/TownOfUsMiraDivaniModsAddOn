@@ -54,10 +54,14 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
     private float _adhdToggleTimer;
     private bool _adhdSpeedActive;
     private float _nextPingTimer;
-    private int _pingsRemaining;
     private readonly List<ActivePing> _activePings = [];
+    private readonly Dictionary<byte, byte> _cosmeticSources = new();
+    private readonly HashSet<byte> _cosmeticsApplied = [];
 
     public BookieEffect Effect { get; } = effect;
+
+    /// <summary>How many times this effect has been rolled this round.</summary>
+    public int Stacks { get; private set; } = 1;
     public bool IsLightHeadedShaking =>
         Effect == BookieEffect.LightHeadedness && _lightHeadedShakeDuration > 0f;
     public bool IsAdhdSpeedActive => Effect == BookieEffect.ADHD && _adhdSpeedActive;
@@ -87,7 +91,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         }
         else if (Effect == BookieEffect.Ping)
         {
-            _pingsRemaining = 3;
             _nextPingTimer = 0.5f;
         }
         else if (Effect == BookieEffect.Hallucinations)
@@ -111,6 +114,37 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         CreateShuffledLabels(players);
     }
 
+    public void AddStack()
+    {
+        Stacks++;
+
+        if (Effect is BookieEffect.Vision or BookieEffect.ReducedVision)
+        {
+            Player.AdjustLighting();
+        }
+        else if (Effect == BookieEffect.Hallucinations)
+        {
+            _nextHallucinationTimer = Mathf.Min(_nextHallucinationTimer, UnityEngine.Random.Range(8f, 12f) / Stacks);
+            _nextAudioHallucinationTimer =
+                Mathf.Min(_nextAudioHallucinationTimer, UnityEngine.Random.Range(6f, 10f) / Stacks);
+        }
+        else if (Effect == BookieEffect.Ping)
+        {
+            _nextPingTimer = Mathf.Min(_nextPingTimer, 0.5f);
+        }
+        else if (Effect == BookieEffect.ShuffledNames)
+        {
+            var players = GetOtherPlayers();
+            CreateShuffledLabels(players);
+            CreateShuffledCosmetics(players);
+        }
+    }
+
+    private int StacksOf(BookieEffect other) =>
+        Player.TryGetModifier<BookieEffectModifier>(out var modifier, mod => mod.Effect == other)
+            ? modifier.Stacks
+            : 0;
+
     public override void FixedUpdate()
     {
         if (!Player.AmOwner)
@@ -120,13 +154,15 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
         if (Effect == BookieEffect.LowerCooldown)
         {
-            if (Player.HasModifier<BookieEffectModifier>(effect =>
-                    effect.Effect == BookieEffect.MoreCooldown))
+            // Stacks of the opposite effect cancel out one for one.
+            var stacks = Stacks - StacksOf(BookieEffect.MoreCooldown);
+            if (stacks <= 0)
             {
                 return;
             }
 
-            var multiplier = OptionGroupSingleton<OverclockerOptions>.Instance.OverclockMultiplier.Value - 1f;
+            var multiplier = Mathf.Pow(
+                OptionGroupSingleton<OverclockerOptions>.Instance.OverclockMultiplier.Value, stacks) - 1f;
             foreach (var button in CustomButtonManager.Buttons)
             {
                 if (!button.EffectActive && !button.TimerPaused && button is not BookieRollButton)
@@ -139,13 +175,15 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         }
         else if (Effect == BookieEffect.MoreCooldown)
         {
-            if (Player.HasModifier<BookieEffectModifier>(effect =>
-                    effect.Effect == BookieEffect.LowerCooldown))
+            var stacks = Stacks - StacksOf(BookieEffect.LowerCooldown);
+            if (stacks <= 0)
             {
                 return;
             }
 
-            var multiplier = OptionGroupSingleton<OverclockerOptions>.Instance.UnderclockMultiplier.Value;
+            // Compounds the slowdown without ever freezing the cooldown completely.
+            var multiplier = 1f - Mathf.Pow(
+                1f - OptionGroupSingleton<OverclockerOptions>.Instance.UnderclockMultiplier.Value, stacks);
             foreach (var button in CustomButtonManager.Buttons)
             {
                 if (!button.EffectActive && !button.TimerPaused && button is not BookieRollButton && button.Timer > 0f)
@@ -162,6 +200,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         else if (Effect == BookieEffect.ShuffledNames)
         {
             ApplyShuffledLabels();
+            ApplyShuffledCosmetics();
         }
         else if (Effect == BookieEffect.Hallucinations)
         {
@@ -196,6 +235,8 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         ClearHallucinations();
         ClearPings();
         RestoreNameLabels();
+        RestoreCosmetics();
+
         if (Effect == BookieEffect.ReducedVision && Player && Player.AmOwner)
         {
             Coroutines.Start(RefreshLightingAfterDeactivation(Player));
@@ -229,13 +270,13 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         {
             _adhdSpeedActive = !_adhdSpeedActive;
             _adhdToggleTimer = _adhdSpeedActive
-                ? UnityEngine.Random.Range(0.35f, 0.8f)
-                : UnityEngine.Random.Range(1.5f, 4f);
+                ? UnityEngine.Random.Range(0.35f, 0.8f) * Stacks
+                : UnityEngine.Random.Range(1.5f, 4f) / Stacks;
         }
 
         foreach (var button in CustomButtonManager.Buttons)
         {
-            if (UnityEngine.Random.Range(0, 100) != 0 ||
+            if (UnityEngine.Random.Range(0, 100) >= Stacks ||
                 button is BookieRollButton ||
                 button.Button == null || !button.Button.isActiveAndEnabled ||
                 button.EffectActive || !button.CanClick())
@@ -260,9 +301,9 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         TryTriggerVanillaButton(hud.PetButton);
     }
 
-    private static void TryTriggerVanillaButton(ActionButton? button)
+    private void TryTriggerVanillaButton(ActionButton? button)
     {
-        if (button == null || UnityEngine.Random.Range(0, 100) != 0 ||
+        if (button == null || UnityEngine.Random.Range(0, 100) >= Stacks ||
             !button.isActiveAndEnabled || !button.gameObject.activeInHierarchy ||
             button.IsOnCooldown || !button.CanInteract())
         {
@@ -290,7 +331,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 SpawnHallucinatedPlayer();
             }
 
-            _nextHallucinationTimer = UnityEngine.Random.Range(12f, 20f);
+            _nextHallucinationTimer = UnityEngine.Random.Range(12f, 20f) / Stacks;
         }
 
         _nextAudioHallucinationTimer -= Time.deltaTime;
@@ -305,7 +346,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 PlayFalseEmergencyCall();
             }
 
-            _nextAudioHallucinationTimer = UnityEngine.Random.Range(14f, 22f);
+            _nextAudioHallucinationTimer = UnityEngine.Random.Range(14f, 22f) / Stacks;
         }
     }
 
@@ -486,54 +527,35 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 _activePings.RemoveAt(i);
                 continue;
             }
+
+            BookiePingSpawner.KeepPulsing(activePing.Ping);
         }
 
-        if (_pingsRemaining <= 0)
-        {
-            return;
-        }
-
+        // Keeps pinging until the meeting, where OnMeetingStart removes this effect.
         _nextPingTimer -= Time.deltaTime;
         if (_nextPingTimer > 0f)
         {
             return;
         }
 
-        SpawnNearbyCrewPings();
-        _pingsRemaining--;
-        _nextPingTimer = PingInterval;
+        SpawnLastKnownLocationPings();
+        _nextPingTimer = Mathf.Max(1f, PingInterval / Stacks);
     }
 
-    private void SpawnNearbyCrewPings()
+    private void SpawnLastKnownLocationPings()
     {
         foreach (var target in PlayerControl.AllPlayerControls.ToArray())
         {
             if (!target || target.PlayerId == Player.PlayerId || target.Data == null ||
-                target.Data.IsDead || target.Data.Disconnected || target.inVent ||
-                target.IsImpostorAligned() ||
+                target.Data.IsDead || target.Data.Disconnected ||
                 target.GetAppearanceType() is TownOfUsAppearances.Swooper or TownOfUsAppearances.Camouflage)
             {
                 continue;
             }
 
-            var position = target.GetTruePosition();
-            NoisemakerArrow ping;
-            try
-            {
-                ping = BookiePingSpawner.CreateAt(
-                    target.transform.position,
-                    position,
-                    PingDuration);
-            }
-            catch (InvalidOperationException exception)
-            {
-                DivaniModsPlugin.Instance?.Log.LogError(
-                    $"[Bookie] Could not create a Crowd Counter ping: {exception.Message}");
-                _pingsRemaining = 0;
-                return;
-            }
-
-            _activePings.Add(new ActivePing(ping));
+            // The position is captured once, so the ping marks where they were, without following them.
+            _activePings.Add(new ActivePing(
+                BookiePingSpawner.CreateAt(Player.transform, target.transform.position)));
         }
     }
 
@@ -548,16 +570,87 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         }
 
         _activePings.Clear();
-        _pingsRemaining = 0;
     }
 
     private const float PingInterval = 5f;
     private const float PingDuration = 2.5f;
 
-    private sealed class ActivePing(NoisemakerArrow ping)
+    private sealed class ActivePing(PingBehaviour ping)
     {
-        public NoisemakerArrow Ping { get; } = ping;
+        public PingBehaviour Ping { get; } = ping;
         public float Age { get; set; }
+    }
+
+    private void CreateShuffledCosmetics(IReadOnlyList<PlayerControl> players)
+    {
+        _cosmeticSources.Clear();
+        _cosmeticsApplied.Clear();
+        if (players.Count < 2)
+        {
+            return;
+        }
+
+        var offset = UnityEngine.Random.Range(1, players.Count);
+        for (var i = 0; i < players.Count; i++)
+        {
+            _cosmeticSources[players[i].PlayerId] = players[(i + offset) % players.Count].PlayerId;
+        }
+    }
+
+    private void ApplyShuffledCosmetics()
+    {
+        if (_cosmeticSources.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var player in GetOtherPlayers())
+        {
+            // Leave disguised or hidden players alone, and re-apply once they are back to normal.
+            if (player.GetAppearanceType() != TownOfUsAppearances.Default || !player.IsVisibleToOthers())
+            {
+                _cosmeticsApplied.Remove(player.PlayerId);
+                continue;
+            }
+
+            if (_cosmeticsApplied.Contains(player.PlayerId) ||
+                !_cosmeticSources.TryGetValue(player.PlayerId, out var sourceId))
+            {
+                continue;
+            }
+
+            var source = MiscUtils.PlayerById(sourceId);
+            if (!source || source!.Data == null)
+            {
+                continue;
+            }
+
+            SetCosmetics(player, source.GetDefaultAppearance(), player.Data.DefaultOutfit.ColorId);
+            _cosmeticsApplied.Add(player.PlayerId);
+        }
+    }
+
+    private void RestoreCosmetics()
+    {
+        foreach (var playerId in _cosmeticsApplied)
+        {
+            var player = MiscUtils.PlayerById(playerId);
+            if (player && player!.Data != null && player.GetAppearanceType() == TownOfUsAppearances.Default)
+            {
+                SetCosmetics(player, player.GetDefaultModifiedAppearance(), player.Data.DefaultOutfit.ColorId);
+            }
+        }
+
+        _cosmeticsApplied.Clear();
+        _cosmeticSources.Clear();
+    }
+
+    private static void SetCosmetics(PlayerControl player, VisualAppearance outfit, int colorId)
+    {
+        player.RawSetHat(outfit.HatId, colorId);
+        player.RawSetSkin(outfit.SkinId, colorId);
+        player.RawSetVisor(outfit.VisorId, colorId);
+        player.RawSetPet(outfit.PetId, colorId);
     }
 
     private List<PlayerControl> GetOtherPlayers()

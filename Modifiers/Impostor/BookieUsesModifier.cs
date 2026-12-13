@@ -12,6 +12,7 @@ public sealed class BookieUsesModifier : BaseModifier
 
     public int UsesRemaining { get; private set; }
     public bool HasSafetyNet { get; private set; }
+    public bool RolledSafetyNetThisRound { get; private set; }
     public int SpinsThisRound { get; private set; }
     public bool CanSpinThisRound
     {
@@ -30,6 +31,7 @@ public sealed class BookieUsesModifier : BaseModifier
             _killsTowardNextUse = 0;
             SpinsThisRound = 0;
             HasSafetyNet = false;
+            RolledSafetyNetThisRound = false;
         }
     }
 
@@ -38,6 +40,7 @@ public sealed class BookieUsesModifier : BaseModifier
         if (Player.AmOwner)
         {
             SpinsThisRound = 0;
+            RolledSafetyNetThisRound = false;
         }
     }
 
@@ -70,6 +73,7 @@ public sealed class BookieUsesModifier : BaseModifier
         if (Player.AmOwner)
         {
             HasSafetyNet = true;
+            RolledSafetyNetThisRound = true;
         }
     }
 

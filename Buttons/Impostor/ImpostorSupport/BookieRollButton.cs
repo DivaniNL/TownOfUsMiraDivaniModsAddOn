@@ -85,17 +85,20 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
                 return;
             }
 
-            foreach (var existingEffect in localPlayer.GetModifiers<BookieEffectModifier>()
-                         .Where(existing => existing.Effect == effect).ToArray())
+            var existingEffects = localPlayer.GetModifiers<BookieEffectModifier>()
+                .Where(existing => existing.Effect == effect).ToArray();
+
+            // Rolling the same effect again in a round makes it stronger.
+            if (effect != BookieEffect.BorrowedSupportAbility && existingEffects.Length > 0)
             {
-                if (effect == BookieEffect.BorrowedSupportAbility)
-                {
-                    localPlayer.RpcRemoveModifier(existingEffect.UniqueId);
-                }
-                else
-                {
-                    localPlayer.RemoveModifier(existingEffect);
-                }
+                existingEffects[0].AddStack();
+                return;
+            }
+
+            // A new borrowed ability replaces the old one.
+            foreach (var existingEffect in existingEffects)
+            {
+                localPlayer.RpcRemoveModifier(existingEffect.UniqueId);
             }
 
             if (effect == BookieEffect.BorrowedSupportAbility)
