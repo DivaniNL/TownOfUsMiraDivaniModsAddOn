@@ -26,4 +26,10 @@ public sealed class BookieOptions : AbstractOptionGroup<BookieRole>
 
     [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectSlots", 1f, 7f, 1f, MiraNumberSuffixes.None)]
     public float NegativeEffectSlots { get; set; } = 7f;
+
+    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectRounds", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float PositiveEffectRounds { get; set; } = 1f;
+
+    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectRounds", 1f, 5f, 1f, MiraNumberSuffixes.None)]
+    public float NegativeEffectRounds { get; set; } = 1f;
 }

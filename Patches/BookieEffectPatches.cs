@@ -7,10 +7,15 @@ using TownOfUs.Utilities;
 
 namespace DivaniMods.Patches;
 
+[HarmonyPatch(typeof(AirshipStatus), nameof(AirshipStatus.CalculateLightRadius))]
 [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.CalculateLightRadius))]
 public static class BookieVisionPatch
 {
-    public static void Postfix(NetworkedPlayerInfo player, ref float __result)
+    private const float FlashlightSize = 0.35f;
+    private const float FlashlightStackFalloff = 0.8f;
+    private const float FlashlightMinSize = 0.1f;
+
+    public static void Postfix(ShipStatus __instance, NetworkedPlayerInfo player, ref float __result)
     {
         if (player == null)
         {
@@ -33,24 +38,14 @@ public static class BookieVisionPatch
         var reducedVision = effects.FirstOrDefault(effect => effect.Effect == BookieEffect.ReducedVision);
         if (reducedVision != null)
         {
-            __result *= Mathf.Pow(0.65f, reducedVision.Stacks);
-        }
-    }
-}
+            var fullRadius = __instance.MaxLightRadius *
+                             GameOptionsManager.Instance.CurrentGameOptions.GetFloat(FloatOptionNames.ImpostorLightMod);
+            __result = Mathf.Max(__result, fullRadius);
 
-[HarmonyPatch(typeof(PlayerControl), "IsFlashlightEnabled")]
-public static class BookieReducedVisionFlashlightPatch
-{
-    public static void Postfix(PlayerControl __instance, ref bool __result)
-    {
-        if (!__instance || !__instance.AmOwner ||
-            !__instance.HasModifier<BookieEffectModifier>(effect =>
-                effect.Effect == BookieEffect.ReducedVision))
-        {
-            return;
+            var size = Mathf.Max(FlashlightMinSize,
+                FlashlightSize * Mathf.Pow(FlashlightStackFalloff, reducedVision.Stacks - 1));
+            playerControl.lightSource.SetupLightingForGameplay(true, size, playerControl.TargetFlashlight.transform);
         }
-
-        __result = true;
     }
 }
 
@@ -112,15 +107,23 @@ public static class BookieLightHeadednessShakePatch
     private static FollowerCamera? _shakenCamera;
     private static Vector3 _appliedOffset;
 
+    private static bool InGame => LobbyBehaviour.Instance == null && ShipStatus.Instance != null;
+
     public static void Prefix(FollowerCamera __instance)
     {
+        if (!InGame)
+        {
+            ResetShake();
+            return;
+        }
+
         var mainCamera = Camera.main;
         if (mainCamera == null || mainCamera.GetComponent<FollowerCamera>() != __instance)
         {
             return;
         }
 
-        if (_shakenCamera == __instance && _appliedOffset != Vector3.zero)
+        if (_shakenCamera != null && _shakenCamera == __instance && _appliedOffset != Vector3.zero)
         {
             __instance.transform.position -= _appliedOffset;
         }
@@ -131,6 +134,11 @@ public static class BookieLightHeadednessShakePatch
 
     public static void Postfix(FollowerCamera __instance)
     {
+        if (!InGame)
+        {
+            return;
+        }
+
         var mainCamera = Camera.main;
         var player = PlayerControl.LocalPlayer;
         if (mainCamera == null || mainCamera.GetComponent<FollowerCamera>() != __instance ||
@@ -152,5 +160,14 @@ public static class BookieLightHeadednessShakePatch
             Mathf.Sin(time * 59f) * 0.025f,
             0f) * lightHeadedness.Stacks;
         __instance.transform.position += _appliedOffset;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    public static void ResetShake()
+    {
+        _shakenCamera = null;
+        _appliedOffset = Vector3.zero;
     }
 }
