@@ -201,13 +201,28 @@ public sealed class OpportunistRole(IntPtr cppPtr)
         }
 
         var skip = meeting.SkipVoteButton;
+        if (skip == null || skip.transform.parent == null)
+        {
+            return;
+        }
+
         WildcardButton = Instantiate(skip, skip.transform.parent);
         WildcardButton.Parent = meeting;
         WildcardButton.SetPlayerId(250);
         WildcardButton.transform.localPosition = skip.transform.localPosition + new Vector3(0f, -0.17f, 0f);
 
-        WildcardButton.gameObject.GetComponentInChildren<TextTranslatorTMP>().Destroy();
-        WildcardButton.gameObject.GetComponentInChildren<TextMeshPro>().text = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Button.Wildcard");
+        var translator = WildcardButton.gameObject.GetComponentInChildren<TextTranslatorTMP>();
+        if (translator != null)
+        {
+            translator.Destroy();
+        }
+
+        var tmp = WildcardButton.gameObject.GetComponentInChildren<TextMeshPro>();
+        if (tmp != null)
+        {
+            tmp.text = MiraLocaleManager.Get("DivaniMods.Role.Opportunist.Button.Wildcard");
+        }
+
         WildcardButton.gameObject.name = "button_wildcardButton";
 
         skip.transform.localPosition += new Vector3(0f, 0.20f, 0f);
@@ -215,7 +230,7 @@ public sealed class OpportunistRole(IntPtr cppPtr)
 
     public void FixedUpdate()
     {
-        if (Player == null || Player.Data.Role is not OpportunistRole)
+        if (Player == null || Player.Data == null || Player.Data.Role is not OpportunistRole)
         {
             return;
         }
@@ -229,7 +244,10 @@ public sealed class OpportunistRole(IntPtr cppPtr)
         if (PendingWildcardSkip && meeting.state == MeetingHud.MeetingStates.NotVoted)
         {
             PendingWildcardSkip = false;
-            meeting.SkipVoteButton.gameObject.GetComponentInChildren<PassiveButton>()?.OnClick.Invoke();
+            if (meeting.SkipVoteButton != null)
+            {
+                meeting.SkipVoteButton.gameObject.GetComponentInChildren<PassiveButton>()?.OnClick.Invoke();
+            }
         }
 
         WildcardButton.gameObject.SetActive(!WildcardUsed && meeting.state == MeetingHud.MeetingStates.NotVoted);
@@ -249,7 +267,10 @@ public sealed class OpportunistRole(IntPtr cppPtr)
             WildcardButton.SetEnabled();
         }
 
-        WildcardButton.VoteComplete = meeting.SkipVoteButton.VoteComplete;
+        if (meeting.SkipVoteButton != null)
+        {
+            WildcardButton.VoteComplete = meeting.SkipVoteButton.VoteComplete;
+        }
     }
 
     public override bool CanUse(IUsable usable)

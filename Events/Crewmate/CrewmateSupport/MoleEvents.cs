@@ -96,7 +96,8 @@ public static class MoleEvents
             return;
         }
 
-        if (vent.name.Contains("MoleVent") && PlayerControl.LocalPlayer.Data.Role is not MoleRole &&
+        var localPlayer = PlayerControl.LocalPlayer;
+        if (vent.name.Contains("MoleVent") && localPlayer != null && localPlayer.Data?.Role is not MoleRole &&
             !vent.myRend.enabled)
         {
             @event.Cancel();
@@ -114,7 +115,7 @@ public static class MoleEvents
         var player = @event.Player;
         var vent = @event.Vent;
 
-        if (player.Data.Role is not MoleRole)
+        if (player == null || !player.AmOwner || player.Data?.Role is not MoleRole)
         {
             return;
         }
@@ -138,7 +139,7 @@ public static class MoleEvents
         var player = @event.Player;
         var vent = @event.Vent;
 
-        if (player.Data.Role is not MoleRole)
+        if (player == null || !player.AmOwner || player.Data?.Role is not MoleRole)
         {
             return;
         }

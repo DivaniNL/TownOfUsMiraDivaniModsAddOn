@@ -325,6 +325,11 @@ public sealed class TelecomRole(IntPtr cppPtr)
 
         var partner = mod.Partner;
         var local = PlayerControl.LocalPlayer;
+        if (local == null || local.Data == null || sender.Data == null)
+        {
+            return;
+        }
+
         var localInvolved = local == sender || (partner != null && local == partner);
         var deadKnows = GameHistory.IsFullyDead(local) &&
                         OptionGroupSingleton<PostmortemOptions>.Instance.TheDeadKnow;
@@ -342,7 +347,12 @@ public sealed class TelecomRole(IntPtr cppPtr)
             ? MiraLocaleManager.Get("DivaniMods.Role.Telecom", "Telecom")
             : sender.Data.PlayerName;
 
-        var chat = HudManager.Instance.Chat;
+        var chat = HudManager.InstanceExists ? HudManager.Instance.Chat : null;
+        if (chat == null)
+        {
+            return;
+        }
+
         var originalSound = chat.messageSound;
         chat.messageSound = SilentClip;
 
@@ -361,7 +371,7 @@ public sealed class TelecomRole(IntPtr cppPtr)
             TeamChatPatches.PrivateChatDot.sprite = DivaniAssets.TelecomChatBubble.LoadAsset();
         }
 
-        if (local != sender)
+        if (local != sender && SoundManager.Instance != null)
         {
             SoundManager.Instance.PlaySound(DivaniAssets.TelecomMessageSound.LoadAsset(), false);
         }
@@ -369,5 +379,17 @@ public sealed class TelecomRole(IntPtr cppPtr)
 
     private static AudioClip? _silentClip;
 
-    private static AudioClip SilentClip => _silentClip ??= AudioClip.Create("TelecomSilent", 1, 1, 44100, false);
+    private static AudioClip SilentClip
+    {
+        get
+        {
+            if (_silentClip == null)
+            {
+                _silentClip = AudioClip.Create("TelecomSilent", 1, 1, 44100, false);
+                _silentClip.hideFlags = HideFlags.HideAndDontSave;
+            }
+
+            return _silentClip;
+        }
+    }
 }

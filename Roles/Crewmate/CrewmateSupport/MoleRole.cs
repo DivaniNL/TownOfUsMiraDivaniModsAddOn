@@ -400,7 +400,7 @@ public sealed class MoleRole(IntPtr cppPtr)
             return;
         }
 
-        if (player.Data.Role is not MoleRole mole)
+        if (player == null || player.Data?.Role is not MoleRole mole)
         {
             return;
         }

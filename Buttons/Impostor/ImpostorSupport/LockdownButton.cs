@@ -232,6 +232,12 @@ public sealed class LockdownButton : TownOfUsButton
 
         while (IsLockdownActive && LockdownTimeRemaining > 0f)
         {
+            if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || AmongUsClient.Instance == null)
+            {
+                ResetLockdown();
+                yield break;
+            }
+
             if (!MeetingHud.Instance && !ExileController.Instance &&
                 !TownOfUs.Modules.TimeLordRewindSystem.IsRewinding)
             {
@@ -247,31 +253,59 @@ public sealed class LockdownButton : TownOfUsButton
             yield return null;
         }
 
-        if (IsLockdownActive)
+        if (!IsLockdownActive)
         {
-            var localPlayer = PlayerControl.LocalPlayer;
-            if (localPlayer != null && localPlayer.AmOwner)
-            {
-                RpcEndLockdown(localPlayer);
-            }
-            else
-            {
-                IsLockdownActive = false;
-                LockdownTimeRemaining = 0f;
-                if (_lockdownClosedDoors)
-                {
-                    SetDoorsLocked(false);
-                    RestartDecontaminationDoorTimers();
-                    _lockdownClosedDoors = false;
-                }
-            }
+            yield break;
+        }
 
-            if (Instance != null)
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || AmongUsClient.Instance == null)
+        {
+            ResetLockdown();
+            yield break;
+        }
+
+        var localPlayer = PlayerControl.LocalPlayer;
+        var isDeadlock = localPlayer != null && localPlayer.Data?.Role is DeadlockRole;
+        var isHostFallback = !isDeadlock && AmongUsClient.Instance.AmHost && localPlayer != null && !HasConnectedDeadlock();
+
+        if (isDeadlock || isHostFallback)
+        {
+            RpcEndLockdown(localPlayer!);
+        }
+        else
+        {
+            IsLockdownActive = false;
+            LockdownTimeRemaining = 0f;
+            Instance?.OverrideName(MiraLocaleManager.Get("DivaniMods.Role.Deadlock.Ability.Lockdown"));
+            if (_lockdownClosedDoors)
             {
-                Instance.Timer = Instance.Cooldown;
-                Instance.EffectActive = false;
+                SetDoorsLocked(false);
+                RestartDecontaminationDoorTimers();
+                _lockdownClosedDoors = false;
             }
         }
+
+        if (Instance != null)
+        {
+            Instance.Timer = Instance.Cooldown;
+            Instance.EffectActive = false;
+        }
+    }
+
+    private static bool HasConnectedDeadlock()
+    {
+        var client = AmongUsClient.Instance;
+        if (client == null) return false;
+
+        foreach (var p in PlayerControl.AllPlayerControls)
+        {
+            if (p != null && p.Data?.Role is DeadlockRole && client.GetClient(p.OwnerId) != null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void SetDoorsLocked(bool locked)

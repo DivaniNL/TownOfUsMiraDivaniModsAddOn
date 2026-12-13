@@ -12,10 +12,27 @@ internal static class VengefulSoulChatPatch
     private static AudioClip? _savedSound;
 
     private static AudioClip? _silentClip;
-    private static AudioClip SilentClip => _silentClip ??= AudioClip.Create("VengefulSoulSilent", 1, 1, 44100, false);
+    private static AudioClip SilentClip
+    {
+        get
+        {
+            if (_silentClip == null)
+            {
+                _silentClip = AudioClip.Create("VengefulSoulSilent", 1, 1, 44100, false);
+                _silentClip.hideFlags = HideFlags.HideAndDontSave;
+            }
+
+            return _silentClip;
+        }
+    }
 
     private static bool Silenced =>
-        PlayerControl.LocalPlayer?.Data?.Role is VengefulSoulRole soul && soul.GhostActive;
+        ShipStatus.Instance != null &&
+        LobbyBehaviour.Instance == null &&
+        PlayerControl.LocalPlayer != null &&
+        PlayerControl.LocalPlayer.Data != null &&
+        PlayerControl.LocalPlayer.Data.Role is VengefulSoulRole soul &&
+        soul.GhostActive;
 
     [HarmonyPriority(Priority.First)]
     [HarmonyPrefix]
@@ -74,7 +91,8 @@ internal static class VengefulSoulChatPatch
 
             if (_hidden)
             {
-                if (PlayerControl.LocalPlayer?.Data?.IsDead == true && !MeetingHud.Instance)
+                var local = PlayerControl.LocalPlayer;
+                if (local != null && local.Data != null && local.Data.IsDead && !MeetingHud.Instance)
                 {
                     chat.gameObject.SetActive(true);
                     chat.SetVisible(true);
@@ -83,5 +101,15 @@ internal static class VengefulSoulChatPatch
                 _hidden = false;
             }
         }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    public static void ResetPostfix()
+    {
+        _savedSound = null;
+        _muted = false;
+        _hidden = false;
     }
 }

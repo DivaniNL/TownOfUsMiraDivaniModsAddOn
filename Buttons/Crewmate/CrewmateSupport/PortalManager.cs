@@ -425,6 +425,10 @@ public static class PortalManager
     [MethodRpc((uint)DivaniRpcCalls.UsePortal)]
     public static void RpcUsePortal(PlayerControl user, float destX, float destY)
     {
+        if (user == null || user.Data == null || LobbyBehaviour.Instance != null)
+        {
+            return;
+        }
 
         if (user.HasModifier<ImmovableModifier>())
         {
@@ -436,7 +440,10 @@ public static class PortalManager
         
         var destination = new Vector2(destX, destY);
         
-        user.MyPhysics.ResetMoveState();
+        if (user.MyPhysics != null)
+        {
+            user.MyPhysics.ResetMoveState();
+        }
         user.transform.position = new Vector3(destination.x, destination.y, user.transform.position.z);
         
         if (user.NetTransform != null)

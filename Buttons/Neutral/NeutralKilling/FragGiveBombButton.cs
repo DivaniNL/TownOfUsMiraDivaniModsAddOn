@@ -17,6 +17,7 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
     private static bool _cooldownQueued;
     private static bool _bombCountdownOnButton;
     private static bool _giveCooldownRunning;
+    private static string? _lastLabel;
 
     public static FragGiveBombButton? Instance { get; private set; }
 
@@ -37,6 +38,7 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
     public override bool Enabled(RoleBehaviour? role)
     {
         Instance = this;
+        _lastLabel = null;
         ApplyQueuedCooldown();
         return role is FragRole;
     }
@@ -122,23 +124,24 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
         ApplyQueuedCooldown();
 
         var isFrag = PlayerControl.LocalPlayer?.Data?.Role is FragRole;
-        var showBombCountdown = FragBombState.IsActive && isFrag;
-        if (showBombCountdown)
+        if (isFrag && FragBombState.IsActive)
         {
-            instance.OverrideName(MiraLocaleManager.Get(
+            var statusLabel = MiraLocaleManager.Get(
                 FragBombState.IsArmed
                     ? "DivaniMods.Role.Frag.Button.Armed"
-                    : "DivaniMods.Role.Frag.Button.Arming"));
+                    : "DivaniMods.Role.Frag.Button.Arming");
+            SyncLabel(instance, statusLabel);
+
             _bombCountdownOnButton = true;
             _giveCooldownRunning = false;
             instance.TimerPaused = true;
             instance.EffectActive = true;
             instance.SetTimer(Mathf.Max(0f, FragBombState.GetSecondsUntilExplosionForDisplay()));
-            instance.Button.buttonLabelText.color = Color.gray;
             return;
         }
 
-        instance.OverrideName(instance.Name);
+        SyncLabel(instance, instance.Name);
+
         instance.TimerPaused = false;
         instance.EffectActive = false;
         if (_bombCountdownOnButton)
@@ -154,8 +157,17 @@ public sealed class FragGiveBombButton : TownOfUsTargetButton<PlayerControl>, ID
         {
             _giveCooldownRunning = false;
         }
+    }
 
-        instance.Button.buttonLabelText.color = Color.white;
+    private static void SyncLabel(FragGiveBombButton instance, string label)
+    {
+        if (_lastLabel == label)
+        {
+            return;
+        }
+
+        _lastLabel = label;
+        instance.OverrideName(label);
     }
 
     private static void ApplyQueuedCooldown()

@@ -21,7 +21,7 @@ internal static class DeathnoteDisplay
     internal static bool LocalShouldShowMark(PlayerControl row)
     {
         var local = PlayerControl.LocalPlayer;
-        if (local == null || row == null || local.Data == null)
+        if (local == null || row == null || local.Data == null || local.Data.Role == null)
         {
             return false;
         }

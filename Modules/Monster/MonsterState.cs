@@ -166,6 +166,12 @@ public static class MonsterState
         }
     }
 
+    internal static bool ShouldHandleDigest(PlayerControl monster)
+    {
+        var client = AmongUsClient.Instance;
+        return monster.AmOwner || (client != null && client.AmHost && client.GetClient(monster.OwnerId) == null);
+    }
+
     public static void DigestAll(byte MonsterId)
     {
         if (!stomachs.TryGetValue(MonsterId, out var victims)) return;
@@ -193,7 +199,10 @@ public static class MonsterState
                     if (collider != null) collider.enabled = true;
 
                     if (Monster != null)
-                        Monster.RpcSpecialMurder(victim,true,true,true,false,false,false,false,true,"Monster");
+                    {
+                        if (ShouldHandleDigest(Monster))
+                            Monster.RpcSpecialMurder(victim,true,true,true,false,false,false,false,true,"Monster");
+                    }
                     else
                         victim.Die(DeathReason.Kill, false);
 

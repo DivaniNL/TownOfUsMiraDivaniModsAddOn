@@ -305,7 +305,7 @@ public sealed class CupidRole(IntPtr cppPtr)
     [MethodRpc((uint)DivaniRpcCalls.CupidSetMatchTarget)]
     public static void RpcSetMatchTarget(PlayerControl cupid, byte targetId)
     {
-        if (cupid.Data.Role is not CupidRole role || role.Finalized)
+        if (cupid == null || cupid.Data?.Role is not CupidRole role || role.Finalized)
         {
             return;
         }
@@ -331,16 +331,16 @@ public sealed class CupidRole(IntPtr cppPtr)
     [MethodRpc((uint)DivaniRpcCalls.CupidFinalizeLovers)]
     public static void RpcFinalizeLovers(PlayerControl cupid, byte loverOneId, byte loverTwoId)
     {
-        if (cupid.Data.Role is not CupidRole role || role.Finalized)
+        if (cupid == null || cupid.Data?.Role is not CupidRole role || role.Finalized)
         {
             return;
         }
 
         var loverOne = MiscUtils.PlayerById(loverOneId);
         var loverTwo = MiscUtils.PlayerById(loverTwoId);
-        if (loverOne == null || loverTwo == null)
+        if (loverOne == null || loverTwo == null || loverOne.Data == null || loverTwo.Data == null)
         {
-            DivaniModsPlugin.Instance.Log.LogError("Cupid RpcFinalizeLovers - lover missing");
+            DivaniModsPlugin.Instance?.Log.LogError("Cupid RpcFinalizeLovers - lover missing");
             return;
         }
 

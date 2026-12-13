@@ -75,7 +75,8 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
             return;
         }
 
-        var cantContinue = PlayerControl.LocalPlayer.GetModifiers<HypnotisedModifier>().Any(x => x.HysteriaActive) ||
+        var localPlayer = PlayerControl.LocalPlayer;
+        var cantContinue = (localPlayer != null && localPlayer.GetModifiers<HypnotisedModifier>().Any(x => x.HysteriaActive)) ||
                            !Player.IsVisibleToOthers();
 
         var footprintColor = TownOfUsColors.Impostor;
@@ -176,8 +177,15 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
 
     private static IEnumerator FootstepFadeout(GameObject obj, SpriteRenderer rend)
     {
-        yield return MiscUtils.FadeOut(rend, 0.0001f, 0.05f);
-        obj.DestroyImmediate();
+        if (rend != null)
+        {
+            yield return MiscUtils.FadeOut(rend, 0.0001f, 0.05f);
+        }
+
+        if (obj != null)
+        {
+            UnityEngine.Object.Destroy(obj);
+        }
     }
 
     private static IEnumerator FootstepDisappear(GameObject obj, SpriteRenderer rend, float duration)

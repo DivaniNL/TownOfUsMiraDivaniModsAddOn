@@ -32,6 +32,23 @@ public static class RoundChatManager
     private static TextMeshPro? _statusText;
     private static bool _bgTinted;
     private static bool _chatHiddenForMonster;
+    private static float _lastSelfHealTime;
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    private static void ResetState()
+    {
+        if (_switchButton != null) Object.Destroy(_switchButton);
+        if (_statusText != null) Object.Destroy(_statusText.gameObject);
+
+        _switchButton = null;
+        _statusText = null;
+        _bgTinted = false;
+        _chatHiddenForMonster = false;
+        _lastSelfHealTime = 0f;
+        Selected = RoundChat.Telecom;
+    }
 
     private static bool LocalPlayerEaten =>
         PlayerControl.LocalPlayer != null &&
@@ -191,6 +208,16 @@ public static class RoundChatManager
 
     private static void SelfHealTelecomLink()
     {
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null || GameData.Instance == null)
+        {
+            return;
+        }
+
+        if (Time.time - _lastSelfHealTime < 2f)
+        {
+            return;
+        }
+
         var lp = PlayerControl.LocalPlayer;
         if (lp == null || lp.Data == null || lp.Data.IsDead || MeetingHud.Instance)
         {
@@ -205,13 +232,20 @@ public static class RoundChatManager
         var target = GameData.Instance.GetPlayerById(role.TargetId)?.Object;
         if (target != null && target.Data != null && !target.Data.IsDead && !target.Data.Disconnected)
         {
+            _lastSelfHealTime = Time.time;
             TelecomRole.RpcSetTransmission(lp, role.TargetId);
         }
     }
 
     private static void ApplyMainChatSprite()
     {
-        var chatButton = HudManager.Instance.Chat.chatButton.transform;
+        var chat = HudManager.InstanceExists ? HudManager.Instance.Chat : null;
+        if (chat == null || chat.chatButton == null)
+        {
+            return;
+        }
+
+        var chatButton = chat.chatButton.transform;
 
         Sprite idle, hover, open;
         if (Selected == RoundChat.Lover)
@@ -227,14 +261,20 @@ public static class RoundChatManager
             open = DivaniAssets.TelecomChatOpen.LoadAsset();
         }
 
-        chatButton.Find("Inactive").GetComponent<SpriteRenderer>().sprite = idle;
-        chatButton.Find("Active").GetComponent<SpriteRenderer>().sprite = hover;
-        chatButton.Find("Selected").GetComponent<SpriteRenderer>().sprite = open;
+        SetChildSprite(chatButton, "Inactive", idle);
+        SetChildSprite(chatButton, "Active", hover);
+        SetChildSprite(chatButton, "Selected", open);
+    }
+
+    private static void SetChildSprite(Transform parent, string name, Sprite sprite)
+    {
+        var rend = parent.Find(name)?.GetComponent<SpriteRenderer>();
+        if (rend != null) rend.sprite = sprite;
     }
 
     private static void UpdateStatusText(bool telecom, bool lover)
     {
-        var chat = HudManager.Instance.Chat;
+        var chat = HudManager.InstanceExists ? HudManager.Instance.Chat : null;
         if (chat == null)
         {
             return;
@@ -242,6 +282,11 @@ public static class RoundChatManager
 
         if (_statusText == null)
         {
+            if (chat.sendRateMessageText == null || chat.sendRateMessageText.transform.parent == null)
+            {
+                return;
+            }
+
             _statusText = Object.Instantiate(chat.sendRateMessageText, chat.sendRateMessageText.transform.parent);
             _statusText.gameObject.SetActive(true);
         }

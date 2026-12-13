@@ -158,6 +158,16 @@ public static class UseButtonOverridePatch
 
     public static void ApplyOverride()
     {
+        if (LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            if (_active)
+            {
+                ResetState();
+            }
+
+            return;
+        }
+
         if (!_active && !UsePortalButton.ShouldDriveUseButton())
         {
             return;
@@ -301,7 +311,7 @@ public static class UseButtonOverridePatch
             return;
         }
 
-        if (_savedSpriteValid && useButton.graphic != null)
+        if (_savedSpriteValid && _savedSprite != null && useButton.graphic != null)
         {
             useButton.graphic.sprite = _savedSprite;
             useButton.graphic.SetCooldownNormalizedUvs();
@@ -320,11 +330,20 @@ public static class UseButtonOverridePatch
             useButton.SetDisabled();
         }
 
+        ResetState();
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
+    private static void ResetState()
+    {
         _savedSprite = null;
         _savedSpriteValid = false;
         _savedLabel = null;
         _savedLabelValid = false;
         _active = false;
+        RendererCache.Clear();
     }
 
     private static bool ComputeKind()

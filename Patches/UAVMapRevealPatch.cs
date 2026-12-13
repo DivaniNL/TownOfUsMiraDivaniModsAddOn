@@ -114,8 +114,10 @@ public static class UAVMapRevealPatch
         }
     }
 
-    [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.Begin))]
     [HarmonyPostfix]
+    [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.Begin))]
+    [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameEnd))]
+    [HarmonyPatch(typeof(LobbyBehaviour), nameof(LobbyBehaviour.Start))]
     public static void ShipBeginPostfix()
     {
         Clear();

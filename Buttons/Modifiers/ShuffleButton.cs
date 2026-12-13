@@ -210,7 +210,11 @@ public class ShuffleButton : TownOfUsButton
     [MethodRpc((uint)DivaniRpcCalls.DoShuffle)]
     public static void RpcShuffle(PlayerControl sender, string data)
     {
-        
+        if (string.IsNullOrEmpty(data) || LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            return;
+        }
+
         var entries = data.Split(';');
         var playerCoordinates = new Dictionary<byte, Vector2>();
         var bodyCoordinates = new Dictionary<byte, Vector2>();
@@ -309,29 +313,33 @@ public class ShuffleButton : TownOfUsButton
             stone.body.transform.position = new Vector3(kvp.Value.x, kvp.Value.y, kvp.Value.y / 1000f);
         }
         
-        if (playerCoordinates.TryGetValue(PlayerControl.LocalPlayer.PlayerId, out var localPos))
-        {
-            PlayerControl.LocalPlayer.NetTransform.RpcSnapTo(localPos);
-        }
-        
         var local = PlayerControl.LocalPlayer;
-        
+        if (local == null) return;
+
+        if (playerCoordinates.TryGetValue(local.PlayerId, out var localPos) && local.NetTransform != null)
+        {
+            local.NetTransform.RpcSnapTo(localPos);
+        }
+
         if (local.walkingToVent)
         {
             local.inVent = false;
             Vent.currentVent = null;
             local.moveable = true;
-            local.MyPhysics.StopAllCoroutines();
+            local.MyPhysics?.StopAllCoroutines();
         }
-        
+
         if (local.onLadder)
         {
             local.onLadder = false;
             local.moveable = true;
-            local.MyPhysics.StopAllCoroutines();
-            local.SetPetPosition(local.MyPhysics.transform.position);
-            local.MyPhysics.ResetAnimState();
-            local.Collider.enabled = true;
+            local.MyPhysics?.StopAllCoroutines();
+            if (local.MyPhysics != null)
+            {
+                local.SetPetPosition(local.MyPhysics.transform.position);
+                local.MyPhysics.ResetAnimState();
+            }
+            if (local.Collider != null) local.Collider.enabled = true;
         }
         
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(

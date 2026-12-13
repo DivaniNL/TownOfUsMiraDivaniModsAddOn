@@ -42,12 +42,12 @@ public static class DeathnoteRpc
         var targetIds = button.NotedPlayers.ToArray();
         button.ClearNotes();
 
-        if (AmongUsClient.Instance.AmHost)
+        if (AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost && GameData.Instance != null)
         {
             foreach (var targetId in targetIds)
             {
                 var target = GameData.Instance.GetPlayerById(targetId)?.Object;
-                if (target?.Data is { IsDead: false })
+                if (target != null && target.Data is { IsDead: false })
                 {
                     sender.RpcMurderPlayer(target, true);
                 }

@@ -129,6 +129,8 @@ public static class OpportunistPatch
             var oppId = opp.Player.PlayerId;
             var votesAdded = 0;
 
+            var isHost = AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost;
+
             if (opp.WildcardActiveThisMeeting && OpportunistSkipped(@event.Votes, oppId))
             {
                 votesAdded += CountSkipVotes(@event.Votes, oppId);
@@ -136,9 +138,9 @@ public static class OpportunistPatch
             }
             else
             {
-                if (opp.WildcardActiveThisMeeting)
+                if (opp.WildcardActiveThisMeeting && isHost && PlayerControl.LocalPlayer != null)
                 {
-                    RpcRefundOpportunistWildcard(PlayerControl.LocalPlayer!, oppId);
+                    RpcRefundOpportunistWildcard(PlayerControl.LocalPlayer, oppId);
                 }
 
                 if (!opp.VotedThisMeeting || !opp.CurrentMeetingTargetId.HasValue)
@@ -162,7 +164,7 @@ public static class OpportunistPatch
 
             opp.VotesCollected += votesAdded;
 
-            if (PlayerControl.LocalPlayer != null)
+            if (isHost && PlayerControl.LocalPlayer != null)
             {
                 RpcSyncOpportunistVotes(PlayerControl.LocalPlayer, oppId, opp.VotesCollected);
             }

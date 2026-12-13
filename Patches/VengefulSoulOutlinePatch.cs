@@ -18,9 +18,26 @@ internal static class VengefulSoulOutlinePatch
     private static readonly Dictionary<byte, float> HiddenAlphas = new();
     private static ArrowBehaviour? _killerArrow;
 
+    private static void ClearKillerArrow()
+    {
+        if (_killerArrow != null && _killerArrow.gameObject != null)
+        {
+            _killerArrow.gameObject.Destroy();
+        }
+
+        _killerArrow = null;
+    }
+
     [HarmonyPostfix]
     public static void Postfix()
     {
+        if (AmongUsClient.Instance == null || LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            ClearKillerArrow();
+            HiddenAlphas.Clear();
+            return;
+        }
+
         UpdateKillerArrow();
 
         if (VengefulSoulRole.ActiveCount == 0)
@@ -37,7 +54,7 @@ internal static class VengefulSoulOutlinePatch
         var currentSouls = new HashSet<byte>();
         foreach (var pc in PlayerControl.AllPlayerControls)
         {
-            if (pc?.Data?.Role is not VengefulSoulRole soul)
+            if (pc == null || pc.Data == null || pc.Data.Role is not VengefulSoulRole soul)
             {
                 continue;
             }
@@ -100,9 +117,10 @@ internal static class VengefulSoulOutlinePatch
         {
             foreach (var player in PlayerControl.AllPlayerControls)
             {
-                if (player?.Data?.Role is VengefulSoulRole { GhostActive: true } &&
+                if (player != null && player.Data != null &&
+                    player.Data.Role is VengefulSoulRole { GhostActive: true } &&
                     RetributionistManager.TryGetKiller(player.PlayerId, out var killer) &&
-                    killer?.PlayerId == local.PlayerId)
+                    killer != null && killer.PlayerId == local.PlayerId)
                 {
                     soul = player;
                     break;
@@ -112,13 +130,19 @@ internal static class VengefulSoulOutlinePatch
 
         if (soul == null)
         {
-            _killerArrow?.gameObject.Destroy();
-            _killerArrow = null;
+            ClearKillerArrow();
             return;
         }
 
-        _killerArrow ??= MiscUtils.CreateArrow(soul.transform, RetributionistRole.RetributionistColor);
-        _killerArrow.target = soul.transform.position;
+        if (_killerArrow == null)
+        {
+            _killerArrow = MiscUtils.CreateArrow(soul.transform, RetributionistRole.RetributionistColor);
+        }
+
+        if (_killerArrow != null)
+        {
+            _killerArrow.target = soul.transform.position;
+        }
     }
 
     private static float RestoreAlpha(byte playerId, SpriteRenderer body)

@@ -273,6 +273,7 @@ public static class DutchMemeSoundpackPatch
             }
 
             var copy = AudioClip.Create(name, src.samples, src.channels, src.frequency, false);
+            copy.hideFlags = HideFlags.HideAndDontSave;
             copy.SetData(buffer, 0);
             return copy;
         }

@@ -16,9 +16,8 @@ public static class PlagueDoctorMeetingPatch
     [HarmonyPostfix]
     public static void Postfix(ref string __result, PlayerControl player, bool hidden = false)
     {
-        if (PlayerControl.LocalPlayer == null) return;
-
         var localPlayer = PlayerControl.LocalPlayer;
+        if (localPlayer == null || localPlayer.Data == null) return;
 
         bool isLocalPD = localPlayer.Data.Role is PlagueDoctorRole ||
                          (PlagueDoctorRole.PlagueDoctorPlayer != null &&

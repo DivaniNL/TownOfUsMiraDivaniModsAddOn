@@ -16,6 +16,7 @@ namespace DivaniMods.Buttons.Neutral.NeutralKilling;
 public sealed class FragBombButton : TownOfUsTargetButton<PlayerControl>
 {
     public static FragBombButton? Instance { get; private set; }
+    private static bool _labelSynced;
 
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Frag.Ability.PassFrag");
     public override float Cooldown => 0f;
@@ -31,6 +32,7 @@ public sealed class FragBombButton : TownOfUsTargetButton<PlayerControl>
     public override bool Enabled(RoleBehaviour? role)
     {
         Instance = this;
+        _labelSynced = false;
         var localPlayer = PlayerControl.LocalPlayer;
         if (localPlayer == null || localPlayer.Data == null || localPlayer.Data.IsDead) return false;
 
@@ -99,8 +101,11 @@ public sealed class FragBombButton : TownOfUsTargetButton<PlayerControl>
             return;
         }
 
-        instance.OverrideName(instance.Name);
-        instance.Button.buttonLabelText.color = Color.white;
+        if (!_labelSynced)
+        {
+            _labelSynced = true;
+            instance.OverrideName(instance.Name);
+        }
     }
 
     [MethodRpc((uint)DivaniRpcCalls.FragPassBomb)]

@@ -43,6 +43,11 @@ public static class DivaniUpdateManager
             Initialize();
         }
 
+        if (AmongUsClient.Instance == null || LobbyBehaviour.Instance != null || ShipStatus.Instance == null)
+        {
+            return;
+        }
+
         var now = Time.time;
         for (int i = 0; i < _callbacks.Count; i++)
         {

@@ -55,7 +55,7 @@ public static class RetributionistManager
         DeathPositions[soulId] = deathPos;
         RevengeCounts[soulId] = GetRevengeCount(soulId) + 1;
 
-        var killer = GameData.Instance?.GetPlayerById(killerId)?.Object;
+        var killer = GameData.Instance != null ? GameData.Instance.GetPlayerById(killerId)?.Object : null;
         if (killer != null && !killer.HasModifier<CursedModifier>())
         {
             killer.AddModifier<CursedModifier>();
@@ -70,7 +70,7 @@ public static class RetributionistManager
             return false;
         }
 
-        killer = GameData.Instance?.GetPlayerById(killerId)?.Object;
+        killer = GameData.Instance != null ? GameData.Instance.GetPlayerById(killerId)?.Object : null;
         return killer != null;
     }
 
