@@ -20,7 +20,7 @@ using DivaniMods.Utilities;
 
 namespace DivaniMods;
 
-[BepInAutoPlugin("com.divani.mods", "Divani Mods", "2.0.0")]
+[BepInAutoPlugin("com.divani.mods", "Divani Mods", "1.5.0")]
 [BepInProcess("Among Us.exe")]
 [BepInDependency(ReactorPlugin.Id)]
 [BepInDependency(MiraApiPlugin.Id)]
