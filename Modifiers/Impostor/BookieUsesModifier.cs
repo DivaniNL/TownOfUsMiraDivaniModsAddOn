@@ -11,6 +11,16 @@ public sealed class BookieUsesModifier : BaseModifier
     public override bool HideOnUi => true;
 
     public int UsesRemaining { get; private set; }
+    public bool HasSafetyNet { get; private set; }
+    public int SpinsThisRound { get; private set; }
+    public bool CanSpinThisRound
+    {
+        get
+        {
+            var maxSpins = Math.Max(1, (int)OptionGroupSingleton<BookieOptions>.Instance.MaxSpinsPerRound);
+            return SpinsThisRound < maxSpins;
+        }
+    }
 
     public override void OnActivate()
     {
@@ -18,17 +28,28 @@ public sealed class BookieUsesModifier : BaseModifier
         {
             UsesRemaining = (int)OptionGroupSingleton<BookieOptions>.Instance.StartingUses;
             _killsTowardNextUse = 0;
+            SpinsThisRound = 0;
+            HasSafetyNet = false;
+        }
+    }
+
+    public override void OnMeetingStart()
+    {
+        if (Player.AmOwner)
+        {
+            SpinsThisRound = 0;
         }
     }
 
     public bool TryConsumeUse()
     {
-        if (!Player.AmOwner || UsesRemaining <= 0)
+        if (!Player.AmOwner || UsesRemaining <= 0 || !CanSpinThisRound)
         {
             return false;
         }
 
         UsesRemaining--;
+        SpinsThisRound++;
         return true;
     }
 
@@ -37,7 +58,30 @@ public sealed class BookieUsesModifier : BaseModifier
         if (Player.AmOwner)
         {
             UsesRemaining++;
+            if (SpinsThisRound > 0)
+            {
+                SpinsThisRound--;
+            }
         }
+    }
+
+    public void GrantSafetyNet()
+    {
+        if (Player.AmOwner)
+        {
+            HasSafetyNet = true;
+        }
+    }
+
+    public bool ConsumeSafetyNet()
+    {
+        if (!Player.AmOwner || !HasSafetyNet)
+        {
+            return false;
+        }
+
+        HasSafetyNet = false;
+        return true;
     }
 
     public bool AccrueKill()

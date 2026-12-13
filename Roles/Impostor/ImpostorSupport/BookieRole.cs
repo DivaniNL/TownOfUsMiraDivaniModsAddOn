@@ -82,7 +82,7 @@ public sealed class BookieRole(IntPtr cppPtr)
     {
         if (targetPlayer.AmOwner)
         {
-            if (targetPlayer.TryGetModifier<BookieEffectModifier>(out var effect))
+            foreach (var effect in targetPlayer.GetModifiers<BookieEffectModifier>().ToArray())
             {
                 targetPlayer.RemoveModifier(effect);
             }

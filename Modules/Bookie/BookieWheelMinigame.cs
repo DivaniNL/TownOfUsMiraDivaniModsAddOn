@@ -37,6 +37,7 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
     private readonly List<GameObject> _selections = [];
     private List<BookieEffect> _slots = [];
     private Action<BookieEffect> _onPicked = _ => { };
+    private bool _safetyNetActive;
     private int _lit = -1;
 
     private void Awake()
@@ -120,7 +121,7 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
     }
 
     [HideFromIl2Cpp]
-    public void Open(List<BookieEffect> slots, Action<BookieEffect> onPicked)
+    public void Open(List<BookieEffect> slots, Action<BookieEffect> onPicked, bool safetyNetActive = false)
     {
         DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Open called with {slots?.Count ?? 0} slots");
         if (this == null || gameObject == null)
@@ -131,6 +132,7 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
 
         _slots = slots;
         _onPicked = onPicked;
+        _safetyNetActive = safetyNetActive;
 
         DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Starting CoOpen coroutine...");
         Coroutines.Start(CoOpen(this));
@@ -274,43 +276,62 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
     {
         yield return new WaitForSeconds(0.6f);
 
-        var count = _slots.Count;
-        var winner = UnityEngine.Random.RandomRangeInt(0, count);
-        var total = Laps * count + winner;
-        var last = -1;
-
-        for (var t = 0f; t < SpinSeconds; t += Time.deltaTime)
-        {
-            if (Interrupted())
-            {
-                yield break;
-            }
-
-            var k = t / SpinSeconds;
-            var index = (int)(total * (1f - Mathf.Pow(1f - k, 3f))) % count;
-            if (index != last)
-            {
-                Highlight(index);
-                last = index;
-            }
-
-            yield return null;
-        }
-
-        if (Interrupted())
-        {
-            yield break;
-        }
-
-        Highlight(winner);
-        yield return new WaitForSeconds(1.2f);
-
+        var winner = UnityEngine.Random.RandomRangeInt(0, _slots.Count);
+        yield return CoSpinTo(winner, SpinSeconds, Laps);
         if (Interrupted())
         {
             yield break;
         }
 
         var wonEffect = _slots[winner];
+        if (_safetyNetActive && !BookieWheelSlots.IsBuff(wonEffect))
+        {
+            if (StatusText != null)
+            {
+                StatusText.text = MiraLocaleManager.Get(
+                    "DivaniMods.Role.Bookie.SafetyNet.Reroll",
+                    "Safety Net! Rerolling to a positive effect...");
+            }
+
+            yield return new WaitForSeconds(0.6f);
+            if (Interrupted())
+            {
+                yield break;
+            }
+
+            var positiveIndices = new List<int>();
+            for (var i = 0; i < _slots.Count; i++)
+            {
+                if (BookieWheelSlots.IsBuff(_slots[i]))
+                {
+                    positiveIndices.Add(i);
+                }
+            }
+
+            if (positiveIndices.Count == 0)
+            {
+                DivaniModsPlugin.Instance?.Log.LogError(
+                    "[Bookie] Safety Net was active, but the wheel contained no positive effects.");
+                Close();
+                yield break;
+            }
+
+            winner = positiveIndices[UnityEngine.Random.Range(0, positiveIndices.Count)];
+            yield return CoSpinTo(winner, SpinSeconds, Laps);
+            if (Interrupted())
+            {
+                yield break;
+            }
+
+            wonEffect = _slots[winner];
+        }
+
+        yield return new WaitForSeconds(1.2f);
+        if (Interrupted())
+        {
+            yield break;
+        }
+
         _onPicked(wonEffect);
 
         var notificationText = MiraLocaleManager.Get($"DivaniMods.Role.Bookie.Notification.Effect.{wonEffect}");
@@ -324,6 +345,37 @@ public sealed class BookieWheelMinigame(IntPtr cppPtr) : Minigame(cppPtr)
             spr: notificationIcon);
 
         Close();
+    }
+
+    [HideFromIl2Cpp]
+    private IEnumerator CoSpinTo(int winner, float duration, int laps)
+    {
+        var count = _slots.Count;
+        var total = laps * count + winner;
+        var last = -1;
+
+        for (var elapsed = 0f; elapsed < duration; elapsed += Time.deltaTime)
+        {
+            if (Interrupted())
+            {
+                yield break;
+            }
+
+            var progress = elapsed / duration;
+            var index = (int)(total * (1f - Mathf.Pow(1f - progress, 3f))) % count;
+            if (index != last)
+            {
+                Highlight(index);
+                last = index;
+            }
+
+            yield return null;
+        }
+
+        if (!Interrupted())
+        {
+            Highlight(winner);
+        }
     }
 
     private bool Interrupted()

@@ -12,11 +12,17 @@ public static class BookieWheelSlots
     [
         (BookieEffect.Vision, true, 3),
         (BookieEffect.LowerCooldown, true, 3),
-        (BookieEffect.Colorblind, false, 1),
+        (BookieEffect.BorrowedSupportAbility, true, 1),
+        (BookieEffect.SafetyNet, true, 1),
+        (BookieEffect.Ping, true, 1),
+        (BookieEffect.Hallucinations, false, 1),
         (BookieEffect.ReducedVision, false, 2),
         (BookieEffect.Drunk, false, 1),
         (BookieEffect.ShuffledNames, false, 1),
         (BookieEffect.MoreCooldown, false, 2),
+        (BookieEffect.LightHeadedness, false, 1),
+        (BookieEffect.ADHD, false, 1),
+        (BookieEffect.Scammed, false, 1),
     ];
 
     public static bool IsBuff(BookieEffect effect) => Table.Any(x => x.Effect == effect && x.IsBuff);
@@ -26,10 +32,15 @@ public static class BookieWheelSlots
         BookieEffect.Vision => TouModifierIcons.Torch,
         BookieEffect.LowerCooldown => TouModifierIcons.Overclocker,
         BookieEffect.MoreCooldown => TouModifierIcons.Diseased,
-        BookieEffect.Colorblind => DivaniAssets.BookieColorblindIcon,
+        BookieEffect.Hallucinations => TouModifierIcons.SixthSense,
+        BookieEffect.BorrowedSupportAbility => DivaniAssets.BookieIcon,
         BookieEffect.ReducedVision => DivaniAssets.BlindspotIcon,
         BookieEffect.Drunk => TouModifierIcons.Drunk,
         BookieEffect.ShuffledNames => DivaniAssets.ShuffleIcon,
+        BookieEffect.LightHeadedness => TouModifierIcons.Rotting,
+        BookieEffect.ADHD => TouModifierIcons.Shy,
+        BookieEffect.SafetyNet => TouModifierIcons.FirstRoundShield,
+        BookieEffect.Ping => DivaniAssets.UavIcon,
         _ => DivaniAssets.BookieIcon
     };
 

@@ -38,8 +38,9 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
     public override bool CanUse()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || !base.CanUse() || Minigame.Instance || player.HasModifier<BookieEffectModifier>() ||
-            !player.TryGetModifier<BookieUsesModifier>(out var uses) || uses.UsesRemaining <= 0)
+        if (player == null || !base.CanUse() || Minigame.Instance ||
+            !player.TryGetModifier<BookieUsesModifier>(out var uses) ||
+            uses.UsesRemaining <= 0 || !uses.CanSpinThisRound)
         {
             return false;
         }
@@ -50,7 +51,7 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
     protected override void OnClick()
     {
         var player = PlayerControl.LocalPlayer;
-        if (player == null || Minigame.Instance || player.HasModifier<BookieEffectModifier>() ||
+        if (player == null || Minigame.Instance ||
             !player.TryGetModifier<BookieUsesModifier>(out var uses) || !uses.TryConsumeUse())
         {
             RefreshUses();
@@ -67,12 +68,50 @@ public sealed class BookieRollButton : TownOfUsRoleButton<BookieRole>
             return;
         }
 
+        var hasSafetyNet = uses.ConsumeSafetyNet();
         DivaniModsPlugin.Instance?.Log.LogInfo("[Bookie] Opening wheel minigame...");
         wheel.Open(BookieWheelSlots.Build(), effect =>
         {
             DivaniModsPlugin.Instance?.Log.LogInfo($"[Bookie] Effect picked: {effect}");
-            PlayerControl.LocalPlayer.AddModifier<BookieEffectModifier>(effect);
-        });
+            if (effect == BookieEffect.SafetyNet)
+            {
+                uses.GrantSafetyNet();
+                return;
+            }
+
+            var localPlayer = PlayerControl.LocalPlayer;
+            if (localPlayer == null)
+            {
+                return;
+            }
+
+            foreach (var existingEffect in localPlayer.GetModifiers<BookieEffectModifier>()
+                         .Where(existing => existing.Effect == effect).ToArray())
+            {
+                if (effect == BookieEffect.BorrowedSupportAbility)
+                {
+                    localPlayer.RpcRemoveModifier(existingEffect.UniqueId);
+                }
+                else
+                {
+                    localPlayer.RemoveModifier(existingEffect);
+                }
+            }
+
+            if (effect == BookieEffect.BorrowedSupportAbility)
+            {
+                localPlayer.RpcAddModifier<BookieEffectModifier>(
+                    (int)effect,
+                    (int)BookieSupportAbilities.Random());
+                return;
+            }
+
+            if (localPlayer.AddModifier<BookieEffectModifier>(effect) == null)
+            {
+                DivaniModsPlugin.Instance?.Log.LogError(
+                    $"[Bookie] Failed to apply selected effect: {effect}");
+            }
+        }, hasSafetyNet);
     }
 
     public override void OnEffectEnd()
