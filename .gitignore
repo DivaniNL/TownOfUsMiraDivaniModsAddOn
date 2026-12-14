@@ -84,3 +84,4 @@ lockdown timer*.txt
 todo.txt
 TODO.txt
 /scripts/GitHub-RepoActivity.ps1
+/libs/

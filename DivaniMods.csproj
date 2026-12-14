@@ -8,7 +8,7 @@
 
     <AssemblyName>DivaniMods</AssemblyName>
     <RootNamespace>DivaniMods</RootNamespace>
-    <Version>1.5.0</Version>
+    <Version>1.5.1</Version>
     <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
     <NoWarn>$(NoWarn);NU1605</NoWarn>
     <DefaultItemExcludes>$(DefaultItemExcludes);TownOfUs\**\*;TouMiraRolesExtension\**\*;TheOtherRolesGMIA-main\**\*;.specstory\**\*</DefaultItemExcludes>
@@ -20,14 +20,26 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TownOfUsMira" Version="1.7.9-beta1" />
-    <PackageReference Include="AllOfUs.MiraAPI" Version="0.6.0"/>
+    <PackageReference Include="AllOfUs.MiraAPI" Version="0.6.1"/>
     <PackageReference Include="Reactor" Version="2.5.1-ci.384"/>
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native"/>
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all"/>
     <PackageReference Include="BepInEx.AutoPlugin" Version="1.1.0" PrivateAssets="all"/>
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime"/>
     <PackageReference Include="PerfectComms.Api" Version="4.1.7.1" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TownOfUsAndroidDll Condition="'$(TownOfUsAndroidDll)' == ''">$(MSBuildProjectDirectory)\libs\TownOfUsMira-Android.dll</TownOfUsAndroidDll>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(DivaniPlatform)' != 'Android'">
+    <PackageReference Include="TownOfUsMira" Version="1.7.9-beta2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DivaniPlatform)' == 'Android'">
+    <PackageReference Include="TownOfUsMira" Version="1.7.9-beta2" ExcludeAssets="compile;runtime" />
+    <Reference Include="TownOfUsMira-Android" HintPath="$(TownOfUsAndroidDll)" Private="false" />
   </ItemGroup>
 
   <ItemGroup>
@@ -40,4 +52,9 @@
           Condition="'$(DivaniPlatform)' != '' and '$(DivaniPlatform)' != 'All' and '$(DivaniPlatform)' != 'Android' and '$(DivaniPlatform)' != 'Windows'">
     <Error Text="DivaniPlatform must be All, Android, or Windows." />
   </Target>
+  <Target Name="ValidateTownOfUsAndroidDll" BeforeTargets="PrepareForBuild"
+          Condition="'$(DivaniPlatform)' == 'Android' and !Exists('$(TownOfUsAndroidDll)')">
+    <Error Text="TownOfUsMira-Android.dll not found at $(TownOfUsAndroidDll). Download it from the Town of Us Mira release into libs/ or pass -p:TownOfUsAndroidDll=path." />
+  </Target>
+
 </Project>

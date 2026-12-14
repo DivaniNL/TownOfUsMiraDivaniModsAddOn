@@ -42,10 +42,53 @@ public static class BookieVisionPatch
                              GameOptionsManager.Instance.CurrentGameOptions.GetFloat(FloatOptionNames.ImpostorLightMod);
             __result = Mathf.Max(__result, fullRadius);
 
-            var size = Mathf.Max(FlashlightMinSize,
-                FlashlightSize * Mathf.Pow(FlashlightStackFalloff, reducedVision.Stacks - 1));
-            playerControl.lightSource.SetupLightingForGameplay(true, size, playerControl.TargetFlashlight.transform);
+            playerControl.lightSource.SetupLightingForGameplay(true, ConeSize(reducedVision.Stacks),
+                playerControl.TargetFlashlight.transform);
         }
+    }
+
+    internal static float ConeSize(int stacks) =>
+        Mathf.Max(FlashlightMinSize, FlashlightSize * Mathf.Pow(FlashlightStackFalloff, stacks - 1));
+
+    internal static BookieEffectModifier? ReducedVisionOf(PlayerControl player)
+    {
+        if (!player || !player.AmOwner || player.Data == null || player.Data.IsDead)
+        {
+            return null;
+        }
+
+        return player.GetModifiers<BookieEffectModifier>()
+            .FirstOrDefault(effect => effect.Effect == BookieEffect.ReducedVision);
+    }
+}
+
+// The game only aims and draws a flashlight when this returns true.
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.IsFlashlightEnabled))]
+public static class BookieFlashlightEnabledPatch
+{
+    public static void Postfix(PlayerControl __instance, ref bool __result)
+    {
+        if (BookieVisionPatch.ReducedVisionOf(__instance) != null)
+        {
+            __result = true;
+        }
+    }
+}
+
+// Outside Hide and Seek there is no flashlight size option, so set the cone width ourselves.
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.AdjustLighting))]
+public static class BookieFlashlightSizePatch
+{
+    public static void Postfix(PlayerControl __instance)
+    {
+        var effect = BookieVisionPatch.ReducedVisionOf(__instance);
+        if (effect == null || __instance.lightSource == null)
+        {
+            return;
+        }
+
+        __instance.lightSource.SetupLightingForGameplay(true, BookieVisionPatch.ConeSize(effect.Stacks),
+            __instance.TargetFlashlight.transform);
     }
 }
 
