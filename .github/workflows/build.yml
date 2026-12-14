@@ -29,7 +29,7 @@ jobs:
         run: gh release download 1.7.9-beta2 --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs
 
       - name: Restore dependencies
-        run: dotnet restore DivaniMods.csproj
+        run: dotnet restore DivaniMods.csproj -p:DivaniPlatform=${{ matrix.platform }}
 
       - name: Build DLL
         run: dotnet build DivaniMods.csproj --configuration Release --no-restore -p:DivaniPlatform=${{ matrix.platform }} -p:IntermediateOutputPath=obj/Release/net6.0/${{ matrix.platform }}/ -p:BaseOutputPath=bin/${{ matrix.platform }}/
