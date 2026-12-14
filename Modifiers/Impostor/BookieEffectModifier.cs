@@ -46,11 +46,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
     private float _hallucinationDuration;
     private float _nextHallucinationTimer;
     private float _nextAudioHallucinationTimer;
-    private AudioSource? _fakeFootstepSource;
-    private AudioClip? _fakeFootstepClip;
-    private AudioSource? _falseEmergencySource;
-    private int _fakeFootstepsRemaining;
-    private float _nextFakeFootstepTimer;
     private float _lightHeadedShakeDuration;
     private float _adhdToggleTimer;
     private bool _adhdSpeedActive;
@@ -298,7 +293,8 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
     private void UpdateAdhd()
     {
-        if (MeetingHud.Instance || ExileController.Instance)
+        if (MeetingHud.Instance || ExileController.Instance || Minigame.Instance ||
+            !Player.CanMove || Player.Data.IsDead)
         {
             _adhdSpeedActive = false;
             return;
@@ -360,7 +356,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         }
 
         UpdateHallucinatedPlayer();
-        UpdateFakeFootsteps();
 
         _nextHallucinationTimer -= Time.deltaTime;
         if (_nextHallucinationTimer <= 0f)
@@ -376,14 +371,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         _nextAudioHallucinationTimer -= Time.deltaTime;
         if (_nextAudioHallucinationTimer <= 0f)
         {
-            if (UnityEngine.Random.value < 0.75f)
-            {
-                StartFakeFootsteps();
-            }
-            else
-            {
-                PlayFalseEmergencyCall();
-            }
+            PlayRandomFakeSound();
 
             _nextAudioHallucinationTimer = UnityEngine.Random.Range(14f, 22f) / Stacks;
         }
@@ -450,80 +438,74 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         _hallucinatedPlayer.color = color;
     }
 
-    private void StartFakeFootsteps()
-    {
-        if (_fakeFootstepsRemaining > 0)
-        {
-            return;
-        }
+    private const float FakeSoundVolume = 0.5f;
 
-        _fakeFootstepClip = Player.FootSteps != null ? Player.FootSteps.clip : null;
-        if (_fakeFootstepClip != null)
+    private void PlayRandomFakeSound()
+    {
+        switch (UnityEngine.Random.Range(0, 3))
         {
-            var direction = UnityEngine.Random.insideUnitCircle.normalized;
-            var position = Player.transform.position + new Vector3(direction.x, direction.y, 0f) *
-                UnityEngine.Random.Range(2f, 4f);
-            var audioObject = new GameObject("BookieHallucinatedFootsteps");
-            audioObject.transform.position = position;
-            _fakeFootstepSource = audioObject.AddComponent<AudioSource>();
-            _fakeFootstepSource.playOnAwake = false;
-            _fakeFootstepSource.spatialBlend = 1f;
-            _fakeFootstepSource.minDistance = 0.5f;
-            _fakeFootstepSource.maxDistance = 6f;
-            _fakeFootstepSource.volume = 1f;
-            if (SoundManager.Instance != null)
+            case 0:
+                Coroutines.Start(PlayFakeFootsteps(Player));
+                break;
+            case 1:
+                PlayFakeClip(GetStinger("ReportOverlay") ?? FindClip("bodyfound"));
+                break;
+            default:
+                PlayFakeClip(GetStinger("EmergencyOverlay") ?? FindClip("emergencymeeting"));
+                break;
+        }
+    }
+
+    private static IEnumerator PlayFakeFootsteps(PlayerControl player)
+    {
+        var clips = UnityEngine.Resources.FindObjectsOfTypeAll<AudioClip>()
+            .Where(clip => clip && clip.name.Contains("footstep", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+
+        for (var i = 0; i < 5; i++)
+        {
+            if (!ShipStatus.Instance || MeetingHud.Instance || ExileController.Instance)
             {
-                _fakeFootstepSource.outputAudioMixerGroup = SoundManager.Instance.SfxChannel;
+                yield break;
             }
-        }
 
-        _fakeFootstepsRemaining = 3;
-        _nextFakeFootstepTimer = 0f;
-    }
-
-    private void UpdateFakeFootsteps()
-    {
-        if (_fakeFootstepsRemaining <= 0)
-        {
-            return;
-        }
-
-        _nextFakeFootstepTimer -= Time.deltaTime;
-        if (_nextFakeFootstepTimer > 0f)
-        {
-            return;
-        }
-
-        if (_fakeFootstepSource != null && _fakeFootstepClip != null)
-        {
-            _fakeFootstepSource.PlayOneShot(_fakeFootstepClip, 0.45f);
-        }
-        else
-        {
-            Player.PlayStepSound();
-        }
-
-        _fakeFootstepsRemaining--;
-        _nextFakeFootstepTimer = 0.45f;
-        if (_fakeFootstepsRemaining == 0 && _fakeFootstepSource != null)
-        {
-            UnityEngine.Object.Destroy(_fakeFootstepSource.gameObject, _fakeFootstepClip!.length);
-            _fakeFootstepSource = null;
-            _fakeFootstepClip = null;
+            var clip = clips.Count > 0
+                ? clips[UnityEngine.Random.Range(0, clips.Count)]
+                : player && player.FootSteps ? player.FootSteps.clip : null;
+            PlayFakeClip(clip);
+            yield return new WaitForSeconds(0.38f);
         }
     }
 
-    private void PlayFalseEmergencyCall()
+    // Read by name so a missing overlay just means no sound from it.
+    private static AudioClip? GetStinger(string overlayName)
     {
-        var stinger = ShipStatus.Instance != null ? ShipStatus.Instance.EmergencyOverlay?.Stinger : null;
+        if (!ShipStatus.Instance)
+        {
+            return null;
+        }
+
+        var overlay = typeof(ShipStatus).GetProperty(overlayName)?.GetValue(ShipStatus.Instance);
+        return overlay?.GetType().GetProperty("Stinger")?.GetValue(overlay) as AudioClip;
+    }
+
+    private static AudioClip? FindClip(string namePart)
+    {
+        return UnityEngine.Resources.FindObjectsOfTypeAll<AudioClip>()
+            .FirstOrDefault(clip => clip && clip.name.Contains(namePart, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static void PlayFakeClip(AudioClip? clip)
+    {
         var soundManager = SoundManager.Instance;
-        if (stinger == null || soundManager == null)
+        if (!clip || soundManager == null)
         {
+            DivaniModsPlugin.Instance?.Log.LogWarning("[Bookie] No clip available for a fake sound.");
             return;
         }
 
-        _falseEmergencySource = soundManager.PlaySoundImmediate(
-            stinger, false, 0.35f, 1f, soundManager.SfxChannel);
+        // Played without 3D falloff so it is always audible.
+        soundManager.PlaySoundImmediate(clip, false, FakeSoundVolume, 1f, soundManager.SfxChannel);
     }
 
     private void ClearHallucinations()
@@ -532,21 +514,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         {
             UnityEngine.Object.Destroy(_hallucinatedPlayer.gameObject);
             _hallucinatedPlayer = null;
-        }
-
-        if (_fakeFootstepSource != null)
-        {
-            UnityEngine.Object.Destroy(_fakeFootstepSource.gameObject);
-            _fakeFootstepSource = null;
-        }
-
-        _fakeFootstepsRemaining = 0;
-        _fakeFootstepClip = null;
-        _nextFakeFootstepTimer = 0f;
-        if (_falseEmergencySource != null)
-        {
-            _falseEmergencySource.Stop();
-            _falseEmergencySource = null;
         }
     }
 
