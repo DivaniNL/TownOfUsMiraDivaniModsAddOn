@@ -65,3 +65,37 @@ public partial class DivaniModsPlugin : BasePlugin, IMiraPlugin
         PerfectCommsVoiceIntegration.Register();
     }
 }
+
+[HarmonyPatch(typeof(MiraAPI.Patches.Options.MenuState), "UpdateUi")]
+public static class DivaniRolesModifiersLayoutPatch
+{
+    public static void Postfix(MiraAPI.Patches.Options.MenuState __instance)
+    {
+        if (__instance.CurrentModIdx == 0 || __instance.CurrentMod.MiraPlugin is not DivaniModsPlugin)
+        {
+            return;
+        }
+
+        var menu = __instance.GetComponent<GameSettingMenu>();
+        var parent = menu.RoleSettingsButton.transform.parent;
+        var largeRoles = menu.RoleSettingsButton.gameObject;
+        var largeModifiers = parent.Find("ModifiersButton");
+        var smallRoles = parent.Find("SmallRolesButton");
+        var smallModifiers = parent.Find("SmallModifiersButton");
+        if (!largeRoles.activeSelf || !largeModifiers || !largeModifiers.gameObject.activeSelf ||
+            !smallRoles || !smallModifiers)
+        {
+            return;
+        }
+
+        // Same positions MiraAPI uses for its own half-width buttons.
+        var row = largeRoles.transform.localPosition;
+        smallRoles.localPosition = new UnityEngine.Vector3(-3.65f, row.y, row.z);
+        smallModifiers.localPosition = new UnityEngine.Vector3(-2.27f, row.y, row.z);
+
+        largeRoles.SetActive(false);
+        largeModifiers.gameObject.SetActive(false);
+        smallRoles.gameObject.SetActive(true);
+        smallModifiers.gameObject.SetActive(true);
+    }
+}

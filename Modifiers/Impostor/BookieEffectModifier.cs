@@ -48,6 +48,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
     private float _nextAudioHallucinationTimer;
     private float _lightHeadedShakeDuration;
     private float _adhdToggleTimer;
+    private float _adhdActionTimer;
     private bool _adhdSpeedActive;
     private float _nextPingTimer;
     private readonly List<ActivePing> _activePings = [];
@@ -81,7 +82,9 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
         }
         else if (Effect == BookieEffect.ADHD)
         {
+            _adhdSpeedActive = false;
             _adhdToggleTimer = UnityEngine.Random.Range(0.6f, 2f);
+            _adhdActionTimer = UnityEngine.Random.Range(2f, 4f);
         }
         else if (Effect == BookieEffect.Ping)
         {
@@ -256,6 +259,13 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
     public override void OnDeactivate()
     {
+        if (Effect == BookieEffect.ADHD)
+        {
+            _adhdSpeedActive = false;
+            _adhdToggleTimer = 0f;
+            _adhdActionTimer = 0f;
+        }
+
         ClearHallucinations();
         ClearPings();
         RestoreNameLabels();
@@ -294,7 +304,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
     private void UpdateAdhd()
     {
         if (MeetingHud.Instance || ExileController.Instance || Minigame.Instance ||
-            !Player.CanMove || Player.Data.IsDead)
+            !Player.CanMove || Player.Data == null || Player.Data.IsDead)
         {
             _adhdSpeedActive = false;
             return;
@@ -309,17 +319,39 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 : UnityEngine.Random.Range(1.5f, 4f) / Stacks;
         }
 
-        foreach (var button in CustomButtonManager.Buttons)
+        _adhdActionTimer -= Time.deltaTime;
+        if (_adhdActionTimer <= 0f)
         {
-            if (UnityEngine.Random.Range(0, 100) >= Stacks ||
-                button is BookieRollButton ||
-                button.Button == null || !button.Button.isActiveAndEnabled ||
-                button.EffectActive || !button.CanClick())
+            TryTriggerRandomAdhdAbility();
+            _adhdActionTimer = UnityEngine.Random.Range(2f, 4.5f) / Stacks;
+        }
+    }
+
+    private void TryTriggerRandomAdhdAbility()
+    {
+        if (UnityEngine.Random.Range(0, 2) == 0)
+        {
+            CustomActionButton? selected = null;
+            foreach (var button in CustomButtonManager.Buttons)
             {
-                continue;
+                if (button is BookieRollButton ||
+                    button.Button == null || !button.Button.isActiveAndEnabled ||
+                    button.EffectActive || !button.CanClick())
+                {
+                    continue;
+                }
+
+                if (selected == null || UnityEngine.Random.Range(0, 2) == 0)
+                {
+                    selected = button;
+                }
             }
 
-            button.ClickHandler();
+            if (selected != null)
+            {
+                selected.ClickHandler();
+            }
+            return;
         }
 
         var hud = HudManager.Instance;
@@ -328,24 +360,31 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
             return;
         }
 
-        TryTriggerVanillaButton(hud.KillButton);
-        TryTriggerVanillaButton(hud.AbilityButton);
-        TryTriggerVanillaButton(hud.SecondaryAbilityButton);
-        TryTriggerVanillaButton(hud.ImpostorVentButton);
-        TryTriggerVanillaButton(hud.UseButton);
-        TryTriggerVanillaButton(hud.PetButton);
-    }
+        ActionButton?[] buttons =
+        [
+            hud.KillButton,
+            hud.AbilityButton,
+            hud.SecondaryAbilityButton,
+            hud.ImpostorVentButton,
+            hud.UseButton,
+            hud.PetButton,
+        ];
 
-    private void TryTriggerVanillaButton(ActionButton? button)
-    {
-        if (button == null || UnityEngine.Random.Range(0, 100) >= Stacks ||
-            !button.isActiveAndEnabled || !button.gameObject.activeInHierarchy ||
-            button.IsOnCooldown || !button.CanInteract())
+        ActionButton? selectedVanilla = null;
+        foreach (var button in buttons)
         {
-            return;
+            if (button != null && button.isActiveAndEnabled &&
+                button.gameObject.activeInHierarchy &&
+                !button.IsOnCooldown && button.CanInteract())
+            {
+                if (selectedVanilla == null || UnityEngine.Random.Range(0, 2) == 0)
+                {
+                    selectedVanilla = button;
+                }
+            }
         }
 
-        button.DoClick();
+        selectedVanilla?.DoClick();
     }
 
     private void UpdateHallucinations()
@@ -448,20 +487,16 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 Coroutines.Start(PlayFakeFootsteps(Player));
                 break;
             case 1:
-                PlayFakeClip(GetStinger("ReportOverlay") ?? FindClip("bodyfound"));
+                PlayFakeClip(GetStinger("ReportOverlay"));
                 break;
             default:
-                PlayFakeClip(GetStinger("EmergencyOverlay") ?? FindClip("emergencymeeting"));
+                PlayFakeClip(GetStinger("EmergencyOverlay"));
                 break;
         }
     }
 
     private static IEnumerator PlayFakeFootsteps(PlayerControl player)
     {
-        var clips = UnityEngine.Resources.FindObjectsOfTypeAll<AudioClip>()
-            .Where(clip => clip && clip.name.Contains("footstep", StringComparison.OrdinalIgnoreCase))
-            .ToList();
-
         for (var i = 0; i < 5; i++)
         {
             if (!ShipStatus.Instance || MeetingHud.Instance || ExileController.Instance)
@@ -469,9 +504,7 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
                 yield break;
             }
 
-            var clip = clips.Count > 0
-                ? clips[UnityEngine.Random.Range(0, clips.Count)]
-                : player && player.FootSteps ? player.FootSteps.clip : null;
+            var clip = player && player.FootSteps ? player.FootSteps.clip as AudioClip : null;
             PlayFakeClip(clip);
             yield return new WaitForSeconds(0.38f);
         }
@@ -487,12 +520,6 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
         var overlay = typeof(ShipStatus).GetProperty(overlayName)?.GetValue(ShipStatus.Instance);
         return overlay?.GetType().GetProperty("Stinger")?.GetValue(overlay) as AudioClip;
-    }
-
-    private static AudioClip? FindClip(string namePart)
-    {
-        return UnityEngine.Resources.FindObjectsOfTypeAll<AudioClip>()
-            .FirstOrDefault(clip => clip && clip.name.Contains(namePart, StringComparison.OrdinalIgnoreCase));
     }
 
     private static void PlayFakeClip(AudioClip? clip)
