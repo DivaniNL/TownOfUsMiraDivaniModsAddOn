@@ -950,6 +950,8 @@
     <string name="DivaniMods.Modifier.Blindspot">Blindspot</string>
     <string name="DivaniMods.Modifier.Blindspot.IntroInfo">You watch camera's without lights.</string>
     <string name="DivaniMods.Modifier.Blindspot.Description">Camera lights don't activate when you use cameras.</string>
+    <string name="DivaniMods.Options.Modifier.Blindspot.Amount">Blindspot Amount</string>
+    <string name="DivaniMods.Options.Modifier.Blindspot.Chance">Blindspot Chance</string>
 <!-- Bloody -->
     <string name="DivaniMods.Modifier.Bloody">Bloody</string>
     <string name="DivaniMods.Modifier.Bloody.IntroInfo">Your killer leaves red footprints upon death.</string>
@@ -1189,4 +1191,37 @@
     <string name="DivaniMods.Role.Bookie.Notification.Effect.Ping">You will be pinged of locations of crewmates for &lt;rounds&gt; round(s).</string>
     <string name="DivaniMods.Role.Bookie.Notification.Effect.Scammed">You got scammed! You received no modifiers.</string>
     <string name="DivaniMods.Role.Bookie.SafetyNet.Reroll">Safety Net! Rerolling to a positive effect...</string>
+<!-- Missing gameplay strings -->
+    <string name="DiedByStringBasic">Killed by &lt;player&gt;</string>
+    <string name="DiedToHeartbreak">Heartbroken</string>
+    <string name="DiedToWinning">Winning</string>
+    <string name="DivaniMods.Options.Clockstopper.TriggerMode">Trigger Mode</string>
+    <string name="DivaniMods.Options.Clockstopper.TasksPerTrigger">Tasks Per Trigger</string>
+    <string name="DivaniMods.Options.Deathnote.NoteDuration">Note Duration</string>
+    <string name="DivaniMods.Options.Deathnote.MaxNotes">Max Notes</string>
+    <string name="DivaniMods.Options.Deathnote.NotesRevealedOnDeath">Reveal Notes On Death</string>
+    <string name="DivaniMods.Options.Deathnote.SuicideTriggersNotes">Suicide Triggers Notes</string>
+    <string name="DivaniMods.Options.Mentor.NotifyTargetOfRoleOnAttempt">Notify Target Of Attempted Role</string>
+    <string name="DivaniMods.Role.Bookie.MedDescription">Start with [uses] ability uses. Gain an extra use every [kills] kills.</string>
+    <string name="DivaniMods.Role.Deathnote.Notification.Noted">Noted</string>
+    <string name="DivaniMods.Role.Deathnote.Notification.NotesTriggered">Your notes have been triggered!</string>
+    <string name="DivaniMods.Role.Recruit.Notification.NoRolesAvailable">No roles are available to choose.</string>
+    <string name="DivaniMods.Role.Recruiter.Notification.NoRolesAvailable">No roles are available to recruit.</string>
+    <string name="NeutralBenignTaskHeader">Neutral Benign</string>
+    <string name="NeutralEvilTaskHeader">Neutral Evil</string>
+    <string name="NeutralKillingTaskHeader">Neutral Killing</string>
+    <string name="NeutralOutlierTaskHeader">Neutral Outlier</string>
+    <string name="StatsTaskCount">&lt;count&gt; tasks</string>
+    <string name="TouRolePlumberVentListTabText">Vent List</string>
+    <string name="TouRolePlumberVentLabelTabText">Vent in &lt;roomName&gt;</string>
+    <string name="TouRolePlumberVentRoundsTabText">&lt;roundsRemaining&gt; rounds remaining</string>
+    <string name="TouRolePlumberUnbuiltBarricadeTabText">Barricade not built</string>
+    <string name="TownOfUsMira.Role.BarkeeperRoleblock">Roleblock</string>
+    <string name="TownOfUsMira.Role.BlackmailerBlackmail">Blackmail</string>
+    <string name="TownOfUsMira.Role.HypnotistHypnotize">Hypnotize</string>
+    <string name="TownOfUsMira.Role.JanitorClean">Clean</string>
+    <string name="TownOfUsMira.Role.JanitorCleaning">Cleaning</string>
+    <string name="TownOfUsMira.Role.UndertakerDrag">Drag</string>
+    <string name="TownOfUsMira.Role.UndertakerDrop">Drop</string>
+    <string name="TownOfUsMira.Role.VeteranAlert">Alert</string>
 </resources>
