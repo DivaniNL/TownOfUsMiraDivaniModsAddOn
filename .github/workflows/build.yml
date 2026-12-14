@@ -22,6 +22,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
+      - name: Download TownOfUsMira-Android
+        if: matrix.platform == 'Android'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release download 1.7.9-beta2 --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs
+
       - name: Restore dependencies
         run: dotnet restore DivaniMods.csproj
 

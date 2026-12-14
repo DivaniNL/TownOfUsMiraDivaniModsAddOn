@@ -192,7 +192,7 @@ public static class RecruiterPatch
     {
         try
         {
-            var asm = Assembly.Load("TownOfUsMira");
+            var asm = typeof(TownOfUsPlugin).Assembly;
             var t = asm.GetType("TownOfUs.Modifiers.Game.Impostor.ImpostorAssassinModifier");
             return t == null ? 0u : ModifierManager.GetModifierTypeId(t) ?? 0u;
         }

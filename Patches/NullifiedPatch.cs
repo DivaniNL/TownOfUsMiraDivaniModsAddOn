@@ -47,12 +47,7 @@ public static class NullifiedPatch
     {
         try
         {
-            var touAssembly = Assembly.Load("TownOfUsMira");
-            if (touAssembly == null)
-            {
-                DivaniModsPlugin.Instance.Log.LogWarning("Nullified: TownOfUsMira assembly not found");
-                return;
-            }
+            var touAssembly = typeof(TownOfUsPlugin).Assembly;
 
             var debuffPrefix = typeof(NullifiedPatch).GetMethod(
                 nameof(SkipDebuffIfNullified), BindingFlags.Public | BindingFlags.Static);

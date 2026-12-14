@@ -140,12 +140,7 @@ public static class FragileTownOfUsButtonPatch
 
         try
         {
-            var assembly = Assembly.Load("TownOfUsMira");
-            if (assembly == null)
-            {
-                DivaniModsPlugin.Instance.Log.LogWarning("Fragile: TownOfUsMira assembly not found; only Mira buttons will trigger Fragile.");
-                return;
-            }
+            var assembly = typeof(TownOfUsPlugin).Assembly;
 
             Type? touButton = null;
             Type? touTargetButtonGeneric = null;
