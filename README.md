@@ -4,12 +4,8 @@
 
 <div align="center">
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki"><img src="./Resources/Banners/DivaniModsLogoNew.png" alt="Divani Mods"/></a>
-  <p>Divani Mods</p>
 </div>
 <br/>
-
-An [Among Us](https://store.steampowered.com/app/945360/Among_Us/) mod that adds
-new roles and modifiers on top of [Town Of Us &ndash; Mira](https://github.com/AU-Avengers/TOU-Mira).
 
 Join the Discord:
 [Link](https://discord.gg/dqzQrcxqdx)
