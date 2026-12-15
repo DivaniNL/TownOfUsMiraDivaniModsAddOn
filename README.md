@@ -28,7 +28,6 @@ Join the Discord:
   <img src="./Resources/Headers/CrewProtective.png" alt="Crewmate Protective"/>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#domesmith"><img width="10%" src="./Resources/Icons/Domesmith.png" alt="Domesmith"/></a>
   <img src="./Resources/Headers/CrewSupport.png" alt="Crewmate Support"/>
-  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#locator"><img width="10%" src="./Resources/Icons/Locator.png" alt="Locator"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#Mole"><img width="10%" src="./Resources/Icons/Mole.png" alt="Mole"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#portalmaker"><img width="10%" src="./Resources/Icons/PortalMaker.png" alt="Portalmaker"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#telecom"><img width="10%" src="./Resources/Icons/Telecom.png" alt="Telecom"/></a>
@@ -40,14 +39,11 @@ Join the Discord:
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#deathnote"><img width="10%" src="./Resources/Icons/Deathnote.png" alt="Deathnote"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#mosquito"><img width="10%" src="./Resources/Icons/Mosquito.png" alt="Mosquito"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#ritualist"><img width="10%" src="./Resources/Icons/Ritualist.png" alt="Ritualist"/></a>
-  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#silencer"><img width="10%" src="./Resources/Icons/Silencer.png" alt="Silencer"/></a>
   <img src="./Resources/Headers/ImpPower.png" alt="Impostor Power"/>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#disruptor"><img width="10%" src="./Resources/Icons/Disruptor.png" alt="Disruptor"/></a>
-  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#obfuscator"><img width="10%" src="./Resources/Icons/Obfuscator.png" alt="Obfuscator"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#recruiter"><img width="10%" src="./Resources/Icons/Recruiter.png" alt="Recruiter"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#summoner"><img width="10%" src="./Resources/Icons/Summoner.png" alt="Summoner"/></a>
   <img src="./Resources/Headers/ImpSupport.png" alt="Impostor Support"/>
-  <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#councillor"><img width="10%" src="./Resources/Icons/Councillor.png" alt="Councillor"/></a>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#deadlock"><img width="10%" src="./Resources/Icons/Deadlock.png" alt="Deadlock"/></a>
   <img src="./Resources/Headers/NeutBenign.png" alt="Neutral Benign"/>
   <a href="https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/wiki/Home#cupid"><img width="10%" src="./Resources/Icons/Cupid.png" alt="Cupid"/></a>
@@ -106,11 +102,11 @@ Full role and modifier write-ups live on the **[project wiki](https://github.com
 
 | Game Version      | Mod Version | Town Of Us: Mira | Download link |
 | ----------------- | ----------- | ---------------- | ------------- |
-| 19                | 1.5.1       | 1.7.9-beta2      | [v1.5.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.1) |
-| 19                | 1.5.0       | 1.7.9-beta1      | [v1.5.0](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.0) |
-| 19                | 1.4.2       | 1.7.9-beta1      | [v1.4.2](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.2) |
-| 19                | 1.4.1       | 1.7.9-beta1      | [v1.4.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.1) |
-| 19                | 1.4.0       | 1.7.9-beta1      | [v1.4.0](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.0) |
+| 19.0 / 19.1                | 1.5.1       | 1.7.9-beta2      | [v1.5.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.1) |
+| 19.0 / 19.1                | 1.5.0       | 1.7.9-beta1      | [v1.5.0](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.0) |
+| 19.0 / 19.1                | 1.4.2       | 1.7.9-beta1      | [v1.4.2](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.2) |
+| 19.0 / 19.1                | 1.4.1       | 1.7.9-beta1      | [v1.4.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.1) |
+| 19.0                | 1.4.0       | 1.7.9-beta1      | [v1.4.0](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.0) |
 | 18.0              | 1.3.9       | 1.7.3            | [v1.3.9](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.3.9) |
 | 18.0              | 1.3.8       | 1.7.2            | [v1.3.8](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.3.8) |
 | 17.4              | 1.3.7       | 1.7.1            | [v1.3.7](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.3.7) |
