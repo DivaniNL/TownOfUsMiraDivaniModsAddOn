@@ -38,7 +38,7 @@ public static class MeetingHudTimerPatch
                 break;
             case RitualistRole rit:
 
-                if (OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == (int)RitualistRitualDeathType.InMeeting)
+                if (OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.InMeeting)
                 {
                     newText =
                     $"\n{rit.StrikesLeft} / {(int)OptionGroupSingleton<RitualistOptions>.Instance.MaxEliminations.Value} {MiraLocaleManager.Get("DivaniMods.Role.Ritualist.Notification.EliminationsRemaining")}";

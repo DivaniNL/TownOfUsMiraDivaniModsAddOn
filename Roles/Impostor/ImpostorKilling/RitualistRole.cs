@@ -276,7 +276,7 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IDivani
     {
         victim.AddModifier<RitualistRitualizedModifier>(victimRoleId);
 
-        if ((RitualistRitualDeathType)OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.DuringRound)
+        if (OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.DuringRound)
                 {
                     var notif1 = Helpers.CreateAndShowNotification(
                     $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Ritualist.Notification.Elimination")
