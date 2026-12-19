@@ -21,7 +21,7 @@ public class RitualistOptions : AbstractOptionGroup<RitualistRole>
     public ModdedNumberOption MaxEliminations { get; } = new(
         "DivaniMods.Options.Ritualist.MaxEliminations", 3f, 1f, 15f, 1f, MiraNumberSuffixes.None)
     {
-        Visible = () => OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == (int)RitualistRitualDeathType.InMeeting
+        Visible = () => OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == RitualistRitualDeathType.InMeeting
     };
 
     public ModdedNumberOption RitualCooldown { get; } =
@@ -30,10 +30,10 @@ public class RitualistOptions : AbstractOptionGroup<RitualistRole>
     public ModdedNumberOption CooldownIncrease { get; } =
         new("DivaniMods.Options.Ritualist.CooldownIncrease", 15f, 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds);
 
-    public ModdedEnumOption DeathType { get; } = new(
-        "DivaniMods.Options.Ritualist.RitualDeathType", (int)RitualistRitualDeathType.DuringRound,
-        typeof(RitualistRitualDeathType),
-        ["DivaniMods.Options.Ritualist.RitualDeathTypeEnumInMeeting", "DivaniMods.Options.Ritualist.RitualDeathTypeEnumInRound"]);
+    public ModdedEnumOption<RitualistRitualDeathType> DeathType { get; } = new(
+        "DivaniMods.Options.Ritualist.RitualDeathType", RitualistRitualDeathType.DuringRound,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Ritualist.RitualDeathTypeEnumInMeeting", "DivaniMods.Options.Ritualist.RitualDeathTypeEnumInRound"]);
 
     public ModdedToggleOption EliminateCI { get; } =
         new("DivaniMods.Options.Ritualist.CanRitCI", true);
