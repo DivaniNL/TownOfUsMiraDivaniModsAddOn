@@ -21,6 +21,7 @@ public static class PlagueDoctorPatch
 {
     private static readonly StringBuilder StatusBuilder = new(512);
     private static float _lastWarningCheck;
+    private static float _lastImmunityTick;
 
     [RegisterEvent]
     public static void OnMeetingStart(StartMeetingEvent evt)
@@ -32,6 +33,7 @@ public static class PlagueDoctorPatch
     public static void OnRoundStart(RoundStartEvent evt)
     {
         TryClearStalePlagueDoctorStateIfNeeded();
+        _lastImmunityTick = Time.time;
         PlagueDoctorRole.OnRoundStart(evt.TriggeredByIntro);
     }
 
@@ -111,12 +113,16 @@ public static class PlagueDoctorPatch
 
         PlagueDoctorRole.FreezeInfectionStates();
 
+        var now = Time.time;
+        var elapsed = Mathf.Max(0f, now - _lastImmunityTick);
+        _lastImmunityTick = now;
+
         bool gameplayActive = !MeetingHud.Instance
                               && !ExileController.Instance
                               && !PlagueDoctorRole.MeetingFlag;
         if (gameplayActive)
         {
-            PlagueDoctorRole.TickImmunityTimer(Time.deltaTime);
+            PlagueDoctorRole.TickImmunityTimer(elapsed);
         }
 
         bool localIsFullyDead = GameHistory.IsFullyDead(localPlayer);
