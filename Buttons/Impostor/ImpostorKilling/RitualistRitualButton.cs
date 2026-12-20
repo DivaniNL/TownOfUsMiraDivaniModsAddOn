@@ -83,6 +83,8 @@ public sealed class RitualistRitualButton : TownOfUsRoleButton<RitualistRole>
 
                             victim = plr;
                             victimRole = role;
+
+                            Role.RitualVictims.Add(plr, role);
                         }
                         else
                         {

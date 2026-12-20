@@ -576,9 +576,9 @@
         <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Choose a player and guess their role. Correct guesses mark them for elimination; incorrect guesses increase your cooldown.</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate">Eliminate</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate.Description">Eliminate players whose roles you correctly guessed.</string>
-        <string name="DivaniMods.Role.Ritualist.Notification.Elimination">[player] was eliminated by the Ritualist.</string>
+        <string name="DivaniMods.Role.Ritualist.Notification.Elimination">[player] was eliminated.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.RitualSuccess">You correctly guessed [player]'s role!</string>
-        <string name="DivaniMods.Role.Ritualist.Notification.RitualFail">You incorrectly guessed [player]'s role. They are a [role].</string>
+        <string name="DivaniMods.Role.Ritualist.Notification.RitualFail">You incorrectly guessed [player]'s role. They are not a(n) [role].</string>
         <string name="DivaniMods.Role.Ritualist.Notification.BloodSlows">Your blood runs cold... Your next ritual will take longer.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.EliminationsRemaining">eliminations remaining</string>
         <!-- Ritualist Options -->

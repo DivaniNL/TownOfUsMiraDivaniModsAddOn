@@ -28,6 +28,8 @@ using DivaniMods.Buttons.Impostor.ImpostorKilling;
 using DivaniMods.Interfaces;
 using DivaniMods.Modifiers.Impostor;
 using DivaniMods.Options.Roles.Impostor.ImpostorKilling;
+using System.Text;
+using Reactor.Utilities.Extensions;
 
 namespace DivaniMods.Roles.Impostor.ImpostorKilling;
 
@@ -79,6 +81,10 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IDivani
     public override void OnMeetingStart()
     {
         RoleBehaviourStubs.OnMeetingStart(this);
+        if (RitualVictims.Any())
+        {
+            GenerateReport();
+        }
     }
 
     /*[MethodRpc((uint)DivaniRpcCalls.RitualistEliminate)]
@@ -107,19 +113,45 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IDivani
     public static void RpcRitualistRitualize(PlayerControl ritualist, PlayerControl victim, ushort victimRoleId)
     {
         victim.AddModifier<RitualistRitualizedModifier>(victimRoleId);
-                    var notif1 = Helpers.CreateAndShowNotification(
-                    $"<b>{MiraLocaleManager.Get("DivaniMods.Role.Ritualist.Notification.Elimination")
-                    .Replace("<player>", victim.Data.PlayerName)}</b>",
-                    Color.white, new Vector3(0f, 1f, -20f), spr: DivaniAssets.RitualistIcon.LoadAsset());
 
-                    if (!PlayerControl.LocalPlayer.IsHost())
-                    {
-                        return;
-                    }
+        if (!PlayerControl.LocalPlayer.IsHost())
+        {
+            return;
+        }
 
+        ritualist.RpcSpecialMurder(victim, MeetingCheck.Ignore, true, true, resetKillTimer: false, teleportMurderer: false, causeOfDeath: "RitualistRitualized");
+    }
 
+    private void GenerateReport()
+    {
+        var reportBuilder = new StringBuilder();
 
-                    ritualist.RpcSpecialMurder(victim, MeetingCheck.OutsideMeeting, true, true, resetKillTimer: false, teleportMurderer: false, causeOfDeath: "RitualistRitualized");
+        if (!Player)
+        {
+            return;
+        }
+
+        if (!RitualVictims.Any())
+        {
+            return;
+        }
+
+        foreach (var (player, role) in RitualVictims)
+        {
+            reportBuilder.AppendLine(
+                MiraLocaleManager.Get("The Ritualist struck down <player>, the <role>")
+                .Replace("<player>", player.Data.PlayerName)
+                .Replace("<role>", role.GetRoleName()));
+        }
+
+        var report = reportBuilder.ToString();
+
+        if (HudManager.Instance && report.Length > 0)
+        {
+            var title =
+                $"<color=#{TownOfUsColors.ImpSoft.ToHtmlStringRGBA()}>Ritualist Warning</color>";
+            MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, title, report, false, true);
+        }
     }
 
 
