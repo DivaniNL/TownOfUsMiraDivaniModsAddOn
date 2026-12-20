@@ -72,7 +72,10 @@ public sealed class WorkhorseRole(IntPtr cppPtr)
 
         if (_evilArrows is { Count: > 0 } && Player.AmOwner)
         {
-            _evilArrows.ToList().ForEach(arrow => arrow.Value.target = arrow.Value.transform.parent.position);
+            foreach (var arrow in _evilArrows)
+            {
+                arrow.Value.target = arrow.Value.transform.parent.position;
+            }
         }
     }
 

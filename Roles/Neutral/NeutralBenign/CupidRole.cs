@@ -40,7 +40,8 @@ public sealed class CupidRole(IntPtr cppPtr)
     public PlayerControl? LoverOne { get; set; }
     public PlayerControl? LoverTwo { get; set; }
 
-    private string _lastKnownCoupleKey = string.Empty;
+    private readonly List<PlayerControl> _fixedCouple = new(2);
+    private (byte First, byte Second, int Count) _lastKnownCoupleKey;
 
     public string LocaleKey => "Cupid";
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Cupid", "Cupid");
@@ -100,7 +101,7 @@ public sealed class CupidRole(IntPtr cppPtr)
         Finalized = false;
         LoverOne = null;
         LoverTwo = null;
-        _lastKnownCoupleKey = string.Empty;
+        _lastKnownCoupleKey = default;
     }
 
     public override void Deinitialize(PlayerControl targetPlayer)
@@ -135,22 +136,23 @@ public sealed class CupidRole(IntPtr cppPtr)
             return;
         }
 
-        var couple = GetCurrentCouple();
-        ManageLoverReveals(couple);
+        _fixedCouple.Clear();
+        FillCurrentCouple(_fixedCouple);
+        ManageLoverReveals(_fixedCouple);
 
-        var key = CoupleKey(couple);
-        if (key == _lastKnownCoupleKey || couple.Count != 2)
+        var key = CoupleKey(_fixedCouple);
+        if (key == _lastKnownCoupleKey || _fixedCouple.Count != 2)
         {
             return;
         }
 
-        LoverOne = couple[0];
-        LoverTwo = couple[1];
+        LoverOne = _fixedCouple[0];
+        LoverTwo = _fixedCouple[1];
         _lastKnownCoupleKey = key;
 
         var message = MiraLocaleManager.Get("DivaniMods.Role.Cupid.Notification.NowInLove")
-            .Replace("<player1>", couple[0].Data.PlayerName)
-            .Replace("<player2>", couple[1].Data.PlayerName);
+            .Replace("<player1>", _fixedCouple[0].Data.PlayerName)
+            .Replace("<player2>", _fixedCouple[1].Data.PlayerName);
 
         var notif = Helpers.CreateAndShowNotification(
             $"<b>{DivaniColors.Cupid.ToTextColor()}{message}</color></b>",
@@ -160,6 +162,14 @@ public sealed class CupidRole(IntPtr cppPtr)
 
     [HideFromIl2Cpp] public List<PlayerControl> GetCurrentCouple()
     {
+        var couple = new List<PlayerControl>(2);
+        FillCurrentCouple(couple);
+        return couple;
+    }
+
+    private void FillCurrentCouple(List<PlayerControl> couple)
+    {
+        couple.Clear();
         PlayerControl? anchor = null;
         if (LoverOne != null && LoverOne.HasModifier<LoverModifier>())
         {
@@ -172,24 +182,51 @@ public sealed class CupidRole(IntPtr cppPtr)
 
         if (anchor == null)
         {
-            var fallback = new List<PlayerControl>();
-            if (LoverOne != null) fallback.Add(LoverOne);
-            if (LoverTwo != null) fallback.Add(LoverTwo);
-            return fallback;
+            if (LoverOne != null) couple.Add(LoverOne);
+            if (LoverTwo != null) couple.Add(LoverTwo);
+            return;
         }
 
         var other = anchor.GetModifier<LoverModifier>()?.OtherLover;
-        var couple = new List<PlayerControl> { anchor };
+        couple.Add(anchor);
         if (other != null)
         {
             couple.Add(other);
         }
-        return couple;
     }
 
-    private static string CoupleKey(List<PlayerControl> couple)
+    private static (byte First, byte Second, int Count) CoupleKey(IReadOnlyList<PlayerControl> couple)
     {
-        return string.Join(",", couple.Where(x => x != null).Select(x => x.PlayerId).OrderBy(x => x));
+        byte first = 0;
+        byte second = 0;
+        var count = 0;
+
+        for (var i = 0; i < couple.Count; i++)
+        {
+            var player = couple[i];
+            if (player == null)
+            {
+                continue;
+            }
+
+            if (count == 0)
+            {
+                first = player.PlayerId;
+            }
+            else if (count == 1)
+            {
+                second = player.PlayerId;
+            }
+
+            count++;
+        }
+
+        if (count > 1 && first > second)
+        {
+            (first, second) = (second, first);
+        }
+
+        return (first, second, count);
     }
 
     [HideFromIl2Cpp]
@@ -203,10 +240,26 @@ public sealed class CupidRole(IntPtr cppPtr)
             }
         }
 
-        foreach (var plr in PlayerControl.AllPlayerControls.ToArray())
+        var players = PlayerControl.AllPlayerControls;
+        for (var i = 0; i < players.Count; i++)
         {
-            if (plr != null && plr.HasModifier<CupidLoverRevealModifier>() &&
-                !couple.Any(c => c != null && c.PlayerId == plr.PlayerId))
+            var plr = players[i];
+            if (plr == null || !plr.HasModifier<CupidLoverRevealModifier>())
+            {
+                continue;
+            }
+
+            var isCurrentLover = false;
+            for (var j = 0; j < couple.Count; j++)
+            {
+                if (couple[j] != null && couple[j].PlayerId == plr.PlayerId)
+                {
+                    isCurrentLover = true;
+                    break;
+                }
+            }
+
+            if (!isCurrentLover)
             {
                 plr.RemoveModifier<CupidLoverRevealModifier>();
             }

@@ -640,8 +640,15 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
             return;
         }
 
-        foreach (var player in GetOtherPlayers())
+        var allPlayers = PlayerControl.AllPlayerControls;
+        for (var i = 0; i < allPlayers.Count; i++)
         {
+            var player = allPlayers[i];
+            if (player == null || !IsOtherPlayer(player))
+            {
+                continue;
+            }
+
             if (player.GetAppearanceType() != TownOfUsAppearances.Default || !player.IsVisibleToOthers())
             {
                 _cosmeticsApplied.Remove(player.PlayerId);
@@ -690,10 +697,28 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
     private List<PlayerControl> GetOtherPlayers()
     {
-        return PlayerControl.AllPlayerControls.ToArray()
-            .Where(player => player && player.PlayerId != Player.PlayerId && player.Data != null &&
-                             !player.Data.Disconnected)
-            .ToList();
+        var allPlayers = PlayerControl.AllPlayerControls;
+        var players = new List<PlayerControl>(allPlayers.Count);
+        for (var i = 0; i < allPlayers.Count; i++)
+        {
+            var player = allPlayers[i];
+            if (IsOtherPlayer(player))
+            {
+                players.Add(player);
+            }
+        }
+
+        return players;
+    }
+
+    private bool IsOtherPlayer(PlayerControl? player)
+    {
+        if (player is null || !player)
+        {
+            return false;
+        }
+
+        return player.PlayerId != Player.PlayerId && player.Data != null && !player.Data.Disconnected;
     }
 
     private void CaptureNameLabels(IEnumerable<PlayerControl> players)
@@ -736,8 +761,15 @@ public sealed class BookieEffectModifier(BookieEffect effect) : BaseModifier
 
     private void ApplyShuffledLabels()
     {
-        foreach (var player in GetOtherPlayers())
+        var allPlayers = PlayerControl.AllPlayerControls;
+        for (var i = 0; i < allPlayers.Count; i++)
         {
+            var player = allPlayers[i];
+            if (player == null || !IsOtherPlayer(player))
+            {
+                continue;
+            }
+
             if (!_shuffledLabels.TryGetValue(player.PlayerId, out var labels) ||
                 player.cosmetics?.nameText == null)
             {

@@ -161,6 +161,8 @@ public sealed class VengefulSoulRole(IntPtr cppPtr)
         {
             Player.AddModifier<BasicGhostModifier>();
         }
+
+        Spawn();
     }
 
     public override void Deinitialize(PlayerControl targetPlayer)

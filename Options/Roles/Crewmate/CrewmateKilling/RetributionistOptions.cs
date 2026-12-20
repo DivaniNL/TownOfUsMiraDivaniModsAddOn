@@ -49,7 +49,7 @@ public class RetributionistOptions : AbstractRoleOptionGroup<RetributionistRole>
     public ModdedNumberOption VengefulSoulSpeed { get; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Retributionist.VengefulSoulSpeed"), 1.00f, 0.90f, 1.25f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00");
 
-    [ModdedEnumOption("DivaniMods.Options.Retributionist.VengefulSoulVisibleTo", typeof(VengefulSoulVisibility))]
+    [ModdedEnumOption<VengefulSoulVisibility>("DivaniMods.Options.Retributionist.VengefulSoulVisibleTo")]
     public VengefulSoulVisibility SoulVisibleTo { get; set; } = VengefulSoulVisibility.All;
 
     [ModdedNumberOption("DivaniMods.Options.Retributionist.MaximumRevenges", 1f, 5f, 1f, MiraNumberSuffixes.None)]

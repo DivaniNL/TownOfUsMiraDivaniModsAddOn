@@ -98,7 +98,7 @@ Full role and modifier write-ups live on the **[project wiki](https://github.com
 
 | Game Version      | Mod Version | Town Of Us: Mira | Download link |
 | ----------------- | ----------- | ---------------- | ------------- |
-| 19.0 / 19.1                | 1.5.1       | 1.7.9-beta2      | [v1.5.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.1) |
+| 19.0 / 19.1                | 1.5.2       | 1.7.9-beta2      | [v1.5.2](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.2) |
 | 19.0 / 19.1                | 1.5.0       | 1.7.9-beta1      | [v1.5.0](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.5.0) |
 | 19.0 / 19.1                | 1.4.2       | 1.7.9-beta1      | [v1.4.2](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.2) |
 | 19.0 / 19.1                | 1.4.1       | 1.7.9-beta1      | [v1.4.1](https://github.com/DivaniNL/TownOfUsMiraDivaniModsAddOn/releases/tag/v1.4.1) |

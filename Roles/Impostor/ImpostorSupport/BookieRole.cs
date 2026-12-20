@@ -80,6 +80,8 @@ public sealed class BookieRole(IntPtr cppPtr)
 
     public override void Deinitialize(PlayerControl targetPlayer)
     {
+        RoleBehaviourStubs.Deinitialize(this, targetPlayer);
+
         if (targetPlayer.AmOwner)
         {
             foreach (var effect in targetPlayer.GetModifiers<BookieEffectModifier>().ToArray())
@@ -92,6 +94,5 @@ public sealed class BookieRole(IntPtr cppPtr)
             }
         }
 
-        base.Deinitialize(targetPlayer);
     }
 }

@@ -226,27 +226,27 @@ public class ShuffleButton : TownOfUsButton
             if (parts.Length != 3) continue;
             
             var idPart = parts[0];
-            if (idPart.StartsWith("P"))
+            if (idPart.StartsWith("P", StringComparison.Ordinal))
             {
-                if (byte.TryParse(idPart.Substring(1), out byte playerId) &&
+                if (byte.TryParse(idPart.AsSpan(1), out byte playerId) &&
                     float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float x) &&
                     float.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
                 {
                     playerCoordinates[playerId] = new Vector2(x, y);
                 }
             }
-            else if (idPart.StartsWith("B"))
+            else if (idPart.StartsWith("B", StringComparison.Ordinal))
             {
-                if (byte.TryParse(idPart.Substring(1), out byte bodyId) &&
+                if (byte.TryParse(idPart.AsSpan(1), out byte bodyId) &&
                     float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float x) &&
                     float.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
                 {
                     bodyCoordinates[bodyId] = new Vector2(x, y);
                 }
             }
-            else if (idPart.StartsWith("S"))
+            else if (idPart.StartsWith("S", StringComparison.Ordinal))
             {
-                if (byte.TryParse(idPart.Substring(1), out byte stoneId) &&
+                if (byte.TryParse(idPart.AsSpan(1), out byte stoneId) &&
                     float.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out float x) &&
                     float.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float y))
                 {
