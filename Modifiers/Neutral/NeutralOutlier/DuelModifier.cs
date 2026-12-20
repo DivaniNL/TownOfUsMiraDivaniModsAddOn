@@ -306,7 +306,7 @@ public sealed class DuelModifier(byte opponentId, bool isDuelist, Vector2 return
         for (var i = 0; i < cosmeticsLayer.childCount; i++)
         {
             var child = cosmeticsLayer.GetChild(i);
-            if (child != null && child.name.StartsWith("A_") && child.gameObject.activeSelf != active)
+            if (child != null && child.name.StartsWith("A_", StringComparison.Ordinal) && child.gameObject.activeSelf != active)
             {
                 child.gameObject.SetActive(active);
             }

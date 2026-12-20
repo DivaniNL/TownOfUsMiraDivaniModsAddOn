@@ -95,7 +95,7 @@ public sealed class MoleRole(IntPtr cppPtr)
 
     public static bool MoleVentsExist =>
         ShipStatus.Instance != null && ShipStatus.Instance.AllVents.Any(v =>
-            v.name.StartsWith("MoleVent") && v.gameObject.activeSelf && v.myRend.enabled);
+            v.name.StartsWith("MoleVent", StringComparison.Ordinal) && v.gameObject.activeSelf && v.myRend.enabled);
 
     public static bool VentsDisabledByPlayerCount()
     {
@@ -269,7 +269,7 @@ public sealed class MoleRole(IntPtr cppPtr)
         }
 
         var vent = ShipStatus.Instance.AllVents.FirstOrDefault(v =>
-            v.name.StartsWith("MoleVent") && v.Id == ventId);
+            v.name.StartsWith("MoleVent", StringComparison.Ordinal) && v.Id == ventId);
         if (vent == null)
         {
             return;
@@ -361,7 +361,7 @@ public sealed class MoleRole(IntPtr cppPtr)
         var activeVents = ShipStatus.Instance == null
             ? []
             : ShipStatus.Instance.AllVents.ToArray()
-                .Where(v => v != null && v.name.StartsWith("MoleVent")).ToList();
+                .Where(v => v != null && v.name.StartsWith("MoleVent", StringComparison.Ordinal)).ToList();
 
         if (activeVents.Count > 0 || PendingVents.Count > 0)
         {

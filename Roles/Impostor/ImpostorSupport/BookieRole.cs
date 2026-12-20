@@ -94,6 +94,5 @@ public sealed class BookieRole(IntPtr cppPtr)
             }
         }
 
-        base.Deinitialize(targetPlayer);
     }
 }

@@ -27,7 +27,7 @@ public static class MoleVentTimeLimitPatch
         var button = CustomButtonSingleton<MoleVentButton>.Instance;
         var vent = Vent.currentVent;
 
-        if (!player.inVent || vent == null || !vent.name.StartsWith("MoleVent"))
+        if (!player.inVent || vent == null || !vent.name.StartsWith("MoleVent", StringComparison.Ordinal))
         {
             MoleRole.VentTimeLeft = limit;
 
@@ -73,7 +73,7 @@ public static class MoleVentCanUsePatch
     public static void Postfix(Vent __instance, ref float __result, [HarmonyArgument(0)] NetworkedPlayerInfo pc,
         [HarmonyArgument(1)] ref bool canUse, [HarmonyArgument(2)] ref bool couldUse)
     {
-        if (!__instance.name.StartsWith("MoleVent"))
+        if (!__instance.name.StartsWith("MoleVent", StringComparison.Ordinal))
         {
             return;
         }
@@ -135,7 +135,7 @@ public static class MoleVentBlockedButtonsPatch
     [HarmonyPostfix]
     public static void Postfix(Vent __instance, [HarmonyArgument(0)] bool enabled)
     {
-        if (!enabled || !__instance.name.StartsWith("MoleVent"))
+        if (!enabled || !__instance.name.StartsWith("MoleVent", StringComparison.Ordinal))
         {
             return;
         }

@@ -15,6 +15,7 @@ namespace DivaniMods.Patches;
 public static class SentinelMapPatch
 {
     private static readonly Dictionary<BeaconManager.BeaconData, GameObject> Pins = new();
+    private static readonly List<BeaconManager.BeaconData> StalePins = new();
     private static MapBehaviour? _map;
 
     [HarmonyPatch(typeof(MapBehaviour), nameof(MapBehaviour.FixedUpdate))]
@@ -45,13 +46,19 @@ public static class SentinelMapPatch
         }
 
         var beacons = BeaconManager.Beacons;
-        foreach (var beacon in Pins.Keys.ToArray())
+        StalePins.Clear();
+        foreach (var beacon in Pins.Keys)
         {
             if (!beacon.DisableUnlocked || !beacons.Contains(beacon))
             {
-                DestroyPin(Pins[beacon]);
-                Pins.Remove(beacon);
+                StalePins.Add(beacon);
             }
+        }
+
+        foreach (var beacon in StalePins)
+        {
+            DestroyPin(Pins[beacon]);
+            Pins.Remove(beacon);
         }
 
         for (var index = 0; index < beacons.Count; index++)
@@ -172,6 +179,7 @@ public static class SentinelMapPatch
         }
 
         Pins.Clear();
+        StalePins.Clear();
         _map = null;
     }
 

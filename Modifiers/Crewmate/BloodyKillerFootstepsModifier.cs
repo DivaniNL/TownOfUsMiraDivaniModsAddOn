@@ -54,7 +54,7 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
             return;
         }
 
-        foreach (var step in CurrentSteps.ToList())
+        foreach (var step in CurrentSteps)
         {
             Coroutines.Start(FootstepFadeout(step.Key, step.Value));
         }
@@ -76,8 +76,7 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
         }
 
         var localPlayer = PlayerControl.LocalPlayer;
-        var cantContinue = (localPlayer != null && localPlayer.GetModifiers<HypnotisedModifier>().Any(x => x.HysteriaActive)) ||
-                           !Player.IsVisibleToOthers();
+        var cantContinue = HasActiveHysteria(localPlayer) || !Player.IsVisibleToOthers();
 
         var footprintColor = TownOfUsColors.Impostor;
 
@@ -89,9 +88,7 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
                 return;
             }
 
-            if (!PrintOnVents && ShipStatus.Instance?.AllVents
-                    .Any(vent => Vector2.Distance(vent.gameObject.transform.position, Player.GetTruePosition()) < 1f) ==
-                true)
+            if (!PrintOnVents && IsNearVent())
             {
                 return;
             }
@@ -132,9 +129,7 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
                 return;
             }
 
-            if (!PrintOnVents && ShipStatus.Instance?.AllVents
-                    .Any(vent => Vector2.Distance(vent.gameObject.transform.position, Player.GetTruePosition()) < 1f) ==
-                true)
+            if (!PrintOnVents && IsNearVent())
             {
                 return;
             }
@@ -173,6 +168,44 @@ public sealed class BloodyKillerFootstepsModifier : BaseModifier
     public override void OnDeath(DeathReason reason)
     {
         ModifierComponent?.RemoveModifier(this);
+    }
+
+    private static bool HasActiveHysteria(PlayerControl? player)
+    {
+        if (player == null)
+        {
+            return false;
+        }
+
+        foreach (var modifier in player.GetModifiers<HypnotisedModifier>())
+        {
+            if (modifier.HysteriaActive)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsNearVent()
+    {
+        var ship = ShipStatus.Instance;
+        if (ship == null)
+        {
+            return false;
+        }
+
+        var playerPosition = Player.GetTruePosition();
+        foreach (var vent in ship.AllVents)
+        {
+            if (Vector2.Distance(vent.gameObject.transform.position, playerPosition) < 1f)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static IEnumerator FootstepFadeout(GameObject obj, SpriteRenderer rend)

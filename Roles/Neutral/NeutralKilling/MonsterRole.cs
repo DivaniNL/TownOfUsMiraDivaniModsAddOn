@@ -177,7 +177,6 @@ public sealed class MonsterRole(IntPtr cppPtr) : NeutralRole(cppPtr), IDivaniRol
         MonsterState.ReleaseAll(targetPlayer.PlayerId, targetPlayer.GetTruePosition());
         MonsterState.ForgetMonster(targetPlayer.PlayerId);
         RoleBehaviourStubs.Deinitialize(this, targetPlayer);
-        RoleBehaviourStubs.Deinitialize(this, targetPlayer);
         TouRoleUtils.ClearTaskHeader(Player);
 
         if (Player.AmOwner && OptionGroupSingleton<MonsterOptions>.Instance.CanVent)
