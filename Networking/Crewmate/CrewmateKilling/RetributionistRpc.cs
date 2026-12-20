@@ -51,11 +51,6 @@ public static class RetributionistRpc
 
         soul.ChangeRole((ushort)RoleId.Get<VengefulSoulRole>(), false);
 
-        if (soul.Data?.Role is VengefulSoulRole vengefulSoul)
-        {
-            vengefulSoul.Spawn();
-        }
-
         if (soul.AmOwner)
         {
             var duration = OptionGroupSingleton<RetributionistOptions>.Instance.RevengeTimer;

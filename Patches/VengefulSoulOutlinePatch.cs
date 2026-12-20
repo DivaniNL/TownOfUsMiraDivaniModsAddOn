@@ -16,6 +16,8 @@ namespace DivaniMods.Patches;
 internal static class VengefulSoulOutlinePatch
 {
     private static readonly Dictionary<byte, float> HiddenAlphas = new();
+    private static readonly HashSet<byte> CurrentSouls = new();
+    private static readonly List<byte> HiddenAlphaPlayerIds = new();
     private static ArrowBehaviour? _killerArrow;
 
     private static void ClearKillerArrow()
@@ -51,7 +53,7 @@ internal static class VengefulSoulOutlinePatch
             return;
         }
 
-        var currentSouls = new HashSet<byte>();
+        CurrentSouls.Clear();
         foreach (var pc in PlayerControl.AllPlayerControls)
         {
             if (pc == null || pc.Data == null || pc.Data.Role is not VengefulSoulRole soul)
@@ -59,7 +61,7 @@ internal static class VengefulSoulOutlinePatch
                 continue;
             }
 
-            currentSouls.Add(pc.PlayerId);
+            CurrentSouls.Add(pc.PlayerId);
             var body = pc.cosmetics?.currentBodySprite?.BodySprite;
             if (body == null)
             {
@@ -77,9 +79,9 @@ internal static class VengefulSoulOutlinePatch
             {
                 body.SetOutline(null);
                 var hidden = body.color;
-                if (!HiddenAlphas.ContainsKey(pc.PlayerId) && hidden.a > 0f)
+                if (hidden.a > 0f)
                 {
-                    HiddenAlphas[pc.PlayerId] = hidden.a;
+                    HiddenAlphas.TryAdd(pc.PlayerId, hidden.a);
                 }
 
                 body.color = new Color(hidden.r, hidden.g, hidden.b, 0f);
@@ -99,9 +101,11 @@ internal static class VengefulSoulOutlinePatch
             }
         }
 
-        foreach (var playerId in new List<byte>(HiddenAlphas.Keys))
+        HiddenAlphaPlayerIds.Clear();
+        HiddenAlphaPlayerIds.AddRange(HiddenAlphas.Keys);
+        foreach (var playerId in HiddenAlphaPlayerIds)
         {
-            if (!currentSouls.Contains(playerId))
+            if (!CurrentSouls.Contains(playerId))
             {
                 HiddenAlphas.Remove(playerId);
             }
