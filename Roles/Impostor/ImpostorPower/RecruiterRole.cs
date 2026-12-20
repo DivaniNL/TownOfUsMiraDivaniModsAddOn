@@ -1,4 +1,5 @@
 using Il2CppInterop.Runtime.Attributes;
+using System.Linq;
 using AmongUs.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Patches.Stubs;
@@ -8,6 +9,7 @@ using MiraAPI.Utilities;
 using Reactor.Networking.Attributes;
 using DivaniMods.Assets;
 using DivaniMods.Modifiers.Impostor;
+using DivaniMods.Options.Roles.Impostor.ImpostorPower;
 using DivaniMods.Patches;
 using TownOfUs.Assets;
 using TownOfUs.Extensions;
@@ -71,6 +73,57 @@ public sealed class RecruiterRole(IntPtr cppPtr)
     [HideFromIl2Cpp] public List<RoleBehaviour> ChosenRoles { get; } = [];
     [HideFromIl2Cpp] public RoleBehaviour? RandomRole { get; set; }
     [HideFromIl2Cpp] public RoleBehaviour? SelectedRole { get; set; }
+
+    public static List<RoleBehaviour> GetSelectableImpostorRoles(PlayerControl owner)
+    {
+        var excludedRoleIds = MiscUtils.AllRegisteredRoles
+            .Where(role => role is ISpawnChange { NoSpawn: true } ||
+                           role.Role == RoleTypes.Impostor ||
+                           role.IsDead ||
+                           role is RecruiterRole)
+            .Select(role => role.Role)
+            .ToHashSet();
+
+        IEnumerable<RoleBehaviour> potentialRoles;
+        HashSet<ushort> assignableRoleIds;
+        if (TutorialManager.InstanceExists)
+        {
+            potentialRoles = MiscUtils.AllRegisteredRoles;
+            assignableRoleIds = MiscUtils.GetRegisteredRoles(ModdedRoleTeams.Impostor)
+                .Where(role => !excludedRoleIds.Contains(role.Role))
+                .Select(role => (ushort)role.Role)
+                .ToHashSet();
+        }
+        else
+        {
+            potentialRoles = MiscUtils.GetPotentialRoles();
+            assignableRoleIds = MiscUtils.GetRolesToAssign(
+                    ModdedRoleTeams.Impostor,
+                    role => !excludedRoleIds.Contains(role.Role))
+                .Select(role => role.RoleType)
+                .ToHashSet();
+        }
+
+        var choices = potentialRoles
+            .Where(role => role is not ITraitorIgnore { IsIgnored: true })
+            .Where(role => assignableRoleIds.Contains((ushort)role.Role))
+            .DistinctBy(role => role.Role)
+            .ToList();
+
+        if (OptionGroupSingleton<RecruiterOptions>.Instance.RemoveExistingRoles)
+        {
+            var existingRoleIds = PlayerControl.AllPlayerControls.ToArray()
+                .Where(player => player != null && player.IsImpostor() && player != owner)
+                .Select(player => player.GetRoleWhenAlive())
+                .Where(role => role != null)
+                .Select(role => (ushort)role!.Role)
+                .ToHashSet();
+
+            choices.RemoveAll(role => existingRoleIds.Contains((ushort)role.Role));
+        }
+
+        return choices;
+    }
 
     private MeetingMenu? _meetingMenu;
     private byte _localSelectedId = 255;

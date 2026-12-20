@@ -58,17 +58,13 @@ public sealed class ThiefKillButton : TownOfUsKillRoleButton<ThiefRole, PlayerCo
 
     protected override void OnClick()
     {
-        if (Target == null)
-        {
-            return;
-        }
-
         var player = PlayerControl.LocalPlayer;
-        if (player == null)
+        var target = Target;
+        if (player == null || target == null || !IsTargetValid(target))
         {
             return;
         }
 
-        player.RpcMurderPlayer(Target, true);
+        player.RpcCustomMurder(target);
     }
 }

@@ -2,7 +2,6 @@ using System.Linq;
 using AmongUs.GameOptions;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
-using MiraAPI.Roles;
 using MiraAPI.Utilities.Assets;
 using Reactor.Utilities.Extensions;
 using MiraAPI.Translation;
@@ -15,7 +14,6 @@ using TownOfUs.Extensions;
 using TownOfUs.Modules;
 using TownOfUs.Modules.Components;
 using TownOfUs.Roles;
-using TownOfUs.Roles.Impostor;
 using TownOfUs.Utilities;
 using UnityEngine;
 
@@ -44,13 +42,10 @@ public sealed class RecruitChangeButton : TownOfUsRoleButton<RecruitRole>
 
     protected override void OnClick()
     {
-        var blocked = GetUnavailableRoles();
-        Role.ChosenRoles.RemoveAll(role => blocked.Contains((ushort)role.Role));
-
-        if (Role.ChosenRoles.Count == 0)
-        {
-            BuildChoices(blocked);
-        }
+        Role.ChosenRoles.Clear();
+        var choices = RecruiterRole.GetSelectableImpostorRoles(Role.Player);
+        choices.Shuffle();
+        Role.ChosenRoles.AddRange(choices.Take(3));
 
         if (Role.ChosenRoles.Count == 0)
         {
@@ -68,53 +63,6 @@ public sealed class RecruitChangeButton : TownOfUsRoleButton<RecruitRole>
                 menu.Close();
             }
         });
-    }
-
-    private List<ushort> GetUnavailableRoles()
-    {
-        var blocked = new List<ushort>();
-
-        foreach (var customRole in CustomRoleManager.AllRoles.Where(r => r is ICustomRole))
-        {
-            if (customRole is not ICustomRole { Team: ModdedRoleTeams.Crewmate } touRole)
-            {
-                continue;
-            }
-
-            if (touRole.GetCount() is not int cap || cap == 0)
-            {
-                continue;
-            }
-
-            var aliveWithRole = PlayerControl.AllPlayerControls.ToArray()
-                .Count(p => p != null && p.Data?.Role != null && p.Data.Role.Role == customRole.Role &&
-                            !p.HasDied() && p != PlayerControl.LocalPlayer);
-
-            if (aliveWithRole >= cap)
-            {
-                blocked.Add((ushort)customRole.Role);
-            }
-        }
-
-        return blocked;
-    }
-
-    private void BuildChoices(List<ushort> blocked)
-    {
-        foreach (var customRole in CustomRoleManager.AllRoles.Where(r => r is ICustomRole))
-        {
-            if (customRole is not ICustomRole { Team: ModdedRoleTeams.Crewmate } touRole)
-            {
-                continue;
-            }
-
-            if (blocked.Contains((ushort)customRole.Role))
-            {
-                continue;
-            }
-
-            Role.ChosenRoles.Add(customRole);
-        }
     }
 
     private void ShowNoRolesNotification()

@@ -26,8 +26,8 @@ public class DisruptorOptions : AbstractOptionGroup<DisruptorRole>
     public ModdedToggleOption CanVent { get; } =
         new("DivaniMods.Options.Disruptor.CanVent", true);
 
-    public ModdedEnumOption CanSabotage { get; } = new(
-        "DivaniMods.Options.Disruptor.CanSabotage", (int)DisruptorCanSabotage.WhenSolo,
-        typeof(DisruptorCanSabotage),
-        ["DivaniMods.Options.Disruptor.SabEnumAlways", "DivaniMods.Options.Disruptor.SabEnumNever", "DivaniMods.Options.Disruptor.SabEnumWhenSolo"]);
+    public ModdedEnumOption<DisruptorCanSabotage> CanSabotage { get; } = new(
+        "DivaniMods.Options.Disruptor.CanSabotage", DisruptorCanSabotage.WhenSolo,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Disruptor.SabEnumAlways", "DivaniMods.Options.Disruptor.SabEnumNever", "DivaniMods.Options.Disruptor.SabEnumWhenSolo"]);
 }

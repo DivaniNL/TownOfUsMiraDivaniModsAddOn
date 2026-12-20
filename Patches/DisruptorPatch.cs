@@ -16,7 +16,9 @@ public static class DisruptorPatch
     {
         var localPlayer = PlayerControl.LocalPlayer;
         if (localPlayer.IsRole<DisruptorRole>() &&
-            ((DisruptorCanSabotage)OptionGroupSingleton<DisruptorOptions>.Instance.CanSabotage.Value == DisruptorCanSabotage.Never || ((DisruptorCanSabotage)OptionGroupSingleton<DisruptorOptions>.Instance.CanSabotage.Value == DisruptorCanSabotage.WhenSolo && MiscUtils.ImpAliveCount > 1)))
+            (OptionGroupSingleton<DisruptorOptions>.Instance.CanSabotage.Value == DisruptorCanSabotage.Never ||
+             (OptionGroupSingleton<DisruptorOptions>.Instance.CanSabotage.Value == DisruptorCanSabotage.WhenSolo &&
+              MiscUtils.ImpAliveCount > 1)))
         {
             return false;
         }
