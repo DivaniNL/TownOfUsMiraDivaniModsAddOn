@@ -31,7 +31,7 @@
     <string name="DivaniMods.Options.Deathnote.StartingCharges">Cargas iniciales de nota</string>
     <string name="DivaniMods.Options.Deathnote.KillsPerExtraCharge">Muertes por carga extra</string>
     <string name="DivaniMods.Options.Deathnote.NoteCooldown">Tiempo de recarga de la nota</string>
-    <string name="DivaniMods.Options.Deathnote.CooldownSync">Reiniciar juntas las recargas de Matar y Nota</string>
+    <string name="DivaniMods.Options.Deathnote.CooldownSync">Vincular recargas de Matar y Nota</string>
     <string name="DivaniMods.DeathReason.Retaliated">Represalia</string>
     <string name="DivaniMods.Options.Deathnote.NoteDuration">Duración de la nota</string>
     <string name="DivaniMods.Options.Deathnote.MaxNotes">Máximo de notas</string>
@@ -243,7 +243,7 @@
     <!-- Habilidad Cronofreno -->
     <string name="DivaniMods.Role.ClockstopperAbility.Name">Habilidad Cronofreno</string>
     <string name="DivaniMods.Role.ClockstopperAbility.Button">Reiniciar</string>
-        <string name="DivaniMods.Role.ClockstopperAbility.Notification.ResetByClockstopper">El Amo del Tiempo reinició tus recargas.</string>
+    <string name="DivaniMods.Role.ClockstopperAbility.Notification.ResetByClockstopper">El Amo del Tiempo reinició tus recargas.</string>
     <string name="DivaniMods.Options.Clockstopper.Enabled">Activar habilidad Cronofreno</string>
     <string name="DivaniMods.Options.Clockstopper.UnlimitedUses">Usos ilimitados</string>
     <string name="DivaniMods.Options.Clockstopper.MaxCharges">Cargas máximas</string>
@@ -343,7 +343,7 @@
     <string name="DivaniMods.Role.Telecom.Ability.Transmit">Transmitir</string>
     <string name="DivaniMods.Role.Telecom.Button.Transmitting">Transmitiendo</string>
     <string name="DivaniMods.Role.Telecom.Chat.Label">Chat de Telecom</string>
-    <string name="DivaniMods.Role.Telecom.Chat.UnderControl">¡Estás bajo control! No puedes enviar tu mensaje.</string>
+    <string name="DivaniMods.Role.Telecom.Chat.UnderControl">¡Estás siendo controlado! No puedes enviar tu mensaje.</string>
     <!-- Opciones de Telecom -->
     <string name="DivaniMods.Options.Telecom.Anonymous">Telecom es anónimo</string>
     <string name="DivaniMods.Options.Telecom.TargetSelection">Elegir objetivo</string>
@@ -880,7 +880,7 @@
     <string name="DivaniMods.Role.Ritualist.Description">¡Conoce el rol y realiza el ritual!</string>
     <string name="DivaniMods.Role.Ritualist.MedDescription">Adivina los roles de los jugadores para marcarlos para eliminación.</string>
     <string name="DivaniMods.Role.Ritualist.LongDescription">Realiza un ritual para adivinar el rol de un jugador. Si aciertas, lo marcas para eliminación;&#10;si fallas, tu recarga aumenta.</string>
-    <string name="DivaniMods.Role.Ritualist.AdvancedDescription">El Ritualista es un rol Impostor Asesino que puede realizar rituales para adivinar los roles de otros jugadores. Si acierta, el jugador queda marcado para eliminación; si falla, su recarga aumenta. Según los ajustes, la eliminación ocurre durante las reuniones o de inmediato.</string>
+    <string name="DivaniMods.Role.Ritualist.AdvancedDescription">El Ritualista es un Impostor Asesino que puede realizar rituales para adivinar los roles de otros jugadores. Si acierta, el jugador queda marcado para eliminación; si falla, su recarga aumenta. Según los ajustes, la eliminación ocurre durante las reuniones o de inmediato.</string>
     <string name="DivaniMods.Role.Ritualist.Ability.Ritual">Ritual</string>
     <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Elige a un jugador y adivina su rol. Si aciertas, queda marcado para eliminación; si fallas, tu recarga aumenta.</string>
     <string name="DivaniMods.Role.Ritualist.Ability.Eliminate">Eliminar</string>
