@@ -23,14 +23,17 @@ public sealed class RitualistRitualButton : TownOfUsRoleButton<RitualistRole>
     public override string Name => MiraLocaleManager.Get("DivaniMods.Role.Ritualist.Ability.Ritual");
     public override BaseKeybind Keybind => Keybinds.SecondaryAction;
     public override Color TextOutlineColor => TownOfUsColors.Impostor;
-    public override float Cooldown => OptionGroupSingleton<RitualistOptions>.Instance.RitualCooldown.Value;
-    public override int MaxUses => (int)OptionGroupSingleton<RitualistOptions>.Instance.RitualUses;
-    public override float EffectDuration => OptionGroupSingleton<RitualistOptions>.Instance.RitualDelay.Value;
+    public override float Cooldown =>
+        OptionGroupSingleton<RitualistOptions>.Instance?.RitualCooldown?.Value ?? 25f;
+    public override int MaxUses =>
+        (int)(OptionGroupSingleton<RitualistOptions>.Instance?.RitualUses?.Value ?? 3f);
+    public override float EffectDuration =>
+        OptionGroupSingleton<RitualistOptions>.Instance?.RitualDelay?.Value ?? 2.5f;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.RitualistRitual;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override bool ShouldPauseInVent => true;
-    public PlayerControl victim { get; set; }
-    public RoleBehaviour victimRole { get; set; }
+    public PlayerControl? victim { get; set; }
+    public RoleBehaviour? victimRole { get; set; }
 
     public override bool CanUse()
     {
@@ -116,7 +119,10 @@ public sealed class RitualistRitualButton : TownOfUsRoleButton<RitualistRole>
     {
         base.OnEffectEnd();
 
-        RitualistRole.RpcRitualistRitualize(PlayerControl.LocalPlayer, victim, RoleId.Get(victimRole.GetType()));
+        if (victim != null && victimRole != null)
+        {
+            RitualistRole.RpcRitualistRitualize(PlayerControl.LocalPlayer, victim, RoleId.Get(victimRole.GetType()));
+        }
         victim = null;
         victimRole = null;
     }
