@@ -1,5 +1,5 @@
 <resources>
-<!-- Causas de muerte -->
+    <!-- Causas de muerte -->
     <string name="DiedToSilencer">Silenciado</string>
     <string name="DiedToDeadlock">Bloqueado</string>
     <string name="DiedToRecruiter">Reclutado</string>
@@ -17,24 +17,35 @@
     <string name="DiedToDeathnote">Marcado</string>
     <string name="DiedToWatcher">Observado</string>
     <string name="DiedToThief">Robado</string>
+    <string name="DivaniMods.DeathReason.DiplomatLeave">Desterrado</string>
+    <string name="DiedByStringBasic">Asesinado por &lt;player&gt;</string>
+    <string name="DiedToHeartbreak">Desamor</string>
+    <string name="DiedToWinning">Vencedor</string>
+
     <string name="DivaniMods.Role.Deathnote">Nota mortal</string>
     <string name="DivaniMods.Role.Deathnote.Description">¡Recoge mis páginas!</string>
-    <string name="DivaniMods.Role.Deathnote.LongDescription">Marca a los jugadores; sus nombres estarán en tu cuaderno.&#10;morirán contigo cuando seas expulsado.</string>
+    <string name="DivaniMods.Role.Deathnote.LongDescription">Marca a los jugadores; sus nombres estarán en tu cuaderno.&#10;Morirán contigo cuando mueras.</string>
     <string name="DivaniMods.Role.Deathnote.Ability.Note">Marcar</string>
     <string name="DivaniMods.Options.Deathnote.CanNoteFirstRound">Puede anotar en la primera ronda</string>
     <string name="DivaniMods.Options.Deathnote.MaxNotesPerGame">Máximo de notas por partida</string>
     <string name="DivaniMods.Options.Deathnote.StartingCharges">Cargas iniciales de nota</string>
     <string name="DivaniMods.Options.Deathnote.KillsPerExtraCharge">Muertes por carga extra</string>
     <string name="DivaniMods.Options.Deathnote.NoteCooldown">Tiempo de recarga de la nota</string>
-    <string name="DivaniMods.Options.Deathnote.CooldownSync">Reiniciar juntas las recargas de matar y de la nota</string>
+    <string name="DivaniMods.Options.Deathnote.CooldownSync">Reiniciar juntas las recargas de Matar y Nota</string>
     <string name="DivaniMods.DeathReason.Retaliated">Represalia</string>
-<!-- Strings no categorizadas -->
+    <string name="DivaniMods.Options.Deathnote.NoteDuration">Duración de la nota</string>
+    <string name="DivaniMods.Options.Deathnote.MaxNotes">Máximo de notas</string>
+    <string name="DivaniMods.Options.Deathnote.NotesRevealedOnDeath">Revelar notas al morir</string>
+    <string name="DivaniMods.Options.Deathnote.SuicideTriggersNotes">El suicidio activa las notas</string>
+    <string name="DivaniMods.Role.Deathnote.Notification.Noted">Anotado</string>
+    <string name="DivaniMods.Role.Deathnote.Notification.NotesTriggered">¡Tus notas se activaron!</string>
+    <!-- Strings no categorizadas -->
     <string name="DivaniLocalSettingDisableRainbowComms">Desactivar Comms arcoíris</string>
     <string name="DivaniLocalSettingDisableDemoAlternatingColors">Desactivar colores alternos del Demoledor</string>
     <string name="DivaniNeutralEvilWonSelf">¡Cumpliste tu objetivo como [role]!</string>
     <string name="DivaniNeutralEvilTormentFeedback">Puedes matar a uno más antes de continuar.</string>
     <string name="DivaniNeutralEvilWonOther">¡[player] se retiró victorioso como [role]!</string>
-    <string name="DivaniMods.Common.Unknown">Unknown</string>
+    <string name="DivaniMods.Common.Unknown">Desconocido</string>
     <string name="WikiSettingsDivaniModsTitle">Ajustes de DivaniMods</string>
     <string name="DivaniTermsTitle">Símbolos de DivaniMods</string>
     <string name="DivaniTermsDesc">Estos son los símbolos personalizados de DivaniMods. • Los jugadores infectados (Médico de la Peste) se marcan con &lt;b&gt;&lt;color=#FFC000&gt;µ&lt;/color&gt;&lt;/b&gt; • Los asesinos provocados (Inocente) se marcan con &lt;b&gt;&lt;color=#FF8DA8&gt;⊕&lt;/color&gt;&lt;/b&gt; • Los jugadores marcados por el Localizador se muestran con &lt;b&gt;&lt;color=#DDAB99&gt;※&lt;/color&gt;&lt;/b&gt; • Los enamorados provisionales (Cupido) se marcan con &lt;b&gt;&lt;color=#DE7D7F&gt;♡&lt;/color&gt;&lt;/b&gt; • Los enamorados (Cupido) se marcan con &lt;b&gt;&lt;color=#DE7D7F&gt;♥&lt;/color&gt;&lt;/b&gt;</string>
@@ -46,9 +57,9 @@
     <string name="DivaniMods.Keybind.TeleportPortal2">Teletransportarse al Portal 2</string>
     <string name="DivaniMods.GameOver.BetrayerWins">El Renegado gana</string>
     <string name="DivaniMods.GameOver.WorkhorseWins">El Laborioso gana</string>
-<!-- ROLES -->
-<!-- TRIPULANTES -->
-<!-- Mentor -->
+    <!-- ROLES -->
+    <!-- TRIPULANTES -->
+    <!-- Mentor -->
     <string name="DivaniMods.Role.Mentor">Mentor</string>
     <string name="DivaniMods.Role.Mentor.Description">¡Enseña a los Tripulantes!</string>
     <string name="DivaniMods.Role.Mentor.LongDescription">Enseña a los jugadores las habilidades de otros roles durante una ronda.&#10;Tu lección falla si el objetivo no es un Tripulante.</string>
@@ -61,24 +72,25 @@
     <string name="DivaniMods.Role.Mentor.Menu.RandomCrewmate">Tripulante aleatorio</string>
     <string name="DivaniMods.Role.Mentor.Notification.WillTeach">¡Enseñarás a [player] a ser [role] la próxima ronda!</string>
     <string name="DivaniMods.Role.Mentor.Notification.FailedLesson">¡El mentor intentó darte una lección, pero falló!</string>
-                <string name="DivaniMods.Role.Mentor.Notification.LessonFailedWithRole">PLACEHOLDER [The Mentor tried to change your role to the [role] but failed!]</string>
+    <string name="DivaniMods.Role.Mentor.Notification.FailedLessonWithRole">¡El Mentor intentó cambiar tu rol a [role], pero falló!</string>
     <string name="DivaniMods.Role.Mentor.Notification.Redirected">El rol que elegiste no estaba disponible: ¡a tu alumno se le enseñó [role] en su lugar!</string>
     <string name="DivaniMods.Modifier.MentorTaught">Enseñado</string>
     <string name="DivaniMods.Modifier.MentorTaught.Description">El Mentor te ha enseñado: ¡eres [role] durante una ronda!</string>
-    <string name="DivaniMods.Modifier.MentorTaught.Notification">¡El [mentor] te ha enseñado un nuevo rol! Ahora eres [role].</string>
-                <string name="DivaniMods.Modifier.MentorUntaught.Notification">PLACEHOLDER [The lesson wore off and your role has been reverted!]</string>
+    <string name="DivaniMods.Modifier.MentorTaught.Notification">¡El Mentor te ha enseñado un nuevo rol! Ahora eres [role].</string>
+    <string name="DivaniMods.Modifier.MentorUntaught.Notification">¡La lección se terminó y tu rol volvió a ser el original!</string>
     <string name="DivaniMods.Modifier.MentorInsomnia">Insomnio</string>
     <string name="DivaniMods.Options.Mentor.CanTeachCrewKilling">Puede enseñar a ser Tripulante Asesino</string>
-    <string name="DivaniMods.Options.Mentor.CanTeachCrewPower">Puede enseñar a ser Tripulante de Poder</string>
-    <string name="DivaniMods.Options.Mentor.CanTeachCrewInves">Puede enseñar a ser Tripulante Investigador</string>
+    <string name="DivaniMods.Options.Mentor.CanTeachCrewPower">Puede enseñar a ser Tripulante Superior</string>
+    <string name="DivaniMods.Options.Mentor.CanTeachCrewInves">Puede enseñar a ser Tripulante Investigativo</string>
     <string name="DivaniMods.Options.Mentor.NotifyTargetOnAttempt">El objetivo recibe aviso si el intento falla</string>
     <string name="DivaniMods.Options.Mentor.InsomniaRounds">Rondas necesarias para volver a enseñar</string>
     <string name="DivaniMods.Options.Mentor.CanTeachRoundOne">Puede enseñar en la primera reunión</string>
     <string name="DivaniMods.Options.Mentor.TasksNeededToTeachAgain">Tareas necesarias para volver a enseñar</string>
-    <string name="DivaniMods.Options.Mentor.CanTeachOnSamePlayerAgain">Puede enseñar al mismo jugador más de una vez</string>
-                <string name="DivaniMods.Options.Mentor.NotifyEvilTargetOnAttempt">PLACEHOLDER [Notify Evil Target On Attempted Lesson]</string>
-                <string name="DivaniMods.Options.Mentor.NotifyEvilTargetOfRole">PLCACEHOLDER [Also Notify Evil Target Of Attempted Lesson Role]</string>
-<!-- Alma Vengativa -->
+    <string name="DivaniMods.Options.Mentor.CanTeachOnSamePlayerAgain">Puede enseñar al mismo jugador</string>
+    <string name="DivaniMods.Options.Mentor.NotifyEvilTargetOnAttempt">Avisar al objetivo malvado del intento de lección</string>
+    <string name="DivaniMods.Options.Mentor.NotifyEvilTargetOfRole">Avisar también al objetivo malvado del rol intentado</string>
+    <string name="DivaniMods.Options.Mentor.NotifyTargetOfRoleOnAttempt">Avisar al objetivo del rol intentado</string>
+    <!-- Alma Vengativa -->
     <string name="DivaniMods.Role.VengefulSoul">Alma Vengativa</string>
     <string name="DivaniMods.Role.VengefulSoul.Description">¡Caza a tu asesino!</string>
     <string name="DivaniMods.Role.VengefulSoul.MedDescription">Caza a tu asesino y véngate para revivir.</string>
@@ -92,7 +104,7 @@
     <string name="DivaniMods.Role.VengefulSoul.Notification.LoverRevived">Tu Enamorado se vengó. Regresaste a la nave.</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.RevengeFailed">Tu venganza fracasó.</string>
     <string name="DivaniMods.Role.VengefulSoul.Notification.KillerSurvived">El Alma Vengativa no logró vengarse. Vivirás para luchar otro día.</string>
-<!-- Custodio -->
+    <!-- Custodio -->
     <string name="DivaniMods.Role.Sentinel">Custodio</string>
     <string name="DivaniMods.Role.Sentinel.Description">¡Vigila las salas!</string>
     <string name="DivaniMods.Role.Sentinel.MedDescription">Coloca balizas para vigilar la actividad de las salas.</string>
@@ -107,18 +119,24 @@
     <string name="DivaniMods.Role.Sentinel.Report.Activity">Baliza [beacon] ([room]): [players]</string>
     <string name="DivaniMods.Role.Sentinel.Report.Bodies">Baliza [beacon] ([room]): [players]</string>
     <string name="DivaniMods.Role.Sentinel.Report.BodiesTitle">Cuerpos encontrados en tus salas vigiladas</string>
+    <string name="DivaniMods.Role.Sentinel.Ability.DisableRoom">Sabotear</string>
+    <string name="DivaniMods.Role.Sentinel.Ability.DisableRoom.Description">Abre tu mapa y elige una baliza para desactivar las habilidades en su sala</string>
+    <string name="DivaniMods.Role.Sentinel.Modifier.Disabled">Habilidades desactivadas</string>
+    <string name="DivaniMods.Role.Sentinel.Timer.AbilitiesDisabled">HABILIDADES DESACTIVADAS</string>
+    <string name="DivaniMods.Options.Sentinel.DisableRoomDuration">Duración de desactivación de sala</string>
+    <string name="DivaniMods.Options.Sentinel.DisableRoomCooldown">Recarga de desactivación de sala</string>
     <!-- Opciones del Custodio -->
     <string name="DivaniMods.Options.Sentinel.MaxBeacons">Máx. de balizas</string>
     <string name="DivaniMods.Options.Sentinel.PlaceBeaconCooldown">Recarga de baliza</string>
     <string name="DivaniMods.Options.Sentinel.PlaceBeaconDuration">Duración de baliza</string>
     <string name="DivaniMods.Options.Sentinel.ShowRoomActivityInChat">Actividad en el chat</string>
     <string name="DivaniMods.Options.Sentinel.ShowBodiesFoundInBeaconRooms">Cuerpos en salas vigiladas</string>
-<!-- Retribucionista -->
+    <!-- Retribucionista -->
     <string name="DivaniMods.Role.Retributionist">Retribucionista</string>
     <string name="DivaniMods.Role.Retributionist.Description">¡Véngate de tu asesino!</string>
     <string name="DivaniMods.Role.Retributionist.MedDescription">Regresa como Alma Vengativa tras morir y véngate de tu asesino para revivir.</string>
     <string name="DivaniMods.Role.Retributionist.LongDescription">Al morir, podrás vengarte de tu asesino.</string>
-    <string name="DivaniMods.Role.Retributionist.AdvancedDescription">Al morir, reaparecerás en un ducto aleatorio como Alma Vengativa y tendrás tiempo limitado para encontrar y matar a tu asesino. Si lo logras, revivirás. Si fallas, serás un fantasma normal. Tu asesino no podrá usar ductos ni su habilidad si tiene un rol de Impostor de Ocultamiento.</string>
+    <string name="DivaniMods.Role.Retributionist.AdvancedDescription">Al morir, reaparecerás en un ducto aleatorio como Alma Vengativa y tendrás tiempo limitado para encontrar y matar a tu asesino. Si lo logras, revivirás. Si fallas, serás un fantasma normal. Tu asesino no podrá usar ductos ni su habilidad si tiene un rol de Impostor de Ocultación.</string>
     <string name="DivaniMods.Role.Retributionist.Notification.FirstDeathShieldBlocked">[player] está protegido por el escudo de primera muerte, así que esta vez no podrás vengarte. Nimo2</string>
     <string name="DivaniMods.Role.Retributionist.Notification.IndirectAttackBlocked">No te atacaron directamente, así que esta vez no podrás vengarte. Nimo2</string>
     <!-- Opciones del Retribucionista -->
@@ -136,14 +154,14 @@
     <string name="DivaniMods.Options.Retributionist.StallGame">Continuar con 3 restantes</string>
     <string name="DivaniMods.Options.Retributionist.RevengeBreaksShields">Venganza rompe escudos</string>
     <string name="DivaniMods.Options.Retributionist.RevengeOnCrewmateKill">Venganza al matar Tripulante</string>
-<!-- Mago -->
+    <!-- Mago -->
     <string name="DivaniMods.Role.Mage">Mago</string>
     <string name="DivaniMods.Role.Mage.Description">¡Usa hechizos para ayudar a tu equipo!</string>
     <string name="DivaniMods.Role.Mage.MedDescription">Lanza hechizos para proteger a tus aliados y debilitar a tus enemigos.</string>
     <string name="DivaniMods.Role.Mage.LongDescription">Usa tu magia para ayudar a la Tripulación&#10;y debilitar a los Impostores.</string>
     <string name="DivaniMods.Role.Mage.LongDescription.Crewpostor">Usa tu magia para ayudar a los Impostores&#10;y debilitar a la Tripulación.</string>
     <string name="DivaniMods.Role.Mage.LongDescription.Egotist">Usa tu magia para ayudar a los asesinos&#10;y debilitar a la Tripulación.</string>
-    <string name="DivaniMods.Role.Mage.AdvancedDescription">El Mago es un rol de Poder de la Tripulación con tres hechizos que comparten una misma recarga. Puede usarlos para ayudar a la Tripulación o debilitar a los Impostores.</string>
+    <string name="DivaniMods.Role.Mage.AdvancedDescription">El Mago es un Tripulante Superior con tres hechizos que comparten una misma recarga. Puede usarlos para ayudar a la Tripulación o debilitar a los Impostores.</string>
     <string name="DivaniMods.Role.Mage.Ability.ShockShield">Escudo Eléctrico</string>
     <string name="DivaniMods.Role.Mage.Ability.ShockShield.Description">Otorga un escudo temporal. Si un asesino ataca al objetivo, morirá en su lugar.</string>
     <string name="DivaniMods.Role.Mage.Ability.Energize">Energizar</string>
@@ -184,7 +202,7 @@
     <string name="DivaniMods.Options.Mage.CrewKillingSeesIllusioned">Trip. Asesinos ven Ilusión</string>
     <string name="DivaniMods.Options.Mage.NeutralEvilSeesIllusioned">Neutrales Malvados ven Ilusión</string>
     <string name="DivaniMods.Options.Mage.NeutralBenignSeesIllusioned">Neutrales Benignos ven Ilusión</string>
-<!-- Laborioso -->
+    <!-- Laborioso -->
     <string name="DivaniMods.Role.Workhorse">Laborioso</string>
     <string name="DivaniMods.Role.Workhorse.Description">Trabaja de más para ganar.</string>
     <string name="DivaniMods.Role.Workhorse.LongDescription">Obtén otra lista de tareas al completar la original.&#10;Completa las tareas extra para ganar por tareas.</string>
@@ -202,7 +220,7 @@
     <string name="DivaniMods.Options.Workhorse.NotifyEvilsOnFirstList">Avisar al terminar 1.ª lista</string>
     <string name="DivaniMods.Options.Workhorse.ExtraTasksLeftWhenRevealed">Tareas restantes al revelarse</string>
     <string name="DivaniMods.Options.Workhorse.ContinuesGame">Laborioso continúa partida</string>
-<!-- Bastión -->
+    <!-- Bastión -->
     <string name="DivaniMods.Role.Domesmith">Bastión</string>
     <string name="DivaniMods.Role.Domesmith.Description">¡Protege al grupo con domos!</string>
     <string name="DivaniMods.Role.Domesmith.MedDescription">Coloca domos protectores por el mapa para proteger a quienes estén dentro.</string>
@@ -222,10 +240,10 @@
     <string name="DivaniMods.Options.Domesmith.ActiveSeconds">Duración del domo</string>
     <string name="DivaniMods.Options.Domesmith.AllowCrewmateKillsInDome">Permitir muertes de Tripulantes</string>
     <string name="DivaniMods.Options.Domesmith.SeenBy">Domo visible para</string>
-<!-- Habilidad Cronofreno -->
+    <!-- Habilidad Cronofreno -->
     <string name="DivaniMods.Role.ClockstopperAbility.Name">Habilidad Cronofreno</string>
     <string name="DivaniMods.Role.ClockstopperAbility.Button">Reiniciar</string>
-    <string name="DivaniMods.Role.ClockstopperAbility.Notification.ResetByClockstopper">El Señor del Tiempo reinició tus recargas.</string>
+        <string name="DivaniMods.Role.ClockstopperAbility.Notification.ResetByClockstopper">El Amo del Tiempo reinició tus recargas.</string>
     <string name="DivaniMods.Options.Clockstopper.Enabled">Activar habilidad Cronofreno</string>
     <string name="DivaniMods.Options.Clockstopper.UnlimitedUses">Usos ilimitados</string>
     <string name="DivaniMods.Options.Clockstopper.MaxCharges">Cargas máximas</string>
@@ -239,7 +257,9 @@
     <string name="DivaniMods.Options.Clockstopper.ResetNeutralEvil">Reiniciar recargas de neutrales malvados</string>
     <string name="DivaniMods.Options.Clockstopper.ResetNeutralKilling">Reiniciar recargas de neutrales asesinos</string>
     <string name="DivaniMods.Options.Clockstopper.ResetNeutralOutlier">Reiniciar recargas de neutrales atípicos</string>
-<!-- Localizador -->
+    <string name="DivaniMods.Options.Clockstopper.TriggerMode">Modo de activación</string>
+    <string name="DivaniMods.Options.Clockstopper.TasksPerTrigger">Tareas por activación</string>
+    <!-- Localizador -->
     <string name="DivaniMods.Role.Locator">Localizador</string>
     <string name="DivaniMods.Role.Locator.Description">¡Marca a los ruidosos!</string>
     <string name="DivaniMods.Role.Locator.MedDescription">Marca jugadores como Bulliciosos hasta la próxima reunión.</string>
@@ -253,7 +273,7 @@
     <string name="DivaniMods.Options.Locator.EarnMoreUses">Obtener usos con tareas</string>
     <string name="DivaniMods.Options.Locator.TasksPerUse">Tareas por uso extra</string>
     <string name="DivaniMods.Options.Locator.TargetKnows">Objetivo sabe que fue marcado</string>
-<!-- Topo -->
+    <!-- Topo -->
     <string name="DivaniMods.Role.Mole">Topo</string>
     <string name="DivaniMods.Role.Mole.Description">¡Cava tu propia red de ductos!</string>
     <string name="DivaniMods.Role.Mole.MedDescription">Excava nuevos ductos para crear tu propia red por el mapa.</string>
@@ -267,6 +287,7 @@
     <string name="DivaniMods.Role.Mole.Tab.Visibility.AfterUse">Los ductos permanecen ocultos hasta usarse.</string>
     <string name="DivaniMods.Role.Mole.Tab.Visibility.AfterNextMeeting">Los ductos aparecen tras la próxima reunión.</string>
     <string name="DivaniMods.Role.Mole.Notification.VentActivatesNextMeeting">Tu ducto en [room] se activará después de la próxima reunión.</string>
+
     <!-- Opciones del Topo -->
     <string name="DivaniMods.Options.Mole.DigCooldown">Recarga de Cavar</string>
     <string name="DivaniMods.Options.Mole.MaxVents">Máx. de ductos</string>
@@ -284,7 +305,7 @@
     <string name="DivaniMods.Options.Mole.VentVisibility.AfterUse">Tras usarlos</string>
     <string name="DivaniMods.Options.Mole.VentVisibility.AfterNextMeeting">Tras la próxima reunión</string>
     <string name="DivaniMods.Options.Mole.DigDelay">Retraso de Cavar</string>
-<!-- Portalista -->
+    <!-- Portalista -->
     <string name="DivaniMods.Role.Portalmaker">Portalista</string>
     <string name="DivaniMods.Role.Portalmaker.Description">¡De aquí para allá!</string>
     <string name="DivaniMods.Role.Portalmaker.MedDescription">Coloca portales para viajar rápidamente por el mapa.</string>
@@ -309,7 +330,7 @@
     <string name="DivaniMods.Options.Portalmaker.UsePortalCooldown">Recarga al usar</string>
     <string name="DivaniMods.Options.Portalmaker.EnableAfterFirstMeeting">Activar tras 1.ª reunión</string>
     <string name="DivaniMods.Options.Portalmaker.PortalmakerDirectTeleport">Viajar a portales propios</string>
-<!-- Telecom -->
+    <!-- Telecom -->
     <string name="DivaniMods.Role.Telecom">Telecom</string>
     <string name="DivaniMods.Role.Telecom.Description">¡Corre la voz!</string>
     <string name="DivaniMods.Role.Telecom.MedDescription">Establece un canal de comunicación privado con otro jugador.</string>
@@ -330,15 +351,15 @@
     <string name="DivaniMods.Options.Telecom.TargetSelection.Meeting">En reunión</string>
     <string name="DivaniMods.Options.Telecom.TransmissionDelay">Retraso de transmisión</string>
     <string name="DivaniMods.Options.Telecom.TransmissionCooldown">Recarga de transmisión</string>
-<!-- IMPOSTORES -->
-<!-- Retornado -->
+    <!-- IMPOSTORES -->
+    <!-- Retornado -->
     <string name="DivaniMods.Role.Revenant">Retornado</string>
     <string name="DivaniMods.Role.Revenant.Description">Mata por los Impostores desde el más allá.</string>
     <string name="DivaniMods.Role.Revenant.MedDescription">Regresa de la muerte para ayudar a los Impostores, pero evita que te atrapen.</string>
     <string name="DivaniMods.Role.Revenant.LongDescription">Fuiste invocado como el Retornado de los Impostores. Mata y usa ductos, pero cualquiera puede hacerte descansar.&#10;Al quedar cuatro jugadores, descansarás.</string>
     <string name="DivaniMods.Role.Revenant.Notification.FinalFour">Quedan cuatro jugadores: tu Retornado regresa al descanso.</string>
 
-<!-- Demorador -->
+    <!-- Demorador -->
     <string name="DivaniMods.Role.Cunctator">Demorador</string>
     <string name="DivaniMods.Role.Cunctator.Description">¡Retrasa los cuerpos!</string>
     <string name="DivaniMods.Role.Cunctator.MedDescription">Los cuerpos de tus víctimas aparecen con retraso.</string>
@@ -346,7 +367,7 @@
     <string name="DivaniMods.Role.Cunctator.Advanced.BodyDelay">Los cuerpos aparecen tras [seconds] s.</string>
     <!-- Opciones del Demorador -->
     <string name="DivaniMods.Options.Cunctator.BodyDelay">Retraso de cuerpos</string>
-<!-- Mosquito -->
+    <!-- Mosquito -->
     <string name="DivaniMods.Role.Mosquito">Mosquito</string>
     <string name="DivaniMods.Role.Mosquito.Description">¡Bzzzzz... aplastado!</string>
     <string name="DivaniMods.Role.Mosquito.MedDescription">Envía mosquitos mortales tras tus objetivos. Cualquiera puede aplastarlos.</string>
@@ -362,7 +383,7 @@
     <string name="DivaniMods.Options.Mosquito.StingCharges">Cargas iniciales</string>
     <string name="DivaniMods.Options.Mosquito.ChargesPerKill">Cargas por muerte</string>
     <string name="DivaniMods.Options.Mosquito.AimbotMode">Modo de autoapuntado</string>
-<!-- Silenciador -->
+    <!-- Silenciador -->
     <string name="DivaniMods.Role.Silencer">Silenciador</string>
     <string name="DivaniMods.Role.Silencer.Description">¡Reduce el tiempo de votación!</string>
     <string name="DivaniMods.Role.Silencer.MedDescription">Reduce el tiempo de votación de cada reunión con cada asesinato.</string>
@@ -371,7 +392,7 @@
     <string name="DivaniMods.Options.Silencer.SecondsPerKill">Segundos menos por muerte</string>
     <string name="DivaniMods.Options.Silencer.MinimumVotingTime">Tiempo mínimo de votación</string>
     <string name="DivaniMods.Options.Silencer.NormalVotingTimeWhenDead">Tiempo normal al morir</string>
-<!-- Ofuscador -->
+    <!-- Ofuscador -->
     <string name="DivaniMods.Role.Obfuscator">Ofuscador</string>
     <string name="DivaniMods.Role.Obfuscator.Description">¡Manipula los votos de la Tripulación!</string>
     <string name="DivaniMods.Role.Obfuscator.MedDescription">Intercambia los votos de dos jugadores en reuniones para manipular el resultado.</string>
@@ -383,7 +404,7 @@
     <!-- Opciones del Ofuscador -->
     <string name="DivaniMods.Options.Obfuscator.InitialCharges">Cargas iniciales</string>
     <string name="DivaniMods.Options.Obfuscator.KillsPerExtraCharge">Muertes por carga extra</string>
-<!-- Reclutador -->
+    <!-- Reclutador -->
     <string name="DivaniMods.Role.Recruiter">Reclutador</string>
     <string name="DivaniMods.Role.Recruiter.Description">¡Elige a tu compañero!</string>
     <string name="DivaniMods.Role.Recruiter.MedDescription">Recluta a un no-Impostor en una reunión para unirlo a los Impostores y elegir un nuevo rol.</string>
@@ -401,14 +422,14 @@
     <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalRole">Rol original</string>
     <string name="DivaniMods.Options.Recruiter.RecruitGuess.NewRole">Rol nuevo</string>
     <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalOrNewRole">Original o nuevo</string>
-<!-- Recluta -->
+    <!-- Recluta -->
     <string name="DivaniMods.Role.Recruit">Recluta</string>
     <string name="DivaniMods.Role.Recruit.Description">¡Fuiste reclutado! Elige tu nuevo rol.</string>
     <string name="DivaniMods.Role.Recruit.MedDescription">Elige uno de tres roles de Impostor después de ser reclutado.</string>
     <string name="DivaniMods.Role.Recruit.LongDescription">El Reclutador te convirtió en Impostor.&#10;Usa Cambiar rol para elegir entre tres roles de Impostor.</string>
     <string name="DivaniMods.Role.Recruit.Ability.ChangeRole">Cambiar rol</string>
     <string name="DivaniMods.Role.Recruit.Ability.ChangeRole.Description">Elige uno de tres roles de Impostor al azar para convertirte en él.</string>
-<!-- Invocador -->
+    <!-- Invocador -->
     <string name="DivaniMods.Role.Summoner">Invocador</string>
     <string name="DivaniMods.Role.Summoner.Description">¡Recluta aliados muertos!</string>
     <string name="DivaniMods.Role.Summoner.MedDescription">Recluta a un jugador muerto en una reunión para que regrese como Retornado por los Impostores.</string>
@@ -426,19 +447,19 @@
     <string name="DivaniMods.Options.Summoner.RevenantVentCooldown">Recarga de ductos</string>
     <string name="DivaniMods.Options.Summoner.RevenantMaxVentTime">Tiempo máx. en ductos</string>
     <string name="DivaniMods.Options.Summoner.RevenantSeesRoles">Retornado ve roles vivos</string>
-<!-- Concejal -->
+    <!-- Concejal -->
     <string name="DivaniMods.Role.Councillor">Concejal</string>
     <string name="DivaniMods.Role.Councillor.Description">¡Tus votos ahora son míos!</string>
     <string name="DivaniMods.Role.Councillor.MedDescription">Obtén votos extra con tus asesinatos para usarlos en la próxima reunión.</string>
     <string name="DivaniMods.Role.Councillor.LongDescription">Cada asesinato te otorga votos extra&#10;para usarlos en la próxima reunión.</string>
     <string name="DivaniMods.Role.Councillor.Tab.ExtraVotes">Votos extra en próxima reunión: +[votes]</string>
-    <string name="DivaniMods.Role.Councillor.Notification.KilledKnightedMayor">¡Mataste a un Alcalde Caballero y obtuviste [votes] votos extra esta ronda!</string>
+    <string name="DivaniMods.Role.Councillor.Notification.KilledKnightedMayor">¡Mataste a un Alcalde Investido y obtuviste [votes] votos extra esta ronda!</string>
     <string name="DivaniMods.Role.Councillor.Notification.KilledMayor">¡Mataste a un Alcalde y obtuviste [votes] votos extra esta ronda!</string>
     <string name="DivaniMods.Role.Councillor.Notification.KilledKnightedPlayer">¡Mataste a un Caballero y obtuviste [votes] votos extra esta ronda!</string>
     <string name="DivaniMods.Role.Councillor.Meeting.CurrentVotes">Votos actuales: [votes]</string>
     <!-- Opciones del Concejal -->
     <string name="DivaniMods.Options.Councillor.GainsAllVotes">Obtener votos de Caballeros y Alcaldes</string>
-<!-- Bloqueador -->
+    <!-- Bloqueador -->
     <string name="DivaniMods.Role.Deadlock">Bloqueador</string>
     <string name="DivaniMods.Role.Deadlock.Description">¡Bloquea las tareas!</string>
     <string name="DivaniMods.Role.Deadlock.MedDescription">Desactiva temporalmente todas las tareas de los Tripulantes con Bloqueo.</string>
@@ -462,8 +483,8 @@
     <string name="DivaniMods.Options.Deadlock.LockdownEffects.TasksOnly">Solo tareas</string>
     <string name="DivaniMods.Options.Deadlock.LockdownEffects.DoorsOnly">Solo puertas</string>
     <string name="DivaniMods.Options.Deadlock.LockdownEffects.Both">Ambos</string>
-<!-- NEUTRALES -->
-<!-- Cupido -->
+    <!-- NEUTRALES -->
+    <!-- Cupido -->
     <string name="DivaniMods.Role.Cupid">Cupido</string>
     <string name="DivaniMods.Role.Cupid.Description">¡Reparte el amor!</string>
     <string name="DivaniMods.Role.Cupid.MedDescription">Empareja a dos jugadores como Enamorados y protégelos de la muerte con Bendecir.</string>
@@ -501,7 +522,7 @@
     <string name="DivaniMods.Options.Cupid.LoversKnowCupid">Enamorados conocen a Cupido</string>
     <string name="DivaniMods.Options.Cupid.CupidKnowsLoverRoles">Cupido conoce sus roles</string>
     <string name="DivaniMods.Options.Cupid.ProtectSeparately">Proteger por separado</string>
-<!-- Demoledor -->
+    <!-- Demoledor -->
     <string name="DivaniMods.Role.Demolitionist">Demoledor</string>
     <string name="DivaniMods.Role.Demolitionist.Description">¡La bomba ha sido plantada!</string>
     <string name="DivaniMods.Role.Demolitionist.MedDescription">Planta bombas en consolas y detona suficientes para ganar.</string>
@@ -553,7 +574,7 @@
     <string name="DivaniMods.Options.Demolitionist.WinOutcome.EndsGame">Termina la partida</string>
     <string name="DivaniMods.Options.Demolitionist.WinOutcome.KillOnePlayer">Mata a un jugador</string>
     <string name="DivaniMods.Options.Demolitionist.WinOutcome.Nothing">Nada</string>
-<!-- Inocente -->
+    <!-- Inocente -->
     <string name="DivaniMods.Role.Innocent">Inocente</string>
     <string name="DivaniMods.Role.Innocent.Description">¡Juro que yo no fui!</string>
     <string name="DivaniMods.Role.Innocent.MedDescription">Obliga a un jugador a matarte y haz que lo expulsen en la próxima reunión para ganar.</string>
@@ -569,7 +590,7 @@
     <string name="DivaniMods.Options.Innocent.WinOutcome.EndsGame">Termina la partida</string>
     <string name="DivaniMods.Options.Innocent.WinOutcome.KillOnePlayer">Mata a un jugador</string>
     <string name="DivaniMods.Options.Innocent.WinOutcome.Nothing">Nada</string>
-<!-- Oportunista -->
+    <!-- Oportunista -->
     <string name="DivaniMods.Role.Opportunist">Oportunista</string>
     <string name="DivaniMods.Role.Opportunist.Description">¡Aprovéchate de los votos ajenos!</string>
     <string name="DivaniMods.Role.Opportunist.MedDescription">Acumula los votos contra los jugadores que votes y reúne suficientes para ganar.</string>
@@ -590,7 +611,7 @@
     <string name="DivaniMods.Options.Opportunist.WinOutcome.EndsGame">Termina la partida</string>
     <string name="DivaniMods.Options.Opportunist.WinOutcome.KillOnePlayer">Mata a un jugador</string>
     <string name="DivaniMods.Options.Opportunist.WinOutcome.Nothing">Nada</string>
-<!-- Médico de la Peste -->
+    <!-- Médico de la Peste -->
     <string name="DivaniMods.Role.PlagueDoctor">Médico de la Peste</string>
     <string name="DivaniMods.Role.PlagueDoctor.Description">¡Cof, cof! ¡Propaga la peste!</string>
     <string name="DivaniMods.Role.PlagueDoctor.MedDescription">Infecta jugadores y propaga la peste hasta infectar a todos los jugadores vivos.</string>
@@ -618,7 +639,7 @@
     <string name="DivaniMods.Options.PlagueDoctor.WinOutcome.EndsGame">Termina la partida</string>
     <string name="DivaniMods.Options.PlagueDoctor.WinOutcome.KillOnePlayer">Mata a un jugador</string>
     <string name="DivaniMods.Options.PlagueDoctor.WinOutcome.Nothing">Nada</string>
-<!-- Frag -->
+    <!-- Frag -->
     <string name="DivaniMods.Role.Frag">Frag</string>
     <string name="DivaniMods.Role.Frag.Description">¡Toma, sostén esto!</string>
     <string name="DivaniMods.Role.Frag.MedDescription">Dale una granada a un jugador. Quien la tenga cuando acabe el tiempo morirá.</string>
@@ -641,7 +662,7 @@
     <string name="DivaniMods.Options.Frag.OnTimelordRewind">Al rebobinar el tiempo</string>
     <string name="DivaniMods.Options.Frag.OnTimelordRewind.Pause">Pausar temporizador</string>
     <string name="DivaniMods.Options.Frag.OnTimelordRewind.Rewind">Rebobinar temporizador</string>
-<!-- Monstruo -->
+    <!-- Monstruo -->
     <string name="DivaniMods.Role.Monster">Monstruo</string>
     <string name="DivaniMods.Role.Monster.Description">¡Devóralos a todos!</string>
     <string name="DivaniMods.Role.Monster.MedDescription">Devora jugadores para atraparlos. Sobrevive hasta la próxima reunión para matar a todos los que hayas devorado.</string>
@@ -656,7 +677,7 @@
     <string name="DivaniMods.Options.Monster.DevourCooldown">Recarga de Devorar</string>
     <string name="DivaniMods.Options.Monster.DevourCooldownIncreasePerDevour">Recarga extra por víctima</string>
     <string name="DivaniMods.Options.Monster.MaxDevouredPerRound">Máx. jugadores devorados</string>
-<!-- Ladrón -->
+    <!-- Ladrón -->
     <string name="DivaniMods.Role.Thief">Ladrón</string>
     <string name="DivaniMods.Role.Thief.Description">¡Róbalo todo!</string>
     <string name="DivaniMods.Role.Thief.MedDescription">Roba modificadores de otros jugadores y mata hasta ser el último con vida.</string>
@@ -684,7 +705,7 @@
     <string name="DivaniMods.Options.Thief.StealingLoverHeartbreaksVictim">Robar Enamorado rompe vínculo</string>
     <string name="DivaniMods.Options.Thief.CanVent">Puede usar ductos</string>
     <string name="DivaniMods.Options.Thief.CanStealAllianceModifiers">Puede robar mods de alianza</string>
-<!-- Observador -->
+    <!-- Observador -->
     <string name="DivaniMods.Role.Watcher">Observador</string>
     <string name="DivaniMods.Role.Watcher.Description">¡Luz verde... luz roja!</string>
     <string name="DivaniMods.Role.Watcher.MedDescription">Inicia Luz Roja, Luz Verde y mata a quien se mueva durante Luz Roja.</string>
@@ -723,7 +744,7 @@
     <string name="DivaniMods.Options.Watcher.DisableEmergencyButton">Desactivar botón de emergencia</string>
     <string name="DivaniMods.Options.Watcher.GhostwalkersMustFreeze">Caminantes deben detenerse</string>
     <string name="DivaniMods.Options.Watcher.CanVent">Puede usar ductos</string>
-<!-- Duelista -->
+    <!-- Duelista -->
     <string name="DivaniMods.Role.Duelist">Duelista</string>
     <string name="DivaniMods.Role.Duelist.Description">¡ES HORA DEL D-D-D-D-DUELO!</string>
     <string name="DivaniMods.Role.Duelist.MedDescription">Desafía a otros jugadores y gana suficientes duelos para vencer.</string>
@@ -757,35 +778,218 @@
     <string name="DivaniMods.Options.Duelist.SpawnType.Close">Cerca</string>
     <string name="DivaniMods.Options.Duelist.SpawnType.Far">Lejos</string>
     <string name="DivaniMods.Options.Duelist.SpawnType.Random">Aleatoria</string>
-<!-- MODIFICADORES -->
-<!-- TRIPULANTE -->
-<!-- Maldito -->
+
+    <!-- Camaleón -->
+    <string name="DivaniMods.Role.Chameleon">Camaleón</string>
+    <string name="DivaniMods.Role.Chameleon.Description">¡Mézclate con las sombras!</string>
+    <string name="DivaniMods.Role.Chameleon.MedDescription">¡Camúflate para moverte a escondidas y reunir información!</string>
+    <string name="DivaniMods.Role.Chameleon.LongDescription">Usa tu habilidad Camuflaje para volverte invisible&#10;y reunir información.</string>
+    <string name="DivaniMods.Role.Chameleon.AdvancedDescription">El Camaleón es un Tripulante Investigativo que puede usar su habilidad para volverse invisible temporalmente para todos los demás jugadores. Mientras está invisible, el Camaleón obtiene un aumento de velocidad y, si los ajustes lo permiten, puede usar ductos. Idea de mystic_haze2</string>
+    <string name="DivaniMods.Role.Chameleon.Ability.Camouflage">Camuflaje</string>
+    <string name="DivaniMods.Role.Chameleon.Ability.Camouflage.Description">Camúflate para volverte invisible. Mientras seas invisible, obtienes un aumento de velocidad y podrás usar ductos si los ajustes lo permiten.</string>
+    <string name="DivaniMods.Role.Chameleon.Notification.Uncamouflage">Quitar</string>
+    <string name="DivaniMods.Role.Chameleon.Notification.Camouflaged">Camuflado</string>
+    <!-- Opciones de Camaleón -->
+    <string name="DivaniMods.Options.Chameleon.Uses">Máx. usos de Camuflaje</string>
+    <string name="DivaniMods.Options.Chameleon.Cooldown">Recarga de Camuflaje</string>
+    <string name="DivaniMods.Options.Chameleon.Duration">Duración de Camuflaje</string>
+    <string name="DivaniMods.Options.Chameleon.SpeedBoost">Aumento de velocidad al camuflarse</string>
+    <string name="DivaniMods.Options.Chameleon.CanVent">Puede usar ductos camuflado</string>
+    <string name="DivaniMods.Options.Chameleon.TaskUses">Obtener camuflajes con tareas</string>
+
+    <!-- Descifrador -->
+    <string name="DivaniMods.Role.Decryptor">Descifrador</string>
+    <string name="DivaniMods.Role.Decryptor.Description">¡Descifra y engaña!</string>
+    <string name="DivaniMods.Role.Decryptor.MedDescription">Completa tareas para revelar las letras de los roles de los jugadores.</string>
+    <string name="DivaniMods.Role.Decryptor.LongDescription">Completa tareas para revelar letras de los roles con los que empezaron los jugadores&#10;y descifra los códigos revueltos.</string>
+    <string name="DivaniMods.Role.Decryptor.AdvancedDescription">El Descifrador es un Tripulante Investigativo que puede completar tareas para revelar poco a poco las letras de los roles originales de los jugadores. Si los ajustes lo permiten, los malvados pueden recibir un aviso de la presencia del Descifrador. El Descifrador solo descifra los roles con los que los jugadores empezaron la partida, no necesariamente los que tienen ahora.</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.RevealedLetter">¡Revelaste una letra del rol de todos!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.EvilsAlert">¡El Descifrador está descubriendo tu verdadera identidad, detenlo!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.EvilsAlertEgo">¡El Descifrador [icon][egotist] está descubriendo la identidad de todos, ayúdalo a derrotar a la Tripulación!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.CrewAlertEgo">¡El Descifrador [icon][egotist] está descubriendo la identidad de todos, detenlo antes de que derrote a la Tripulación!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.ExposedAlert">¡Los demás ya saben de tu presencia!</string>
+    <!-- Opciones del Descifrador -->
+    <string name="DivaniMods.Options.Decryptor.TasksPerLetter">Tareas por letra revelada</string>
+    <string name="DivaniMods.Options.Decryptor.AlertImpostors">Avisar a Impostores del Descifrador</string>
+    <string name="DivaniMods.Options.Decryptor.AlertNeutrals">Avisar a Neutrales del Descifrador</string>
+    <string name="DivaniMods.Options.Decryptor.LettersForAlert">Letras reveladas para avisar a Malvados</string>
+    <string name="DivaniMods.Options.Decryptor.ExtraShortTasks">Tareas cortas extra</string>
+    <string name="DivaniMods.Options.Decryptor.ExtraLongTasks">Tareas largas extra</string>
+    <!-- Inspector -->
+    <string name="DivaniMods.Role.Inspector">Inspector</string>
+    <string name="DivaniMods.Role.Inspector.Description">¡Inspecciona las mentiras!</string>
+    <string name="DivaniMods.Role.Inspector.MedDescription">Comprueba los roles de los jugadores y revélalos.</string>
+    <string name="DivaniMods.Role.Inspector.LongDescription">Inspecciona jugadores durante la reunión&#10;y revélalos si conoces su rol.</string>
+    <string name="DivaniMods.Role.Inspector.AdvancedDescription">El Inspector es un Tripulante Investigativo que puede Inspeccionar jugadores durante la reunión para saber si tienen cierto rol. Si acierta, puede publicar su rol para que todos lo vean.</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Inspect">Inspeccionar</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Inspect.Description">Inspecciona a un jugador durante la reunión para comprobar con un menú de adivinanza si tiene cierto rol.</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Publish">Publicar</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Publish.Description">Revela a todos el rol de un jugador que inspeccionaste con éxito. Si el jugador es Ególatra, los malvados podrán ver que lo es.</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Forge">Falsificar</string>
+    <string name="DivaniMods.Role.Inspector.Ability.Forge.Description">Solo aplica a un Inspector con modificador de alianza. Puedes falsificar el rol de alguien para publicarlo como el rol que quieras.</string>
+    <string name="DivaniMods.Role.Inspector.Notification.InspectsRemaining">inspecciones usadas esta ronda.</string>
+    <string name="DivaniMods.Role.Inspector.Notification.InspectFalse">[player] no parece ser [role].</string>
+    <string name="DivaniMods.Role.Inspector.Notification.InspectTrue">¡[player] parece ser [role]! Ya puedes publicar tus resultados sobre este jugador.</string>
+    <string name="DivaniMods.Role.Inspector.Notification.PublishedWithIcon">([icon]Publicado)</string>
+    <string name="DivaniMods.Role.Inspector.Notification.Published">(Publicado)</string>
+    <string name="DivaniMods.Role.Inspector.Notification.ChatFeedbackTitle">Informe de inspección</string>
+    <string name="DivaniMods.Role.Inspector.Notification.ChatFeedbackMessage">¡El Inspector reveló que tu rol es [icon][role]!</string>
+    <string name="DivaniMods.Role.Inspector.Notification.PublishedWithInspectorIcon">([insp]Publicado)</string>
+    <string name="DivaniMods.Role.Inspector.Notification.NewPublishFull">〘[icon][role]〙</string>
+    <string name="DivaniMods.Role.Inspector.Notification.NewPublishIcon">〘[icon]〙</string>
+    <string name="DivaniMods.Role.Inspector.Notification.CompactPublish">〘[insp] - [icon]〙</string>
+    <string name="DivaniMods.Role.Inspector.Notification.InformationWasPublished">Se publicó información sobre [player].</string>
+    <string name="DivaniMods.Role.Inspector.Notification.WillPublish">Se publicará información sobre [player] al inicio de la próxima reunión.</string>
+    <!-- Opciones del Inspector -->
+    <string name="DivaniMods.Options.Inspector.InspectUsesPerMeeting">Inspecciones por reunión</string>
+    <string name="DivaniMods.Options.Inspector.CanInspectSamePersonTwice">Inspeccionar al mismo jugador en la misma ronda</string>
+    <string name="DivaniMods.Options.Inspector.CanInspectSameRoleTwice">Inspeccionar el mismo rol en la misma ronda</string>
+    <string name="DivaniMods.Options.Inspector.PublishUses">Máx. usos de Publicar</string>
+    <string name="DivaniMods.Options.Inspector.InspectableRoles">Roles inspeccionables</string>
+    <string name="DivaniMods.Options.Inspector.InspectableRolesEnumCrewmate">Tripulantes</string>
+    <string name="DivaniMods.Options.Inspector.InspectableRolesEnumNonCrewmate">No Tripulantes</string>
+    <string name="DivaniMods.Options.Inspector.InspectableRolesEnumAll">Todos los roles</string>
+    <string name="DivaniMods.Options.Inspector.PublishAllianceMods">Publicar muestra modificadores de alianza</string>
+    <string name="DivaniMods.Options.Inspector.CrewVariantsAreCorrect">Variantes Tripulantes de roles malvados son publicables</string>
+    <string name="DivaniMods.Options.Inspector.DelayPublishes">Retrasar publicaciones a la próxima reunión</string>
+
+    <!-- Diplomático -->
+    <string name="DivaniMods.Role.Diplomat">Diplomático</string>
+    <string name="DivaniMods.Role.Diplomat.Description">¡Manipula los votos a tu favor!</string>
+    <string name="DivaniMods.Role.Diplomat.MedDescription">Manipula votos y revélate para obtener inmunidad política.</string>
+    <string name="DivaniMods.Role.Diplomat.LongDescription">Durante la reunión, puedes manipular votos&#10;y revelarte para ser inmune a la votación.</string>
+    <string name="DivaniMods.Role.Diplomat.AdvancedDescription">El Diplomático es un Impostor Superior que puede manipular la reunión. Puede elegir a un jugador para manipularlo y hacer que vote por quien votó el Diplomático. También puede revelarse para obtener inmunidad política, lo que además le permite manipular a dos jugadores a la vez. Sin embargo, abandonará la partida tras cierto número de reuniones después de revelarse.</string>
+    <string name="DivaniMods.Role.Diplomat.Ability.Manipulate">Manipular</string>
+    <string name="DivaniMods.Role.Diplomat.Ability.Manipulate.Description">Elige a alguien durante la reunión para manipularlo y cambiar su voto por el tuyo. Si estás revelado, puedes manipular a dos jugadores a la vez.</string>
+    <string name="DivaniMods.Role.Diplomat.Ability.Reveal">Revelarse</string>
+    <string name="DivaniMods.Role.Diplomat.Ability.Reveal.Description">Revélate a todos los jugadores para obtener inmunidad política en la reunión; tu recarga de matar aumenta y tu manipulación mejora. Te irás cierta cantidad de rondas después de revelarte.</string>
+    <string name="DivaniMods.Role.Diplomat.Notification.MoreKills">¡Necesitas [required] asesinato(s) más para revelarte!</string>
+    <string name="DivaniMods.Role.Diplomat.Notification.Revealed">¡El Diplomático se reveló! Ahora es inmune a la votación.</string>
+    <string name="DivaniMods.Role.Diplomat.Notification.WillLeaveSoon">¡Dejarás la nave después de [meetings] reunión(es)!</string>
+    <string name="DivaniMods.Role.Diplomat.Notification.WillLeaveNow">¡Dejarás la nave al terminar esta reunión!</string>
+    <string name="DivaniMods.Role.Diplomat.Notification.HasLeft">El Diplomático fue desterrado de la nave.</string>
+    <!-- Opciones del Diplomático -->
+    <string name="DivaniMods.Options.Diplomat.KillsRequired">Asesinatos para revelarse</string>
+    <string name="DivaniMods.Options.Diplomat.MeetingsToLeave">Reuniones antes de irse tras revelarse</string>
+    <string name="DivaniMods.Options.Diplomat.PostRevealKCDIncrease">Recarga de matar extra tras revelarse</string>
+    <string name="DivaniMods.Options.Diplomat.PostRevealVision">Visión tras revelarse</string>
+    <string name="DivaniMods.Options.Diplomat.PostRevealCanVent">Puede usar ductos tras revelarse</string>
+
+    <!-- Ritualista -->
+    <string name="DivaniMods.Role.Ritualist">Ritualista</string>
+    <string name="DivaniMods.Role.Ritualist.Description">¡Conoce el rol y realiza el ritual!</string>
+    <string name="DivaniMods.Role.Ritualist.MedDescription">Adivina los roles de los jugadores para marcarlos para eliminación.</string>
+    <string name="DivaniMods.Role.Ritualist.LongDescription">Realiza un ritual para adivinar el rol de un jugador. Si aciertas, lo marcas para eliminación;&#10;si fallas, tu recarga aumenta.</string>
+    <string name="DivaniMods.Role.Ritualist.AdvancedDescription">El Ritualista es un rol Impostor Asesino que puede realizar rituales para adivinar los roles de otros jugadores. Si acierta, el jugador queda marcado para eliminación; si falla, su recarga aumenta. Según los ajustes, la eliminación ocurre durante las reuniones o de inmediato.</string>
+    <string name="DivaniMods.Role.Ritualist.Ability.Ritual">Ritual</string>
+    <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Elige a un jugador y adivina su rol. Si aciertas, queda marcado para eliminación; si fallas, tu recarga aumenta.</string>
+    <string name="DivaniMods.Role.Ritualist.Ability.Eliminate">Eliminar</string>
+    <string name="DivaniMods.Role.Ritualist.Ability.Eliminate.Description">Elimina a los jugadores cuyo rol adivinaste correctamente.</string>
+    <string name="DivaniMods.Role.Ritualist.Notification.Elimination">[player] fue eliminado.</string>
+    <string name="DivaniMods.Role.Ritualist.Notification.RitualSuccess">¡Adivinaste correctamente el rol de [player]!</string>
+    <string name="DivaniMods.Role.Ritualist.Notification.RitualFail">Fallaste al adivinar el rol de [player]. No es [role].</string>
+    <string name="DivaniMods.Role.Ritualist.Notification.BloodSlows">Se te hiela la sangre... Tu próximo ritual tardará más.</string>
+    <string name="DivaniMods.Role.Ritualist.Notification.EliminationsRemaining">eliminaciones restantes</string>
+    <!-- Opciones del Ritualista -->
+    <string name="DivaniMods.Options.Ritualist.MaxEliminations">Máx. de eliminaciones</string>
+    <string name="DivaniMods.Options.Ritualist.RitualCooldown">Recarga de Ritual</string>
+    <string name="DivaniMods.Options.Ritualist.CooldownIncrease">Recarga extra por ritual fallido</string>
+    <string name="DivaniMods.Options.Ritualist.RitualDeathType">Cuándo eliminar a los adivinados</string>
+    <string name="DivaniMods.Options.Ritualist.RitualDeathTypeEnumInMeeting">En las reuniones</string>
+    <string name="DivaniMods.Options.Ritualist.RitualDeathTypeEnumInRound">De inmediato</string>
+    <string name="DivaniMods.Options.Ritualist.CanRitCI">Puede adivinar Tripulantes Investigativos</string>
+
+    <!-- Disruptor -->
+    <string name="DivaniMods.Role.Disruptor">Disruptor</string>
+    <string name="DivaniMods.Role.Disruptor.Description">¡Mira cómo arde el mapa!</string>
+    <string name="DivaniMods.Role.Disruptor.MedDescription">Con cada asesinato, se activa un sabotaje aleatorio.</string>
+    <string name="DivaniMods.Role.Disruptor.LongDescription">Activa sabotajes al matar. Los sabotajes pueden acumularse&#10;y tu recarga de matar es más rápida durante ellos.</string>
+    <string name="DivaniMods.Role.Disruptor.AdvancedDescription">El Disruptor es un Impostor Superior que activa un sabotaje aleatorio al matar. Los sabotajes pueden acumularse uno sobre otro. Su recarga de matar es menor durante los sabotajes.</string>
+    <string name="DivaniMods.Options.Disruptor.CanVent">Puede usar ductos</string>
+    <string name="DivaniMods.Options.Disruptor.CanSabotage">Puede sabotear normalmente</string>
+    <string name="DivaniMods.Options.Disruptor.SabEnumAlways">Siempre</string>
+    <string name="DivaniMods.Options.Disruptor.SabEnumNever">Nunca</string>
+    <string name="DivaniMods.Options.Disruptor.SabEnumWhenSolo">Cuando está solo</string>
+    <string name="DivaniMods.Options.Disruptor.SabotageKillCooldownSpeedMultiplier">Multiplicador de recarga durante sabotaje</string>
+    
+    <!-- Apostador -->
+    <string name="DivaniMods.Role.Bookie">Apostador</string>
+    <string name="DivaniMods.Role.Bookie.Description">¡Apuesta todo!</string>
+    <string name="DivaniMods.Role.Bookie.MedDescription">Empiezas con [uses] usos de habilidad. Obtienes un uso extra cada [kills] asesinatos.</string>
+    <string name="DivaniMods.Role.Bookie.LongDescription">Gira la ruleta para obtener un efecto aleatorio hasta la próxima reunión.&#10;Todos los efectos son solo para ti.</string>
+    <string name="DivaniMods.Role.Bookie.Ability.Roll">Girar</string>
+    <string name="DivaniMods.Role.Bookie.Ability.Roll.Description">Gira la ruleta para obtener un efecto aleatorio que dura hasta la próxima reunión.</string>
+    <string name="DivaniMods.Role.Bookie.Ability.SpinWheel">Girar la ruleta</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Vision">Visión</string>
+    <string name="DivaniMods.Role.Bookie.Effect.LowerCooldown">Menos recarga</string>
+    <string name="DivaniMods.Role.Bookie.Effect.MoreCooldown">Más recarga</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Hallucinations">Alucinaciones</string>
+    <string name="DivaniMods.Role.Bookie.Effect.BorrowedSupportAbility">Habilidad aleatoria</string>
+    <string name="DivaniMods.Role.Bookie.Effect.ReducedVision">Visión reducida</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Drunk">Borracho</string>
+    <string name="DivaniMods.Role.Bookie.Effect.ShuffledNames">Nombres mezclados</string>
+    <string name="DivaniMods.Role.Bookie.Effect.LightHeadedness">Mareo</string>
+    <string name="DivaniMods.Role.Bookie.Effect.ADHD">TDAH</string>
+    <string name="DivaniMods.Role.Bookie.Effect.SafetyNet">Red de seguridad</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Ping">Ping</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Scammed">1,000 Modificadores</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Buff">Mejora</string>
+    <string name="DivaniMods.Role.Bookie.Effect.Debuff">Penalización</string>
+    <string name="DivaniMods.Role.Bookie.Effect.HighStakes">Todo o nada</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.Cooldown">Recarga de Girar: &lt;seconds&gt; s</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.StartingUses">Usos iniciales: &lt;uses&gt;</string>
+    <string name="DivaniMods.Role.Bookie.Advanced.KillsPerExtraUse">Asesinatos por uso extra: &lt;kills&gt;</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Vision">Tienes más visión durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.LowerCooldown">Tienes menos recarga durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.MoreCooldown">Tienes más recarga durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Hallucinations">Durante &lt;rounds&gt; ronda(s) podrías ver jugadores falsos, oír pasos cercanos o escuchar una falsa alarma de emergencia.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.BorrowedSupportAbility">Obtuviste una habilidad aleatoria de Impostor de Apoyo durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.ReducedVision">Tienes visión reducida durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Drunk">Estás borracho durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.ShuffledNames">Los nombres de los jugadores están mezclados durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.LightHeadedness">Cada paso sacude un poco tu pantalla durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.ADHD">Tu velocidad y tus habilidades serán impredecibles durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.SafetyNet">Tu próximo giro convertirá un resultado negativo en uno positivo.</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Ping">Recibirás avisos de la ubicación de los Tripulantes durante &lt;rounds&gt; ronda(s).</string>
+    <string name="DivaniMods.Role.Bookie.Notification.Effect.Scammed">¡Te estafaron! No recibiste ningún modificador.</string>
+    <string name="DivaniMods.Role.Bookie.SafetyNet.Reroll">¡Red de seguridad! Volviendo a girar por un efecto positivo...</string>
+    <!-- Opciones del Apostador -->
+    <string name="DivaniMods.Options.Bookie.RollCooldown">Recarga de Girar</string>
+    <string name="DivaniMods.Options.Bookie.StartingUses">Usos iniciales</string>
+    <string name="DivaniMods.Options.Bookie.KillsPerExtraUse">Asesinatos por uso extra</string>
+    <string name="DivaniMods.Options.Bookie.MaxSpinsPerRound">Máx. de giros por ronda</string>
+    <string name="DivaniMods.Options.Bookie.PositiveEffectSlots">Efectos positivos en la ruleta</string>
+    <string name="DivaniMods.Options.Bookie.NegativeEffectSlots">Efectos negativos en la ruleta</string>
+    <string name="DivaniMods.Options.Bookie.PositiveEffectRounds">Rondas que duran los efectos positivos</string>
+    <string name="DivaniMods.Options.Bookie.NegativeEffectRounds">Rondas que duran los efectos negativos</string>
+    <string name="DivaniMods.Options.Bookie.EnableLightHeadedness">Activar efecto de Mareo</string>
+    <!-- MODIFICADORES -->
+    <!-- TRIPULANTE -->
+    <!-- Maldito -->
     <string name="DivaniMods.Modifier.Cursed">Maldito</string>
-<!-- Venganza -->
+    <!-- Venganza -->
     <string name="DivaniMods.Modifier.Revenge">Venganza</string>
     <string name="DivaniMods.Modifier.Revenge.Time">[seconds] s</string>
     <string name="DivaniMods.Modifier.Revenge.Timer">Venganza: [time]</string>
-<!-- Ilusión -->
+    <!-- Ilusión -->
     <string name="DivaniMods.Modifier.Illusion">Ilusión</string>
     <string name="DivaniMods.Modifier.Illusion.Notification">¡Un Mago te cubrió con una Ilusión, ocultándote de los asesinos!</string>
     <string name="DivaniMods.Modifier.Illusion.Timer">Ilusión</string>
-<!-- Escudo Eléctrico -->
+    <!-- Escudo Eléctrico -->
     <string name="DivaniMods.Modifier.ShockShield">Escudo Eléctrico</string>
-<!-- Segunda Lista de Tareas -->
+    <!-- Segunda Lista de Tareas -->
     <string name="DivaniMods.Modifier.TaskListTwo">2da Lista de Tareas</string>
-<!-- Marca del Localizador -->
+    <!-- Marca del Localizador -->
     <string name="DivaniMods.Modifier.LocatorMark">Bullicioso</string>
     <string name="DivaniMods.Modifier.LocatorMark.Notification">El Localizador te marcó como Bullicioso</string>
-<!-- Pasos Sangrientos -->
+    <!-- Pasos Sangrientos -->
     <string name="DivaniMods.Modifier.BloodyFootsteps">Pasos sangrientos</string>
-<!-- JUEGO -->
-<!-- Renegado -->
+    <!-- JUEGO -->
+    <!-- Renegado -->
     <string name="DivaniMods.Modifier.Betrayer">Renegado</string>
     <string name="DivaniMods.Modifier.Betrayer.IntroInfo">Cambia el cuchillo por una varita</string>
     <string name="DivaniMods.Modifier.Betrayer.ShortName">Ren</string>
-    <string name="DivaniMods.Modifier.Betrayer.Description">Ya no ganas con los Impostores.
-    Sobrevive a ellos y a los demás asesinos,
-    luego acaba con el resto para ganar solo.</string>
+    <string name="DivaniMods.Modifier.Betrayer.Description">Ya no ganas con los Impostores.&#10;Sobrevive a ellos y a los demás asesinos,&#10;luego acaba con el resto para ganar solo.</string>
     <string name="DivaniMods.Modifier.Betrayer.AdvancedDescription">El Renegado es un Impostor que se volvió contra su propio equipo. Gana como un Neutral Asesino: debe ser el último asesino con vida y alcanzar mayoría. Los Impostores no pueden ganar por mayoría mientras viva un Renegado, y este puede matar a otros Impostores.</string>
 
     <!-- Opciones del Renegado -->
@@ -794,20 +998,24 @@
     <string name="DivaniMods.Options.Betrayer.KillCooldown">Recarga de Matar</string>
     <string name="DivaniMods.Options.Betrayer.RevealAtPlayersLeftDuoImp">Revelar restantes (2 Imp.)</string>
     <string name="DivaniMods.Options.Betrayer.RevealAtPlayersLeftMultiImp">Revelar restantes (3+ Imp.)</string>
-<!-- Renegado Revelado -->
+    <!-- Renegado Revelado -->
     <string name="DivaniMods.Modifier.BetrayerRevealed">Renegado Revelado</string>
     <string name="DivaniMods.Modifier.BetrayerRevealed.Notification.Revealed">Los Impostores conocen tu ubicación como &lt;color=[color]&gt;Renegado&lt;/color&gt;. ¡Mantente alerta!</string>
     <string name="DivaniMods.Modifier.BetrayerRevealed.Notification.Impostors">¡[player] los ha traicionado todo este tiempo! Maten al &lt;color=[color]&gt;Renegado&lt;/color&gt; antes de que les robe la victoria.</string>
-<!-- Trampa para Osos -->
-    <string name="DivaniMods.Modifier.BearTrap">Trampa para Osos</string> <string name="DivaniMods.Modifier.BearTrap.IntroInfo">Atrapa a tu asesino al morir.</string> <string name="DivaniMods.Modifier.BearTrap.Description">Al morir, tu asesino queda inmóvil por [seconds] segundos y no puede reportar tu cuerpo.</string>
+    <!-- Trampa para Osos -->
+    <string name="DivaniMods.Modifier.BearTrap">Trampa para Osos</string>
+    <string name="DivaniMods.Modifier.BearTrap.IntroInfo">Atrapa a tu asesino al morir.</string>
+    <string name="DivaniMods.Modifier.BearTrap.Description">Al morir, tu asesino queda inmóvil por [seconds] segundos y no puede reportar tu cuerpo.</string>
     <string name="DivaniMods.Modifier.BearTrap.Notification.Caught">Una Trampa para Osos te atrapó durante [seconds] segundos</string>
     <!-- Opciones de Trampa para Osos -->
     <string name="DivaniMods.Options.BearTrap.FreezeDuration">Duración de inmovilización</string>
-<!-- Punto Ciego -->
+    <!-- Punto Ciego -->
     <string name="DivaniMods.Modifier.Blindspot">Punto Ciego</string>
     <string name="DivaniMods.Modifier.Blindspot.IntroInfo">Mira cámaras sin encender sus luces.</string>
     <string name="DivaniMods.Modifier.Blindspot.Description">Las luces de las cámaras no se encienden cuando las usas.</string>
-<!-- Sangriento -->
+    <string name="DivaniMods.Options.Modifier.Blindspot.Amount">Cantidad de Puntos Ciegos</string>
+    <string name="DivaniMods.Options.Modifier.Blindspot.Chance">Probabilidad de Punto Ciego</string>
+    <!-- Sangriento -->
     <string name="DivaniMods.Modifier.Bloody">Sangriento</string>
     <string name="DivaniMods.Modifier.Bloody.IntroInfo">Tu asesino deja huellas rojas al matarte.</string>
     <string name="DivaniMods.Modifier.Bloody.Description">Al morir, tu asesino deja huellas rojas durante un breve tiempo.</string>
@@ -819,15 +1027,15 @@
     <string name="DivaniMods.Options.Bloody.SingleFootprintFade">Desvanecimiento de huella</string>
     <string name="DivaniMods.Options.Bloody.FootprintDuration">Duración de huellas</string>
     <string name="DivaniMods.Options.Bloody.ShowFootprintVent">Huellas cerca de ductos</string>
-<!-- Incompetente -->
+    <!-- Incompetente -->
     <string name="DivaniMods.Modifier.Incompetent">Incompetente</string>
     <string name="DivaniMods.Modifier.Incompetent.IntroInfo">No puedes reparar sabotajes.</string>
     <string name="DivaniMods.Modifier.Incompetent.Description">No puedes reparar sabotajes. Sus consolas no se iluminarán ni funcionarán para ti.</string>
-<!-- Hábil -->
+    <!-- Hábil -->
     <string name="DivaniMods.Modifier.Skilled">Hábil</string>
     <string name="DivaniMods.Modifier.Skilled.IntroInfo">Repara sabotajes dobles por tu cuenta.</string>
     <string name="DivaniMods.Modifier.Skilled.Description">¡Puedes reparar por tu cuenta los sabotajes que requieren dos jugadores!</string>
-<!-- Retoño -->
+    <!-- Retoño -->
     <string name="DivaniMods.Modifier.Sprout">Retoño</string>
     <string name="DivaniMods.Modifier.Sprout.IntroInfo">Obtén un modificador de un cadáver.</string>
     <string name="DivaniMods.Modifier.Sprout.Description">Usa Recolectar cerca de un cadáver para obtener al azar uno de sus modificadores. Solo puede usarse una vez.</string>
@@ -835,44 +1043,42 @@
     <string name="DivaniMods.Modifier.Sprout.Ability.Collect.Description">Úsalo cerca de un cadáver para obtener al azar uno de sus modificadores.</string>
     <string name="DivaniMods.Modifier.Sprout.Notification.NoModifiersAvailable">¡No hay nuevos modificadores disponibles!</string>
     <string name="DivaniMods.Modifier.Sprout.Notification.Collected">¡Obtuviste [modifier]!</string>
-<!-- Fortachón -->
+    <!-- Fortachón -->
     <string name="DivaniMods.Modifier.Strong">Fortachón</string>
     <string name="DivaniMods.Modifier.Strong.IntroInfo">No pueden adivinarte en reuniones.</string>
     <string name="DivaniMods.Modifier.Strong.Description">No pueden adivinar tu rol durante las reuniones.</string>
-<!-- Anulado -->
+    <!-- Anulado -->
     <string name="DivaniMods.Modifier.Nullified">Anulado</string>
     <string name="DivaniMods.Modifier.Nullified.IntroInfo">Eres inmune a efectos negativos al matar.</string>
     <string name="DivaniMods.Modifier.Nullified.Description">Eres inmune a efectos negativos al matar (Cebo, Gélido, Enfermo, Sangriento, Consecuencias, Bullicioso, Trampa para Osos).</string>
     <string name="DivaniMods.Modifier.Nullified.Description.SilencesCelebrity">Matar a una Celebridad no anuncia su muerte.</string>
     <!-- Opciones de Anulado -->
     <string name="DivaniMods.Options.Nullified.SilencesCelebrity">Silencia a Celebridad</string>
-<!-- Despiadado -->
+    <!-- Despiadado -->
     <string name="DivaniMods.Modifier.Ruthless">Despiadado</string>
     <string name="DivaniMods.Modifier.Ruthless.IntroInfo">Tus asesinatos atraviesan escudos.</string>
     <string name="DivaniMods.Modifier.Ruthless.Description">Tus asesinatos atraviesan escudos. Contra Veterano o Escudo Eléctrico, ambos mueren.</string>
-<!-- Francotirador -->
+    <!-- Francotirador -->
     <string name="DivaniMods.Modifier.Sniper">Francotirador</string>
     <string name="DivaniMods.Modifier.Sniper.IntroInfo">Tienes mayor alcance para matar.</string>
     <string name="DivaniMods.Modifier.Sniper.Description">Mata sin teletransportarte. Tu alcance se multiplica por [multiplier]x, hasta la distancia larga.</string>
     <!-- Opciones del Francotirador -->
     <string name="DivaniMods.Options.Sniper.KillDistanceMultiplier">Multiplicador de alcance</string>
-<!-- Blindado -->
+    <!-- Blindado -->
     <string name="DivaniMods.Modifier.Armored">Blindado</string>
     <string name="DivaniMods.Modifier.Armored.IntroInfo">Sobrevives a varios ataques.</string>
-    <string name="DivaniMods.Modifier.Armored.Description.Singular">Sobrevives a [max] ataque.
-    Ataques resistidos: [survived] / [max]</string>
-    <string name="DivaniMods.Modifier.Armored.Description.Plural">Sobrevives a [max] ataques.
-    Ataques resistidos: [survived] / [max]</string>
+    <string name="DivaniMods.Modifier.Armored.Description.Singular">Sobrevives a [max] ataque.&#10;Ataques resistidos: [survived] / [max]</string>
+    <string name="DivaniMods.Modifier.Armored.Description.Plural">Sobrevives a [max] ataques.&#10;Ataques resistidos: [survived] / [max]</string>
     <!-- Opciones de Blindado -->
     <string name="DivaniMods.Options.Armored.AttacksToSurvive">Ataques que resiste</string>
     <string name="DivaniMods.Modifier.Armored.Notification.Broken">¡Tu armadura se rompió!</string>
-<!-- Frágil -->
+    <!-- Frágil -->
     <string name="DivaniMods.Modifier.Fragile">Frágil</string>
     <string name="DivaniMods.Modifier.Fragile.IntroInfo">Puedes romperte si alguien interactúa contigo...</string>
     <string name="DivaniMods.Modifier.Fragile.Description">¡Tienes un [chance]% de probabilidad de romperte si un jugador interactúa contigo!</string>
     <!-- Opciones de Frágil -->
     <string name="DivaniMods.Options.Fragile.ChanceToBreak">Probabilidad de romperse</string>
-<!-- Memento -->
+    <!-- Memento -->
     <string name="DivaniMods.Modifier.Memento">Memento</string>
     <string name="DivaniMods.Modifier.Memento.IntroInfo">Tu rol se revela al morir.</string>
     <string name="DivaniMods.Modifier.Memento.Description">Al morir, tu rol se revela a todos en las reuniones por el resto de la partida.</string>
@@ -881,13 +1087,13 @@
     <string name="DivaniMods.Options.Memento.ShowHeldModifiers">Mostrar modificadores</string>
     <string name="DivaniMods.Options.Memento.ShowIfEjected">Revelar al ser expulsado</string>
     <string name="DivaniMods.Options.Memento.PreventBaitPairing">Evitar combinación con Cebo</string>
-<!-- Mal Voto -->
+    <!-- Mal Voto -->
     <string name="DivaniMods.Modifier.Misvote">Mal Voto</string>
     <string name="DivaniMods.Modifier.Misvote.IntroInfo">Tu voto es aleatorio en cada reunión.</string>
     <string name="DivaniMods.Modifier.Misvote.Description">Tu voto es aleatorio en cada reunión. Votas normalmente, pero tus votos, incluso Omitir, se transfieren a un jugador al azar.</string>
     <!-- Opciones de Mal Voto -->
     <string name="DivaniMods.Options.Misvote.ProsecutorVotesRandom">Fiscal procesa al azar</string>
-<!-- Revoltijo (esta traducción no me convence) -->
+    <!-- Revoltijo (esta traducción no me convence) -->
     <string name="DivaniMods.Modifier.Shuffle">Revoltijo</string>
     <string name="DivaniMods.Modifier.Shuffle.IntroInfo">¡Mezcla las posiciones de todos!</string>
     <string name="DivaniMods.Modifier.Shuffle.Description">¡Mezcla las posiciones de todos! ([uses] usos restantes)</string>
@@ -899,7 +1105,7 @@
     <string name="DivaniMods.Options.Shuffle.ShuffleUses">Usos de Mezclar</string>
     <string name="DivaniMods.Options.Shuffle.ShuffleCooldown">Recarga de Mezclar</string>
     <string name="DivaniMods.Options.Shuffle.ShuffleDeadBodies">Mezclar cadáveres</string>
-<!-- Inserción Táctica -->
+    <!-- Inserción Táctica -->
     <string name="DivaniMods.Modifier.TacticalInsertion">Inserción Táctica</string>
     <string name="DivaniMods.Modifier.TacticalInsertion.IntroInfo">¡Marca dónde reaparecer tras la reunión!</string>
     <string name="DivaniMods.Modifier.TacticalInsertion.Description">Marca tu posición actual. Tras la próxima reunión, reaparecerás en el punto marcado.</string>
@@ -912,9 +1118,9 @@
     <!-- Opciones de Inserción Táctica -->
     <string name="DivaniMods.Options.TacticalInsertion.Uses">Usos de Inserción Táctica</string>
     <string name="DivaniMods.Options.TacticalInsertion.Cooldown">Recarga de Inserción Táctica</string>
-<!-- UAV Activo -->
+    <!-- UAV Activo -->
     <string name="DivaniMods.Modifier.UAVActive">UAV Activo</string>
-<!-- UAV -->
+    <!-- UAV -->
     <string name="DivaniMods.Modifier.UAV">UAV</string>
     <string name="DivaniMods.Modifier.UAV.IntroInfo">¡Usa un UAV para revelar a todos en el mapa!</string>
     <string name="DivaniMods.Modifier.UAV.Description">Solicita un UAV. Mientras esté activo, abre el mapa para ver la ubicación de todos.</string>
@@ -935,26 +1141,27 @@
     <string name="DivaniMods.Options.UAV.FriendliesShareVision">Aliados comparten mapa</string>
     <string name="DivaniMods.Options.UAV.RevealMode">Modo de revelación</string>
     <string name="DivaniMods.Options.UAV.RadarSweepInterval">Intervalo del radar</string>
-<!-- Recluta y Reclutador -->
+    <!-- Recluta y Reclutador -->
     <string name="DivaniMods.Modifier.RecruitCache">Recluta</string>
     <string name="DivaniMods.Modifier.RecruiterCache">Reclutador</string>
-<!-- Revelación de Enamorados de Cupido -->
+    <string name="DivaniMods.Role.Recruit.Notification.NoRolesAvailable">No hay roles disponibles para elegir.</string>
+    <string name="DivaniMods.Role.Recruiter.Notification.NoRolesAvailable">No hay roles disponibles para reclutar.</string>
+    <!-- Revelación de Enamorados de Cupido -->
     <string name="DivaniMods.Modifier.CupidLoverReveal">Revelación de Enamorados</string>
-<!-- Protección de Cupido -->
+    <!-- Protección de Cupido -->
     <string name="DivaniMods.Modifier.CupidProtect">Protegido</string>
-    <string name="DivaniMods.Modifier.CupidProtect.ShieldDescription">¡Cupido te protege!
-    No pueden matarte.</string>
-<!-- Infectado por la Peste -->
+    <string name="DivaniMods.Modifier.CupidProtect.ShieldDescription">¡Cupido te protege!&#10;No pueden matarte.</string>
+    <!-- Infectado por la Peste -->
     <string name="DivaniMods.Modifier.PlagueInfected">Infectado por la Peste</string>
-<!-- Vigilado -->
+    <!-- Vigilado -->
     <string name="DivaniMods.Modifier.WatcherWatched">Vigilado</string>
-<!-- OPCIONES -->
-<!-- Opciones de Divani Mods -->
+    <!-- OPCIONES -->
+    <!-- Opciones de Divani Mods -->
     <string name="DivaniMods.Options.Main">Divani Mods</string>
     <string name="DivaniMods.Options.Main.UseDutchMemeSoundpack">Usar sonidos meme holandeses</string>
     <string name="DivaniMods.Options.Main.RainbowCamoComms">Comms arcoíris</string>
-<!-- OPCIONES GENERALES DE MODIFICADORES -->
-<!-- Opciones de Modificadores Universales -->
+    <!-- OPCIONES GENERALES DE MODIFICADORES -->
+    <!-- Opciones de Modificadores Universales -->
     <string name="DivaniMods.Options.UniversalModifiers">Modificadores Universales</string>
     <string name="DivaniMods.Options.UniversalModifiers.Armored.Amount">Cantidad de Blindados</string>
     <string name="DivaniMods.Options.UniversalModifiers.Armored.Chance">Probabilidad de Blindado</string>
@@ -970,17 +1177,17 @@
     <string name="DivaniMods.Options.UniversalModifiers.TacticalInsertion.Chance">Probabilidad de Inserción Táctica</string>
     <string name="DivaniMods.Options.UniversalModifiers.UAV.Amount">Cantidad de UAV</string>
     <string name="DivaniMods.Options.UniversalModifiers.UAV.Chance">Probabilidad de UAV</string>
-<!-- Opciones de Modificadores Neutrales -->
+    <!-- Opciones de Modificadores Neutrales -->
     <string name="DivaniMods.Options.NeutralModifiers">Modificadores Neutrales</string>
     <string name="DivaniMods.Options.NeutralModifiers.Sniper.Amount">Cantidad de Francotiradores</string>
     <string name="DivaniMods.Options.NeutralModifiers.Sniper.Chance">Probabilidad de Francotirador</string>
-<!-- Opciones de Modificadores de Impostor -->
+    <!-- Opciones de Modificadores de Impostor -->
     <string name="DivaniMods.Options.ImpostorModifiers">Modificadores de Impostor</string>
     <string name="DivaniMods.Options.ImpostorModifiers.Nullified.Amount">Cantidad de Anulados</string>
     <string name="DivaniMods.Options.ImpostorModifiers.Nullified.Chance">Probabilidad de Anulado</string>
     <string name="DivaniMods.Options.ImpostorModifiers.Ruthless.Amount">Cantidad de Despiadados</string>
     <string name="DivaniMods.Options.ImpostorModifiers.Ruthless.Chance">Probabilidad de Despiadado</string>
-<!-- Opciones de Modificadores de Tripulante -->
+    <!-- Opciones de Modificadores de Tripulante -->
     <string name="DivaniMods.Options.CrewmateModifiers">Modificadores de Tripulante</string>
     <string name="DivaniMods.Options.CrewmateModifiers.BearTrap.Amount">Cantidad de Trampas para Osos</string>
     <string name="DivaniMods.Options.CrewmateModifiers.BearTrap.Chance">Probabilidad de Trampa para Osos</string>
@@ -996,8 +1203,26 @@
     <string name="DivaniMods.Options.CrewmateModifiers.Sprout.Chance">Probabilidad de Retoño</string>
     <string name="DivaniMods.Options.CrewmateModifiers.Strong.Amount">Cantidad de Fortachones</string>
     <string name="DivaniMods.Options.CrewmateModifiers.Strong.Chance">Probabilidad de Fortachón</string>
-<!-- Opciones de Modificadores de Alianza -->
+    <!-- Opciones de Modificadores de Alianza -->
     <string name="DivaniMods.Options.AllianceModifiers">Modificadores de Alianza</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Amount">Cantidad de Renegados</string>
     <string name="DivaniMods.Options.AllianceModifiers.Betrayer.Chance">Probabilidad de Renegado</string>
+    <!-- ??? -->
+    <string name="NeutralBenignTaskHeader">Neutral Benigno</string>
+    <string name="NeutralEvilTaskHeader">Neutral Malvado</string>
+    <string name="NeutralKillingTaskHeader">Neutral Asesino</string>
+    <string name="NeutralOutlierTaskHeader">Neutral Atípico</string>
+    <string name="StatsTaskCount">&lt;count&gt; tareas</string>
+    <string name="TouRolePlumberVentListTabText">Lista de ductos</string>
+    <string name="TouRolePlumberVentLabelTabText">Ducto de &lt;roomName&gt;</string>
+    <string name="TouRolePlumberVentRoundsTabText">&lt;roundsRemaining&gt; rondas restantes</string>
+    <string name="TouRolePlumberUnbuiltBarricadeTabText">Barricada sin construir</string>
+    <string name="TownOfUsMira.Role.BarkeeperRoleblock">Embriagar</string>
+    <string name="TownOfUsMira.Role.BlackmailerBlackmail">Extorsionar</string>
+    <string name="TownOfUsMira.Role.HypnotistHypnotize">Hipnotizar</string>
+    <string name="TownOfUsMira.Role.JanitorClean">Limpiar</string>
+    <string name="TownOfUsMira.Role.JanitorCleaning">Limpiando...</string>
+    <string name="TownOfUsMira.Role.UndertakerDrag">Arrastrar</string>
+    <string name="TownOfUsMira.Role.UndertakerDrop">Soltar</string>
+    <string name="TownOfUsMira.Role.VeteranAlert">Alerta</string>
 </resources>
