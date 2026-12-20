@@ -77,5 +77,4 @@ public enum DivaniRpcCalls : uint
     InspectorPublish = 304,
     DiplomatReveal = 305,
     RitualistRitualize = 306,
-    RitualistEliminate = 307,
 }
