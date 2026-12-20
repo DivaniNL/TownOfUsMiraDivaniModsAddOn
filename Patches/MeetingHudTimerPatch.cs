@@ -36,15 +36,6 @@ public static class MeetingHudTimerPatch
                     $"\n{insp.RoundInspects} / {(int)OptionGroupSingleton<InspectorOptions>.Instance.InspectsPerMeeting.Value} {MiraLocaleManager.Get("DivaniMods.Role.Inspector.Notification.InspectsRemaining")}";
 
                 break;
-            case RitualistRole rit:
-
-                if (OptionGroupSingleton<RitualistOptions>.Instance.DeathType.Value == (int)RitualistRitualDeathType.InMeeting)
-                {
-                    newText =
-                    $"\n{rit.StrikesLeft} / {(int)OptionGroupSingleton<RitualistOptions>.Instance.MaxEliminations.Value} {MiraLocaleManager.Get("DivaniMods.Role.Ritualist.Notification.EliminationsRemaining")}";
-                }
-
-                break;
         }
 
         if (newText != string.Empty)
