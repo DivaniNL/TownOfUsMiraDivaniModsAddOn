@@ -233,6 +233,8 @@
 <!-- Clockstopper Ability -->
     <string name="DivaniMods.Role.ClockstopperAbility.Name">Clockstopper Ability</string>
     <string name="DivaniMods.Role.ClockstopperAbility.Button">Reset</string>
+    <string name="DivaniMods.Role.ClockstopperAbility.WikiDescription">Reset the cooldowns of opposing players. Ends their active effects and resets their buttons and kill timer to full cooldown.</string>
+    <string name="DivaniMods.Role.ClockstopperAbility.TasksWikiDescription">Automatically resets the cooldowns of opposing players after completing tasks. Ends their active effects and resets their buttons and kill timer to full cooldown.</string>
     <string name="DivaniMods.Role.ClockstopperAbility.Notification.ResetByClockstopper">Your cooldowns were reset by the Time Lord.</string>
     <!-- Clockstopper Ability Options -->
     <string name="DivaniMods.Options.Clockstopper.Enabled">Enable Clockstopper Ability</string>
