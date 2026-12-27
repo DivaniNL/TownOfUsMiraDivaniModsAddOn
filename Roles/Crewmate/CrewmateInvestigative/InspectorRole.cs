@@ -52,9 +52,9 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     public DoomableType DoomHintType => DoomableType.Insight;
 
     public static Dictionary<PlayerControl, RoleBehaviour> InspectedPlayers { get; } = [];
-    public static List<RoleBehaviour> RoundInspectedRoles { get; } = [];
     private int playersPublished;
     public int RoundInspects { get; set; }
+    private bool InspectLockedThisMeeting;
 
     public string GetAdvancedDescription() =>
         MiraLocaleManager.Get("DivaniMods.Role.Inspector.AdvancedDescription") +
@@ -93,9 +93,9 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     {
         RoleBehaviourStubs.Initialize(this, player);
         InspectedPlayers.Clear();
-        RoundInspectedRoles.Clear();
         RoundInspects = 0;
         playersPublished = 0;
+        InspectLockedThisMeeting = false;
 
         inspectMenu = new MeetingMenu(
                 this,
@@ -135,9 +135,8 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
             uninspectable.RemoveModifier<InspectorUninspectableModifier>();
         }
 
-        RoundInspectedRoles.Clear();
-        
         RoundInspects = 0;
+        InspectLockedThisMeeting = false;
         var meeting = MeetingHud.Instance;
         if (Player.AmOwner && meeting != null && !Player.HasDied())
         {
@@ -291,11 +290,6 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
             return false;
         }
 
-        if (RoundInspectedRoles.Contains(role))
-        {
-            return false;
-        }
-
         var inspectable = (InspectorInspectableRoles)OptionGroupSingleton<InspectorOptions>.Instance.InspectableRoles.Value;
         if (role.GetRoleAlignment() is RoleAlignment.CrewmateInvestigative || role.GetRoleAlignment() is RoleAlignment.CrewmateKilling || role.GetRoleAlignment() is RoleAlignment.CrewmatePower || role.GetRoleAlignment() is RoleAlignment.CrewmateProtective || role.GetRoleAlignment() is RoleAlignment.CrewmateSupport)
         {
@@ -328,6 +322,11 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     public bool IsInspectExempt(PlayerVoteArea voteArea)
     {
         if (Player.HasModifier<JailedModifier>())
+        {
+            return true;
+        }
+
+        if (InspectLockedThisMeeting)
         {
             return true;
         }
@@ -505,15 +504,14 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
             notif.AdjustNotification();
 
-            if (!OptionGroupSingleton<InspectorOptions>.Instance.CanInspectSamePersonTwice.Value)
+            if (OptionGroupSingleton<InspectorOptions>.Instance.LockoutOnWrongInspect.Value)
             {
-                inspected.AddModifier<InspectorUninspectableModifier>();
+                InspectLockedThisMeeting = true;
+                RefreshButtons();
             }
-        }
 
-        if (!OptionGroupSingleton<InspectorOptions>.Instance.CanInspectSameRoleTwice)
-        {
-            RoundInspectedRoles.Add(inspectRole);
+            playersPublished++;
+            RefreshButtons();
         }
 
         RoundInspects++;
