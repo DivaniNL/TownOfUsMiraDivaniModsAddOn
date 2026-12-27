@@ -6,6 +6,7 @@ using MiraAPI.Networking;
 using MiraAPI.Translation;
 using MiraAPI.GameOptions;
 using DivaniMods.Assets;
+using DivaniMods.Modules.Monster;
 using DivaniMods.Networking.Crewmate.CrewmateKilling;
 using DivaniMods.Options;
 using DivaniMods.Roles.Crewmate.CrewmateAfterlife;
@@ -142,6 +143,13 @@ public static class RetributionistEvents
         }
 
         if (ExileController.Instance)
+        {
+            return false;
+        }
+
+        if (MonsterState.IsDigesting ||
+            MonsterState.IsEaten(target.PlayerId) ||
+            MonsterState.WasDigestedVictim(target.PlayerId))
         {
             return false;
         }
