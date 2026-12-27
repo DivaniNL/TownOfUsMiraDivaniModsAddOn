@@ -29,6 +29,12 @@ public static class InspectorEvents
         {
             inspecting.TryGetModifier<InspectorToBePublishedModifier>(out var mod);
 
+            if (inspecting.Data is null || inspecting.Data.IsDead)
+            {
+                inspecting.RpcRemoveModifier<InspectorToBePublishedModifier>();
+                continue;
+            }
+
             InspectorRole.RpcInspectorPublish(inspecting, mod.publishRoleId);
 
             inspecting.RpcRemoveModifier<InspectorToBePublishedModifier>();
