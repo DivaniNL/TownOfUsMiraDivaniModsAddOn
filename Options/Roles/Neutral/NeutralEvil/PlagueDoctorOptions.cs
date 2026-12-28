@@ -42,7 +42,7 @@ public sealed class PlagueDoctorOptions : AbstractOptionGroup<PlagueDoctorRole>
     public bool NotifyPlayersWhenInfectionClose { get; set; } = true;
 
     public ModdedNumberOption NotifyWhenUninfectedLeft { get; } = new(
-        "DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft", 1, 14, 1, 3, MiraNumberSuffixes.None, "0")
+        "DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft", 3f, 1f, 14f, 1f, MiraNumberSuffixes.None, "0")
     {
         Visible = () => OptionGroupSingleton<PlagueDoctorOptions>.Instance.NotifyPlayersWhenInfectionClose
     };
