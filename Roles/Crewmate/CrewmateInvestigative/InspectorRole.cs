@@ -52,7 +52,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     public DoomableType DoomHintType => DoomableType.Insight;
 
     public static Dictionary<PlayerControl, RoleBehaviour> InspectedPlayers { get; } = [];
-    private int playersPublished;
+    public int playersPublished { get; set; }
     public int RoundInspects { get; set; }
     private bool InspectLockedThisMeeting;
 
