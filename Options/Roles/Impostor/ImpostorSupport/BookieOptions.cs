@@ -12,26 +12,26 @@ public sealed class BookieOptions : AbstractOptionGroup<BookieRole>
     [ModdedNumberOption("DivaniMods.Options.Bookie.RollCooldown", 10f, 60f, 5f, MiraNumberSuffixes.Seconds)]
     public float RollCooldown { get; set; } = 30f;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.StartingUses", 0f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float StartingUses { get; set; } = 1f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.StartingUses", 0, 5, 1, MiraNumberSuffixes.None, "0")]
+    public int StartingUses { get; set; } = 1;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.KillsPerExtraUse", 1f, 3f, 1f, MiraNumberSuffixes.None)]
-    public float KillsPerExtraUse { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.KillsPerExtraUse", 1, 3, 1, MiraNumberSuffixes.None, "0")]
+    public int KillsPerExtraUse { get; set; } = 3;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.MaxSpinsPerRound", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float MaxSpinsPerRound { get; set; } = 2f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.MaxSpinsPerRound", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public int MaxSpinsPerRound { get; set; } = 2;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectSlots", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float PositiveEffectSlots { get; set; } = 5f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectSlots", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public int PositiveEffectSlots { get; set; } = 5;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectSlots", 1f, 7f, 1f, MiraNumberSuffixes.None)]
-    public float NegativeEffectSlots { get; set; } = 7f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectSlots", 1, 7, 1, MiraNumberSuffixes.None, "0")]
+    public int NegativeEffectSlots { get; set; } = 7;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectRounds", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float PositiveEffectRounds { get; set; } = 1f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.PositiveEffectRounds", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public int PositiveEffectRounds { get; set; } = 1;
 
-    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectRounds", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float NegativeEffectRounds { get; set; } = 1f;
+    [ModdedNumberOption("DivaniMods.Options.Bookie.NegativeEffectRounds", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public int NegativeEffectRounds { get; set; } = 1;
 
     [ModdedToggleOption("DivaniMods.Options.Bookie.EnableLightHeadedness")]
     public bool EnableLightHeadedness { get; set; } = true;

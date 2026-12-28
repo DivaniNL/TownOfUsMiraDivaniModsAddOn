@@ -29,12 +29,12 @@ public sealed class MentorOptions : AbstractOptionGroup<MentorRole>
     [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachRoundOne")]
     public bool CanTeachRoundOne { get; set; } = true;
 
-    [ModdedNumberOption("DivaniMods.Options.Mentor.TasksNeededToTeachAgain", 0f, 10f, 1f, MiraNumberSuffixes.None)]
+    [ModdedNumberOption("DivaniMods.Options.Mentor.TasksNeededToTeachAgain", 0, 10, 1, MiraNumberSuffixes.None, "0")]
     public float TasksNeededToTeachAgain { get; set; }
 
     [ModdedToggleOption("DivaniMods.Options.Mentor.CanTeachOnSamePlayerAgain")]
     public bool CanTeachOnSamePlayerAgain { get; set; } = true;
 
-    [ModdedNumberOption("DivaniMods.Options.Mentor.InsomniaRounds", 1f, 3f, 1f, MiraNumberSuffixes.None)]
-    public float InsomniaRounds { get; set; } = 1f;
+    [ModdedNumberOption("DivaniMods.Options.Mentor.InsomniaRounds", 1, 3, 1, MiraNumberSuffixes.None, "0")]
+    public float InsomniaRounds { get; set; } = 1;
 }

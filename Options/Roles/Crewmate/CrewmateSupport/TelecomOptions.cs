@@ -21,7 +21,9 @@ public sealed class TelecomOptions : AbstractOptionGroup<TelecomRole>
     public bool Anonymous { get; set; } = true;
 
     public ModdedEnumOption<TelecomTargetSelectionOptions> TargetSelection { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Telecom.TargetSelection"), TelecomTargetSelectionOptions.MidRound);
+        MiraLocaleManager.Get("DivaniMods.Options.Telecom.TargetSelection"), TelecomTargetSelectionOptions.MidRound,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Telecom.TargetSelection.MidRound", "DivaniMods.Options.Telecom.TargetSelection.Meeting"]);
 
     [ModdedNumberOption("DivaniMods.Options.Telecom.TransmissionDelay", 0f, 10f, 1f, MiraNumberSuffixes.Seconds)]
     public float TransmissionDelay { get; set; } = 3f;

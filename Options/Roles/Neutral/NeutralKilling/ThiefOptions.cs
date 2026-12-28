@@ -11,8 +11,8 @@ public sealed class ThiefOptions : AbstractOptionGroup<ThiefRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Thief", "Thief");
 
-    [ModdedNumberOption("DivaniMods.Options.Thief.MaxStolenModifiers", 1f, 15f, 1f, MiraNumberSuffixes.None)]
-    public float MaxStolenModifiers { get; set; } = 5f;
+    [ModdedNumberOption("DivaniMods.Options.Thief.MaxStolenModifiers", 1, 15, 1, MiraNumberSuffixes.None, "0")]
+    public float MaxStolenModifiers { get; set; } = 5;
 
     [ModdedNumberOption("DivaniMods.Options.Thief.KillCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float KillCooldown { get; set; } = 25f;

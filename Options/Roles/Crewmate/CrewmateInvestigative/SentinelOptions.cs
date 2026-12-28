@@ -11,8 +11,8 @@ public sealed class SentinelOptions : AbstractOptionGroup<SentinelRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Sentinel", "Sentinel");
 
-    [ModdedNumberOption("DivaniMods.Options.Sentinel.MaxBeacons", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float MaxBeacons { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Sentinel.MaxBeacons", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float MaxBeacons { get; set; } = 3;
 
     [ModdedNumberOption("DivaniMods.Options.Sentinel.PlaceBeaconCooldown", 5f, 60f, 5f, MiraNumberSuffixes.Seconds)]
     public float PlaceBeaconCooldown { get; set; } = 15f;

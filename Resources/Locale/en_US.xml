@@ -483,10 +483,10 @@
     <string name="DivaniMods.Options.Recruiter.RecruiterCanChangeRole">Recruiter Can Choose A New Role After Recruiting</string>
     <string name="DivaniMods.Options.Recruiter.RemoveExistingRoles">Role Change Can't Pick Existing Impostor Roles</string>
 
-    <string name="DivaniMods.Options.Recruiter.RecruitGuess">Changed Role Must Be Guessed As</string>
-    <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalRole">Original Role</string>
+    <string name="DivaniMods.Options.Recruiter.RecruitGuess">Must Be Guessed As</string>
+    <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalRole">Recruit/Recruiter</string>
     <string name="DivaniMods.Options.Recruiter.RecruitGuess.NewRole">New Role</string>
-    <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalOrNewRole">Original Or New Role</string>
+    <string name="DivaniMods.Options.Recruiter.RecruitGuess.OriginalOrNewRole">Recruit/Recruiter Or New Role</string>
 <!-- Recruit -->
     <string name="DivaniMods.Role.Recruit">Recruit</string>
     <string name="DivaniMods.Role.Recruit.Description">You were recruited! Pick your new role.</string>
@@ -591,6 +591,7 @@
         <string name="DivaniMods.Options.Ritualist.RitualDeathTypeEnumInMeeting">During Meetings</string>
         <string name="DivaniMods.Options.Ritualist.RitualDeathTypeEnumInRound">Immediately</string>
         <string name="DivaniMods.Options.Ritualist.CanRitCI">Can Guess Crewmate Investigative Roles</string>
+        <string name="DivaniMods.Options.Ritualist.MoreUses">Get More Uses From Kills</string>
 <!-- Disruptor -->
     <string name="DivaniMods.Role.Disruptor">Disruptor</string>
     <string name="DivaniMods.Role.Disruptor.Description">Watch the map burn!</string>
@@ -1204,7 +1205,7 @@
     <string name="DivaniMods.Options.Deathnote.NotesRevealedOnDeath">Reveal Notes On Death</string>
     <string name="DivaniMods.Options.Deathnote.SuicideTriggersNotes">Suicide Triggers Notes</string>
     <string name="DivaniMods.Options.Mentor.NotifyTargetOfRoleOnAttempt">Notify Target Of Attempted Role</string>
-    <string name="DivaniMods.Role.Bookie.MedDescription">Start with [uses] ability uses. Gain an extra use every [kills] kills.</string>
+    <string name="DivaniMods.Role.Bookie.MedDescription">Spin a wheel to give yourself a random effect.</string>
     <string name="DivaniMods.Role.Deathnote.Notification.Noted">Noted</string>
     <string name="DivaniMods.Role.Deathnote.Notification.NotesTriggered">Your notes have been triggered!</string>
     <string name="DivaniMods.Role.Recruit.Notification.NoRolesAvailable">No roles are available to choose.</string>

@@ -19,11 +19,11 @@ public sealed class DomesmithOptions : AbstractOptionGroup<DomesmithRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Domesmith", "Domesmith");
 
-    [ModdedNumberOption("DivaniMods.Options.Domesmith.Charges", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float Charges { get; set; } = 2f;
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.Charges", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float Charges { get; set; } = 2;
 
-    [ModdedNumberOption("DivaniMods.Options.Domesmith.UsesPerTasks", 0f, 15f, 1f, "0", "Off", MiraNumberSuffixes.None)]
-    public float UsesPerTasks { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Domesmith.UsesPerTasks", 0, 15, 1, "0", "Off", MiraNumberSuffixes.None)]
+    public float UsesPerTasks { get; set; } = 3;
 
     [ModdedNumberOption("DivaniMods.Options.Domesmith.DomeSize", 0.05f, 1f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
     public float DomeSize { get; set; } = 0.25f;

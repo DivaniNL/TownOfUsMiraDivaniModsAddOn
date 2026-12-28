@@ -38,10 +38,14 @@ public sealed class CupidOptions : AbstractOptionGroup<CupidRole>
     public float ProtectDuration { get; set; } = 10f;
 
     public ModdedEnumOption<CupidProtectShowOptions> ShowProtect { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect"), CupidProtectShowOptions.CupidAndLovers);
+        MiraLocaleManager.Get("DivaniMods.Options.Cupid.ShowProtect"), CupidProtectShowOptions.CupidAndLovers,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Cupid.ShowProtect.Cupid", "DivaniMods.Options.Cupid.ShowProtect.CupidAndLovers", "DivaniMods.Options.Cupid.ShowProtect.Everyone"]);
 
     public ModdedEnumOption<CupidBecomeOptions> OnLoverDeath { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath"), CupidBecomeOptions.Amnesiac);
+        MiraLocaleManager.Get("DivaniMods.Options.Cupid.OnLoverDeath"), CupidBecomeOptions.Amnesiac,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Cupid.OnLoverDeath.Crew", "DivaniMods.Options.Cupid.OnLoverDeath.Amnesiac", "DivaniMods.Options.Cupid.OnLoverDeath.Survivor", "DivaniMods.Options.Cupid.OnLoverDeath.Mercenary", "DivaniMods.Options.Cupid.OnLoverDeath.Jester", "DivaniMods.Options.Cupid.OnLoverDeath.CupidDies"]);
 
     [ModdedToggleOption("DivaniMods.Options.Cupid.CupidRevivedOnLoversRevive")]
     public bool CupidRevivedOnLoversRevive { get; set; }

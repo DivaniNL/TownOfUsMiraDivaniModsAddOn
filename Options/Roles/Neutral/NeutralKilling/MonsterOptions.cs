@@ -25,6 +25,6 @@ public sealed class MonsterOptions : AbstractOptionGroup<MonsterRole>
     [ModdedNumberOption("DivaniMods.Options.Monster.DevourCooldownIncreasePerDevour", 0f, 30f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float DevourCooldownIncreasePerDevour { get; set; } = 5f;
 
-    [ModdedNumberOption("DivaniMods.Options.Monster.MaxDevouredPerRound", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
+    [ModdedNumberOption("DivaniMods.Options.Monster.MaxDevouredPerRound", 0, 15, 1, MiraNumberSuffixes.None, "0", true)]
     public float MaxDevouredPerRound { get; set; }
 }

@@ -14,8 +14,8 @@ public sealed class PlagueDoctorOptions : AbstractOptionGroup<PlagueDoctorRole>
     [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float InfectCooldown { get; set; } = 25f;
 
-    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.MaxInfections", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float MaxInfections { get; set; } = 2f;
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.MaxInfections", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float MaxInfections { get; set; } = 2;
 
     [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectDistance", 0.4f, 2f, 0.2f, MiraNumberSuffixes.Multiplier)]
     public float InfectDistance { get; set; } = 1f;
@@ -41,10 +41,15 @@ public sealed class PlagueDoctorOptions : AbstractOptionGroup<PlagueDoctorRole>
     [ModdedToggleOption("DivaniMods.Options.PlagueDoctor.NotifyPlayersWhenInfectionClose")]
     public bool NotifyPlayersWhenInfectionClose { get; set; } = true;
 
-    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft", 1, 14, 1, MiraNumberSuffixes.None)]
-    public float NotifyWhenUninfectedLeft { get; set; } = 3;
+    public ModdedNumberOption NotifyWhenUninfectedLeft { get; } = new(
+        "DivaniMods.Options.PlagueDoctor.NotifyWhenUninfectedLeft", 1, 14, 1, 3, MiraNumberSuffixes.None, "0")
+    {
+        Visible = () => OptionGroupSingleton<PlagueDoctorOptions>.Instance.NotifyPlayersWhenInfectionClose
+    };
 
     public ModdedEnumOption<NeutralEvilWinOutcome> WinOutcome { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.PlagueDoctor.WinOutcome"),
-        NeutralEvilWinOutcome.EndsGame);
+        NeutralEvilWinOutcome.EndsGame,
+        allowedValues: null,
+        values: ["DivaniMods.Options.PlagueDoctor.WinOutcome.EndsGame", "DivaniMods.Options.PlagueDoctor.WinOutcome.KillOnePlayer", "DivaniMods.Options.PlagueDoctor.WinOutcome.Nothing"]);
 }

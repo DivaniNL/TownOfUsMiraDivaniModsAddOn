@@ -25,5 +25,7 @@ public sealed class InnocentOptions : AbstractOptionGroup<InnocentRole>
 
     public ModdedEnumOption<NeutralEvilWinOutcome> WinOutcome { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Innocent.WinOutcome"),
-        NeutralEvilWinOutcome.EndsGame);
+        NeutralEvilWinOutcome.EndsGame,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Innocent.WinOutcome.EndsGame", "DivaniMods.Options.Innocent.WinOutcome.KillOnePlayer", "DivaniMods.Options.Innocent.WinOutcome.Nothing"]);
 }

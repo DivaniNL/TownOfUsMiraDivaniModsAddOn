@@ -17,8 +17,8 @@ public sealed class DeathnoteOptions : AbstractOptionGroup<DeathnoteRole>
     [ModdedNumberOption("DivaniMods.Options.Deathnote.NoteDuration", 0f, 120f, 5f, "0", "Permanent", MiraNumberSuffixes.Seconds)]
     public float NoteDuration { get; set; }
 
-    [ModdedNumberOption("DivaniMods.Options.Deathnote.MaxNotes", 1f, 10f, 1f, MiraNumberSuffixes.None)]
-    public float MaxNotes { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Deathnote.MaxNotes", 1, 10, 1, MiraNumberSuffixes.None, "0")]
+    public float MaxNotes { get; set; } = 3;
 
     [ModdedToggleOption("DivaniMods.Options.Deathnote.NotesRevealedOnDeath")]
     public bool NotesRevealedOnDeath { get; set; } = true;

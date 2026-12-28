@@ -22,9 +22,9 @@ public sealed class BookieRole(IntPtr cppPtr)
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Bookie", "Bookie");
     public string LocaleKey => "Bookie";
     public string RoleDescription => MiraLocaleManager.Get("DivaniMods.Role.Bookie.Description");
-    public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Bookie.MedDescription")
-        .Replace("[uses]", ((int)OptionGroupSingleton<BookieOptions>.Instance.StartingUses).ToString())
-        .Replace("[kills]", ((int)OptionGroupSingleton<BookieOptions>.Instance.KillsPerExtraUse).ToString());
+    public string RoleMedDescription => MiraLocaleManager.Get("DivaniMods.Role.Bookie.MedDescription");
+        //.Replace("[uses]", ((int)OptionGroupSingleton<BookieOptions>.Instance.StartingUses).ToString())
+        //.Replace("[kills]", ((int)OptionGroupSingleton<BookieOptions>.Instance.KillsPerExtraUse).ToString());
     public string RoleLongDescription => MiraLocaleManager.Get("DivaniMods.Role.Bookie.LongDescription")
         .Replace("[uses]", ((int)OptionGroupSingleton<BookieOptions>.Instance.StartingUses).ToString())
         .Replace("[kills]", ((int)OptionGroupSingleton<BookieOptions>.Instance.KillsPerExtraUse).ToString());

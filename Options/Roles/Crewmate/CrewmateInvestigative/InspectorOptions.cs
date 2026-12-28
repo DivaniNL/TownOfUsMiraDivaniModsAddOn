@@ -18,13 +18,13 @@ public class InspectorOptions : AbstractOptionGroup<InspectorRole>
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Inspector", "Inspector");
 
     public ModdedNumberOption InspectsPerMeeting { get; } = new(
-        "DivaniMods.Options.Inspector.InspectUsesPerMeeting", 3f, 1f, 5f, 1f, MiraNumberSuffixes.None);
+        "DivaniMods.Options.Inspector.InspectUsesPerMeeting", 3, 1, 5, 1, MiraNumberSuffixes.None, "0");
 
     public ModdedToggleOption LockoutOnWrongInspect { get; } =
         new("DivaniMods.Options.Inspector.LockoutOnWrongInspect", true);
 
     public ModdedNumberOption MaxPublishUses { get; } = new(
-        "DivaniMods.Options.Inspector.PublishUses", 2f, 1f, 5f, 1f, MiraNumberSuffixes.None);
+        "DivaniMods.Options.Inspector.PublishUses", 2, 1, 5, 1, MiraNumberSuffixes.None, "0");
 
     public ModdedEnumOption<InspectorInspectableRoles> InspectableRoles { get; } = new(
         "DivaniMods.Options.Inspector.InspectableRoles", InspectorInspectableRoles.AllRoles,

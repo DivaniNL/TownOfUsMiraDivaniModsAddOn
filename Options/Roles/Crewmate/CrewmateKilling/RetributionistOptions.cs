@@ -52,8 +52,8 @@ public class RetributionistOptions : AbstractRoleOptionGroup<RetributionistRole>
     [ModdedEnumOption<VengefulSoulVisibility>("DivaniMods.Options.Retributionist.VengefulSoulVisibleTo")]
     public VengefulSoulVisibility SoulVisibleTo { get; set; } = VengefulSoulVisibility.All;
 
-    [ModdedNumberOption("DivaniMods.Options.Retributionist.MaximumRevenges", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float MaximumRevenges { get; set; } = 1f;
+    [ModdedNumberOption("DivaniMods.Options.Retributionist.MaximumRevenges", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float MaximumRevenges { get; set; } = 1;
 
     [ModdedToggleOption("DivaniMods.Options.Retributionist.ReturnAfterRevenge")]
     public bool ReturnAfterRevenge { get; set; } = true;

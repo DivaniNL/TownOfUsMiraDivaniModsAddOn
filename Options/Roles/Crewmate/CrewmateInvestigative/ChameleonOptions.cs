@@ -13,7 +13,7 @@ public class ChameleonOptions : AbstractOptionGroup<ChameleonRole>
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Chameleon", "Chameleon");
 
     public ModdedNumberOption MaxCamouflages { get; } = new(
-        "DivaniMods.Options.Chameleon.Uses", 10f, 0f, 15f, 1f, MiraNumberSuffixes.None, "0", true);
+        "DivaniMods.Options.Chameleon.Uses", 10, 0, 15, 1, MiraNumberSuffixes.None, "0", true);
 
     public ModdedNumberOption CamouflageCooldown { get; } = new(
         "DivaniMods.Options.Chameleon.Cooldown", 20f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);

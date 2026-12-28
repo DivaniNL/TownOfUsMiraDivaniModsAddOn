@@ -34,20 +34,22 @@ public sealed class MageOptions : AbstractOptionGroup<MageRole>
     [ModdedNumberOption("DivaniMods.Options.Mage.SpellCooldown", 10f, 90f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float SpellCooldown { get; set; } = 25f;
 
-    [ModdedNumberOption("DivaniMods.Options.Mage.MaxShockShieldUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
-    public float MaxShockShieldUses { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxShockShieldUses", 0, 15, 1, MiraNumberSuffixes.None, "0", true)]
+    public float MaxShockShieldUses { get; set; } = 3;
 
-    [ModdedNumberOption("DivaniMods.Options.Mage.MaxEnergizeUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
-    public float MaxEnergizeUses { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxEnergizeUses", 0, 15, 1, MiraNumberSuffixes.None, "0", true)]
+    public float MaxEnergizeUses { get; set; } = 3;
 
-    [ModdedNumberOption("DivaniMods.Options.Mage.MaxIllusionUses", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
-    public float MaxIllusionUses { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Mage.MaxIllusionUses", 0, 15, 1, MiraNumberSuffixes.None, "0", true)]
+    public float MaxIllusionUses { get; set; } = 3;
 
     [ModdedNumberOption("DivaniMods.Options.Mage.ShockShieldDuration", 5f, 30f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float ShockShieldDuration { get; set; } = 12.5f;
 
     public ModdedEnumOption<ShockShieldVisibility> ShockShieldVisibleTo { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo"), ShockShieldVisibility.MageAndTarget);
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.ShockShieldVisibleTo"), ShockShieldVisibility.MageAndTarget,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mage.ShockShieldVisibleTo.Mage", "DivaniMods.Options.Mage.ShockShieldVisibleTo.MageAndTarget", "DivaniMods.Options.Mage.ShockShieldVisibleTo.Teammates"]);
 
     [ModdedToggleOption("DivaniMods.Options.Mage.MageNotifiedOnAttack")]
     public bool MageNotifiedOnAttack { get; set; } = true;
@@ -56,10 +58,14 @@ public sealed class MageOptions : AbstractOptionGroup<MageRole>
     public bool ShockShieldReactsToInteractions { get; set; } = true;
 
     public ModdedEnumOption<EnergizeTiming> EnergizeApplyTiming { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming"), EnergizeTiming.AfterMeeting);
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeApplyTiming"), EnergizeTiming.AfterMeeting,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mage.EnergizeApplyTiming.AfterDelay", "DivaniMods.Options.Mage.EnergizeApplyTiming.AfterMeeting"]);
 
     public ModdedEnumOption<EnergizeNeutralBenignMode> EnergizeNeutralBenign { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign"), EnergizeNeutralBenignMode.Nerf);
+        MiraLocaleManager.Get("DivaniMods.Options.Mage.EnergizeNeutralBenign"), EnergizeNeutralBenignMode.Nerf,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mage.EnergizeNeutralBenign.Removed", "DivaniMods.Options.Mage.EnergizeNeutralBenign.Added", "DivaniMods.Options.Mage.EnergizeNeutralBenign.Ignored"]);
 
     [ModdedNumberOption("DivaniMods.Options.Mage.EnergizeDelay", 0f, 15f, 0.5f, MiraNumberSuffixes.Seconds)]
     public float EnergizeDelay { get; set; } = 3f;

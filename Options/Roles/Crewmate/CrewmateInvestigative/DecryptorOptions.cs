@@ -13,7 +13,7 @@ public class DecryptorOptions : AbstractOptionGroup<DecryptorRole>
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Decryptor", "Decryptor");
 
     public ModdedNumberOption TasksPerLetter { get; } = new(
-        "DivaniMods.Options.Decryptor.TasksPerLetter", 1f, 1f, 3f, 1f, MiraNumberSuffixes.None);
+        "DivaniMods.Options.Decryptor.TasksPerLetter", 1, 1, 3, 1, MiraNumberSuffixes.None, "0");
 
     public ModdedToggleOption AlertImpostors { get; } =
         new("DivaniMods.Options.Decryptor.AlertImpostors", true);
@@ -22,18 +22,18 @@ public class DecryptorOptions : AbstractOptionGroup<DecryptorRole>
         new("DivaniMods.Options.Decryptor.AlertNeutrals", true);
 
     public ModdedNumberOption LettersForAlert { get; } = new(
-        "DivaniMods.Options.Decryptor.LettersForAlert", 3f, 1f, 10f, 1f, MiraNumberSuffixes.None)
+        "DivaniMods.Options.Decryptor.LettersForAlert", 3, 1, 10, 1, MiraNumberSuffixes.None, "0")
     {
         Visible = () => OptionGroupSingleton<DecryptorOptions>.Instance.AlertImpostors ||
             OptionGroupSingleton<DecryptorOptions>.Instance.AlertNeutrals
     };
 
     public ModdedNumberOption PlayersPerLetter { get; } = new(
-        "DivaniMods.Options.Decryptor.PlayersPerLetter", 4f, 1f, 10f, 1f, MiraNumberSuffixes.None, "0.#");
+        "DivaniMods.Options.Decryptor.PlayersPerLetter", 4, 1, 10, 1, MiraNumberSuffixes.None, "0.#");
 
     public ModdedNumberOption ExtraShortTasks { get; } = new(
-        "DivaniMods.Options.Decryptor.ExtraShortTasks", 3f, 0f, 5f, 1f, MiraNumberSuffixes.None);
+        "DivaniMods.Options.Decryptor.ExtraShortTasks", 3, 0, 5, 1, MiraNumberSuffixes.None, "0");
 
     public ModdedNumberOption ExtraLongTasks { get; } = new(
-        "DivaniMods.Options.Decryptor.ExtraLongTasks", 2f, 0f, 5f, 1f, MiraNumberSuffixes.None);
+        "DivaniMods.Options.Decryptor.ExtraLongTasks", 2, 0, 5, 1, MiraNumberSuffixes.None, "0");
 }

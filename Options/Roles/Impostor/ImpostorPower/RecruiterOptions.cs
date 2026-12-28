@@ -24,5 +24,7 @@ public sealed class RecruiterOptions : AbstractOptionGroup<RecruiterRole>
 
     public ModdedEnumOption<CacheRoleGuess> RecruitGuess { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Recruiter.RecruitGuess"),
-        CacheRoleGuess.ActiveRole);
+        CacheRoleGuess.ActiveRole,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Recruiter.RecruitGuess.OriginalRole", "DivaniMods.Options.Recruiter.RecruitGuess.NewRole", "DivaniMods.Options.Recruiter.RecruitGuess.OriginalOrNewRole"]);
 }

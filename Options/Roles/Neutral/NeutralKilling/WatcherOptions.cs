@@ -23,8 +23,8 @@ public sealed class WatcherOptions : AbstractOptionGroup<WatcherRole>
     [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightGracePeriod", 0f, 1.5f, 0.1f, MiraNumberSuffixes.Seconds)]
     public float RedLightGracePeriod { get; set; } = 0.4f;
 
-    [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightGreenLightLoops", 1f, 4f, 1f, MiraNumberSuffixes.None)]
-    public float RedLightGreenLightLoops { get; set; } = 2f;
+    [ModdedNumberOption("DivaniMods.Options.Watcher.RedLightGreenLightLoops", 1, 4, 1, MiraNumberSuffixes.None, "0")]
+    public float RedLightGreenLightLoops { get; set; } = 2;
 
     [ModdedNumberOption("DivaniMods.Options.Watcher.KillCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float KillCooldown { get; set; } = 25f;
@@ -32,11 +32,11 @@ public sealed class WatcherOptions : AbstractOptionGroup<WatcherRole>
     [ModdedNumberOption("DivaniMods.Options.Watcher.WatchCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float WatchCooldown { get; set; } = 25f;
 
-    [ModdedNumberOption("DivaniMods.Options.Watcher.InitialWatchCharges", 0f, 5f, 1f, MiraNumberSuffixes.None)]
+    [ModdedNumberOption("DivaniMods.Options.Watcher.InitialWatchCharges", 0, 5, 1, MiraNumberSuffixes.None, "0")]
     public float InitialWatchCharges { get; set; }
 
-    [ModdedNumberOption("DivaniMods.Options.Watcher.KillsPerExtraCharge", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float KillsPerExtraCharge { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Watcher.KillsPerExtraCharge", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float KillsPerExtraCharge { get; set; } = 3;
 
     [ModdedToggleOption("DivaniMods.Options.Watcher.InstantKillOnMovement")]
     public bool InstantKillOnMovement { get; set; } = true;

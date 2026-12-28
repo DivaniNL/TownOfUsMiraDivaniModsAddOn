@@ -28,14 +28,14 @@ public sealed class MoleOptions : AbstractOptionGroup<MoleRole>
     [ModdedNumberOption("DivaniMods.Options.Mole.DigCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float DigCooldown { get; set; } = 25f;
 
-    [ModdedNumberOption("DivaniMods.Options.Mole.MaxVents", 1f, 6f, 1f, MiraNumberSuffixes.None)]
-    public float MaxVents { get; set; } = 4f;
+    [ModdedNumberOption("DivaniMods.Options.Mole.MaxVents", 1, 6, 1, MiraNumberSuffixes.None, "0")]
+    public float MaxVents { get; set; } = 4;
 
     [ModdedToggleOption("DivaniMods.Options.Mole.EarnMoreVents")]
     public bool EarnMoreVents { get; set; }
 
-    [ModdedNumberOption("DivaniMods.Options.Mole.TasksPerVent", 1f, 5f, 1f, MiraNumberSuffixes.None)]
-    public float TasksPerVent { get; set; } = 3f;
+    [ModdedNumberOption("DivaniMods.Options.Mole.TasksPerVent", 1, 5, 1, MiraNumberSuffixes.None, "0")]
+    public float TasksPerVent { get; set; } = 3;
 
     [ModdedNumberOption("DivaniMods.Options.Mole.VentTimeLimit", 1f, 15f, 1f, MiraNumberSuffixes.Seconds)]
     public float VentTimeLimit { get; set; } = 10f;
@@ -43,14 +43,18 @@ public sealed class MoleOptions : AbstractOptionGroup<MoleRole>
     [ModdedNumberOption("DivaniMods.Options.Mole.VentCooldown", 1f, 15f, 1f, MiraNumberSuffixes.Seconds)]
     public float VentCooldown { get; set; } = 10f;
 
-    [ModdedNumberOption("DivaniMods.Options.Mole.VentRoundDuration", 0f, 15f, 1f, "0", "∞", MiraNumberSuffixes.None)]
-    public float VentRoundDuration { get; set; } = 2f;
+    [ModdedNumberOption("DivaniMods.Options.Mole.VentRoundDuration", 0, 15, 1, MiraNumberSuffixes.None, "0")]
+    public float VentRoundDuration { get; set; } = 2;
 
     public ModdedEnumOption<MoleVentUsage> VentUsage { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mole.VentUsage"), MoleVentUsage.Anyone);
+        MiraLocaleManager.Get("DivaniMods.Options.Mole.VentUsage"), MoleVentUsage.Anyone,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mole.VentUsage.Crewmates", "DivaniMods.Options.Mole.VentUsage.Anyone", "DivaniMods.Options.Mole.VentUsage.Mole"]);
 
     public ModdedEnumOption<MoleVentVisibility> VentVisibility { get; set; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Mole.VentVisibility"), MoleVentVisibility.Immediate);
+        MiraLocaleManager.Get("DivaniMods.Options.Mole.VentVisibility"), MoleVentVisibility.Immediate,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mole.VentVisibility.Immediate", "DivaniMods.Options.Mole.VentVisibility.AfterUse", "DivaniMods.Options.Mole.VentVisibility.AfterNextMeeting"]);
 
     [ModdedNumberOption("DivaniMods.Options.Mole.DigDelay", 0f, 10f, 0.5f, MiraNumberSuffixes.Seconds)]
     public float DigDelay { get; set; } = 3f;
