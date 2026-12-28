@@ -13,13 +13,10 @@ public class RitualistOptions : AbstractOptionGroup<RitualistRole>
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Ritualist", "Ritualist");
 
     public ModdedNumberOption RitualUses { get; } = new(
-        "Ritual Uses", 3f, 1f, 15f, 1f, MiraNumberSuffixes.None);
+        "Ritual Uses", 3, 1, 15, 1, MiraNumberSuffixes.None);
 
     public ModdedNumberOption RitualCooldown { get; } =
         new("DivaniMods.Options.Ritualist.RitualCooldown", 25f, 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds);
-    
-    public ModdedNumberOption RitualDelay { get; } =
-        new("RitualDelay", 2.5f, 1f, 10f, 0.5f, MiraNumberSuffixes.Seconds);
 
     public ModdedToggleOption EliminateCI { get; } =
         new("DivaniMods.Options.Ritualist.CanRitCI", true);

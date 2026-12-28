@@ -33,7 +33,7 @@ public static class MeetingHudTimerPatch
         {
             case InspectorRole insp:
                 newText =
-                    $"\n{insp.RoundInspects} / {(int)OptionGroupSingleton<InspectorOptions>.Instance.InspectsPerMeeting.Value} {MiraLocaleManager.Get("DivaniMods.Role.Inspector.Notification.InspectsRemaining")}";
+                    $"\n{insp.RoundInspects} / {(int)OptionGroupSingleton<InspectorOptions>.Instance.InspectsPerMeeting.Value} {MiraLocaleManager.Get("DivaniMods.Role.Inspector.Notification.InspectsRemaining")}\n{insp.playersPublished} / {(int)OptionGroupSingleton<InspectorOptions>.Instance.MaxPublishUses.Value} Publish Uses Used";
 
                 break;
         }

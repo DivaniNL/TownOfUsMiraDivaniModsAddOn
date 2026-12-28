@@ -47,7 +47,7 @@ public class RetributionistOptions : AbstractRoleOptionGroup<RetributionistRole>
     public float RevengeTimer => GetRevengeTimerOptionForMap(MiscUtils.GetCurrentMap).Value;
 
     public ModdedNumberOption VengefulSoulSpeed { get; } = new(
-        MiraLocaleManager.Get("DivaniMods.Options.Retributionist.VengefulSoulSpeed"), 1.00f, 0.90f, 1.25f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00");
+        MiraLocaleManager.Get("DivaniMods.Options.Retributionist.VengefulSoulSpeed"), 1.00f, 0.25f, 1.25f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00");
 
     [ModdedEnumOption<VengefulSoulVisibility>("DivaniMods.Options.Retributionist.VengefulSoulVisibleTo")]
     public VengefulSoulVisibility SoulVisibleTo { get; set; } = VengefulSoulVisibility.All;

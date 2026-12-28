@@ -89,6 +89,12 @@ internal static class VengefulSoulOutlinePatch
             }
 
             var alpha = RestoreAlpha(pc.PlayerId, body);
+            if (pc.AmOwner)
+            {
+                pc.Visible = true;
+                alpha = 0.75f;
+            }
+
             body.SetOutline(Palette.CrewmateBlue);
 
             var c = body.color;

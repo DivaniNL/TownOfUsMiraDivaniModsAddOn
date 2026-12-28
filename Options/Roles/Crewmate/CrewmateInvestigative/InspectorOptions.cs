@@ -20,11 +20,8 @@ public class InspectorOptions : AbstractOptionGroup<InspectorRole>
     public ModdedNumberOption InspectsPerMeeting { get; } = new(
         "DivaniMods.Options.Inspector.InspectUsesPerMeeting", 3f, 1f, 5f, 1f, MiraNumberSuffixes.None);
 
-    public ModdedToggleOption CanInspectSamePersonTwice { get; } =
-        new("DivaniMods.Options.Inspector.CanInspectSamePersonTwice", false);
-
-    public ModdedToggleOption CanInspectSameRoleTwice { get; } =
-        new("DivaniMods.Options.Inspector.CanInspectSameRoleTwice", false);
+    public ModdedToggleOption LockoutOnWrongInspect { get; } =
+        new("DivaniMods.Options.Inspector.LockoutOnWrongInspect", true);
 
     public ModdedNumberOption MaxPublishUses { get; } = new(
         "DivaniMods.Options.Inspector.PublishUses", 2f, 1f, 5f, 1f, MiraNumberSuffixes.None);
@@ -35,5 +32,5 @@ public class InspectorOptions : AbstractOptionGroup<InspectorRole>
         values: ["DivaniMods.Options.Inspector.InspectableRolesEnumCrewmate", "DivaniMods.Options.Inspector.InspectableRolesEnumNonCrewmate", "DivaniMods.Options.Inspector.InspectableRolesEnumAll"]);
 
     public ModdedToggleOption DelayPublishes { get; } =
-        new("DivaniMods.Options.Inspector.DelayPublishes", false);
+        new("DivaniMods.Options.Inspector.DelayPublishes", true);
 }

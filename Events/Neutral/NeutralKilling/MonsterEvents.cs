@@ -22,6 +22,7 @@ public static class MonsterEvents
     public static void AfterMurderHandler(AfterMurderEvent @event)
     {
         var source = @event.Source;
+        var target = @event.Target;
         if (source == null || source.Data?.Role is not MonsterRole)
         {
             return;
@@ -32,15 +33,24 @@ public static class MonsterEvents
             return;
         }
 
-        if (MonsterState.IsDigesting)
+        var isDigestionKill = MonsterState.IsDigesting ||
+                              (target != null && (MonsterState.WasDigestedVictim(target.PlayerId) ||
+                                                  MonsterState.IsEaten(target.PlayerId)));
+
+        if (isDigestionKill)
         {
-            // Devoured kills count as regular kills (CorrectKills is incremented by default murder handler).
-            // If Monster has AssassinModifier and digestion happened during a meeting,
-            // TownOfUs's AssassinEvents handler also incorrectly incremented stats.CorrectAssassinKills / IncorrectAssassinKills.
-            // Undo that incorrect assassin stat increment for devours:
-            if (source.HasModifier<AssassinModifier>())
+            if (target != null)
             {
-                if (source != @event.Target)
+                MonsterState.ConsumeDigestedVictim(target.PlayerId);
+                target.Visible = true;
+                target.moveable = true;
+                var collider = target.GetComponent<UnityEngine.Collider2D>();
+                if (collider != null) collider.enabled = true;
+            }
+
+            if (MeetingHud.Instance && source.HasModifier<AssassinModifier>())
+            {
+                if (source != target)
                 {
                     stats.CorrectAssassinKills = Math.Max(0, stats.CorrectAssassinKills - 1);
                 }
@@ -57,7 +67,7 @@ public static class MonsterEvents
         {
             // Guesses count as guesses (CorrectAssassinKills / IncorrectAssassinKills incremented by TownOfUs).
             // Undo the default regular kill count so guesses don't also count as regular kills towards stats:
-            if (source != @event.Target)
+            if (source != target)
             {
                 stats.CorrectKills = Math.Max(0, stats.CorrectKills - 1);
             }

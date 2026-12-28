@@ -149,8 +149,9 @@ public sealed class RitualistRole(IntPtr cppPtr) : ImpostorRole(cppPtr), IDivani
         if (HudManager.Instance && report.Length > 0)
         {
             var title =
-                $"<color=#{TownOfUsColors.ImpSoft.ToHtmlStringRGBA()}>Ritualist Warning</color>";
-            MiscUtils.AddFakeChat(PlayerControl.LocalPlayer.Data, title, report, false, true);
+                $"<color=#{TownOfUsColors.ImpSoft.ToHtmlStringRGBA()}>Ritualist Deaths</color>";
+            MiscUtils.CreateFakedChatWithSprite(DivaniAssets.RitualistPlayerSprite, PlayerControl.LocalPlayer.Data,
+                title, report, false, true, true, -0.05f);
         }
     }
 

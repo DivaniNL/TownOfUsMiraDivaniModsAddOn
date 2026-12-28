@@ -26,7 +26,7 @@ public static class MonsterPatches
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.MurderPlayer))]
     [HarmonyPrefix]
     public static bool MurderPlayerPrefix([HarmonyArgument(0)] PlayerControl target)
-        => target == null || !MonsterState.IsEaten(target.PlayerId);
+        => target == null || MeetingHud.Instance != null || !MonsterState.IsEaten(target.PlayerId);
 
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.ReportDeadBody))]
     [HarmonyPrefix]
@@ -53,70 +53,167 @@ public static class MonsterPatches
     public static bool ChatControllerAddChatPrefix()
         => !IsLocalPlayerEaten();
 
+    private static IEnumerator? _digestSortRoutine;
+    private static MeetingHud? _digestSortMeeting;
+
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
     [HarmonyPostfix]
     [HarmonyPriority(Priority.First)]
     public static void MeetingHudStartPostfix(MeetingHud __instance)
     {
+        MonsterState.QueueAllEatenForDigestSort();
         DigestEveryone();
-        Coroutines.Start(CoSortDigestedVictims(__instance));
+        EnsureDigestSortStarted(__instance);
+    }
+
+    internal static void EnsureDigestSortStarted(MeetingHud meetingHud)
+    {
+        if (meetingHud == null)
+        {
+            return;
+        }
+
+        if (_digestSortRoutine != null && _digestSortMeeting == meetingHud)
+        {
+            return;
+        }
+
+        if (_digestSortRoutine != null)
+        {
+            Coroutines.Stop(_digestSortRoutine);
+        }
+
+        _digestSortMeeting = meetingHud;
+        _digestSortRoutine = CoSortDigestedVictims(meetingHud);
+        Coroutines.Start(_digestSortRoutine);
     }
 
     private static IEnumerator CoSortDigestedVictims(MeetingHud meetingHud)
     {
-        var pendingIds = new List<byte>();
-        var waitForPending = 1f;
-        while (waitForPending > 0f)
+        try
         {
-            pendingIds = MonsterState.PendingDigestSortIds();
-            if (pendingIds.Count > 0) break;
-            waitForPending -= Time.deltaTime;
-            yield return null;
-        }
-
-        if (pendingIds.Count == 0) yield break;
-
-        foreach (var id in pendingIds) MonsterState.ClearPendingDigestSort(id);
-
-        var timeout = 2f;
-        while (timeout > 0f && pendingIds.Exists(IsStillAlive))
-        {
-            timeout -= Time.deltaTime;
-            yield return null;
-        }
-
-        if (meetingHud == null) yield break;
-
-        var areas = meetingHud.playerStates.Where(x => x != null).ToArray();
-
-        foreach (var area in areas)
-        {
-            if (!area.AmDead && pendingIds.Contains(area.PlayerId))
+            var waitForPending = 1f;
+            while (waitForPending > 0f && MonsterState.PendingDigestSortIds().Count == 0)
             {
-                area.SetDead(true);
+                waitForPending -= Time.deltaTime;
+                yield return null;
+            }
+
+            while (meetingHud != null)
+            {
+                var pendingIds = MonsterState.PendingDigestSortIds();
+                if (pendingIds.Count == 0)
+                {
+                    break;
+                }
+
+                var timeout = 3f;
+                while (timeout > 0f)
+                {
+                    pendingIds = MonsterState.PendingDigestSortIds();
+                    if (!pendingIds.Exists(IsStillAlive))
+                    {
+                        break;
+                    }
+
+                    timeout -= Time.deltaTime;
+                    yield return null;
+                }
+
+                if (meetingHud == null)
+                {
+                    break;
+                }
+
+                pendingIds = MonsterState.PendingDigestSortIds();
+                foreach (var id in pendingIds)
+                {
+                    MonsterState.ClearPendingDigestSort(id);
+                }
+
+                var areas = meetingHud.playerStates.Where(x => x != null).ToArray();
+                if (areas.Length == 0)
+                {
+                    break;
+                }
+
+                foreach (var area in areas)
+                {
+                    if (!pendingIds.Contains(area.PlayerId))
+                    {
+                        continue;
+                    }
+
+                    if (!area.AmDead)
+                    {
+                        area.SetDead(true);
+                    }
+
+                    RemoveMeetingButtons(area);
+                }
+
+                var slots = areas
+                    .Select(x => x.transform.localPosition)
+                    .OrderByDescending(x => x.y)
+                    .ThenBy(x => x.x)
+                    .ToArray();
+
+                var sorted = areas
+                    .Select(x => (area: x, slot: Array.IndexOf(slots, x.transform.localPosition)))
+                    .OrderBy(x => x.area.AmDead ? 1 : 0)
+                    .ThenBy(x => x.slot)
+                    .Select(x => x.area)
+                    .ToArray();
+
+                for (var i = 0; i < sorted.Length; i++)
+                {
+                    sorted[i].transform.localPosition = slots[i];
+                }
+
+                yield return null;
             }
         }
-
-        if (areas.Length == 0)
+        finally
         {
-            yield break;
+            if (_digestSortMeeting == meetingHud)
+            {
+                _digestSortRoutine = null;
+                _digestSortMeeting = null;
+            }
+        }
+    }
+
+    private static void RemoveMeetingButtons(PlayerVoteArea area)
+    {
+        if (area == null)
+        {
+            return;
         }
 
-        var slots = areas
-            .Select(x => x.transform.localPosition)
-            .OrderByDescending(x => x.y)
-            .ThenBy(x => x.x)
-            .ToArray();
+        for (var i = area.transform.childCount - 1; i >= 0; i--)
+        {
+            var child = area.transform.GetChild(i);
+            if (child != null && child.name.StartsWith("MeetingButton", StringComparison.Ordinal))
+            {
+                child.gameObject.SetActive(false);
+                UnityEngine.Object.Destroy(child.gameObject);
+            }
+        }
+    }
 
-        var sorted = areas
-            .Select(x => (area: x, slot: Array.IndexOf(slots, x.transform.localPosition)))
-            .OrderBy(x => x.area.AmDead ? 1 : 0)
-            .ThenBy(x => x.slot)
-            .Select(x => x.area)
-            .ToArray();
+    [HarmonyPatch(typeof(TownOfUs.Modules.MeetingMenu), "GenButton")]
+    [HarmonyPostfix]
+    public static void MeetingMenuGenButtonPostfix(TownOfUs.Modules.MeetingMenu __instance, PlayerVoteArea voteArea)
+    {
+        if (__instance == null || voteArea == null)
+        {
+            return;
+        }
 
-        for (var i = 0; i < sorted.Length; i++)
-            sorted[i].transform.localPosition = slots[i];
+        if (MonsterState.IsEaten(voteArea.PlayerId) || MonsterState.WasDigestedVictim(voteArea.PlayerId))
+        {
+            __instance.HideSingle(voteArea.PlayerId);
+        }
     }
 
     private static bool IsStillAlive(byte playerId)
@@ -138,8 +235,9 @@ public static class MonsterPatches
             if (player.AmOwner)
             {
                 var button = CustomButtonSingleton<MonsterDevourButton>.Instance;
-                if (button != null)
-                    button.SetUses((int)OptionGroupSingleton<MonsterOptions>.Instance.MaxDevouredPerRound);
+                var maxUses = (int)OptionGroupSingleton<MonsterOptions>.Instance.MaxDevouredPerRound;
+                if (button != null && maxUses > 0)
+                    button.SetUses(maxUses);
             }
         }
     }
@@ -149,12 +247,20 @@ public static class MonsterPatches
     public static void FixedUpdatePostfix(PlayerControl __instance)
     {
         if (__instance?.Data == null || __instance.HasDied()) return;
-        if (!MonsterState.IsEaten(__instance.PlayerId)) return;
+        var isEaten = MonsterState.IsEaten(__instance.PlayerId);
+        var hideForDigest = MonsterState.WasDigestedVictim(__instance.PlayerId) && MeetingHud.Instance != null;
+        if (!isEaten && !hideForDigest) return;
 
         __instance.moveable = false;
 
         var collider = __instance.GetComponent<Collider2D>();
         if (collider != null) collider.enabled = false;
+
+        if (hideForDigest)
+        {
+            __instance.Visible = false;
+            return;
+        }
 
         if (MonsterDevourAnimation.ShouldBeHidden(__instance.PlayerId))
         {
@@ -307,6 +413,8 @@ public static class MonsterPatches
     [HarmonyPrefix]
     public static void GameStartPrefix()
     {
+        _digestSortRoutine = null;
+        _digestSortMeeting = null;
         MonsterState.ResetAll();
         RoundChatManager.RestoreChatAfterMonster();
     }
@@ -315,6 +423,8 @@ public static class MonsterPatches
     [HarmonyPostfix]
     public static void GameEndPostfix()
     {
+        _digestSortRoutine = null;
+        _digestSortMeeting = null;
         MonsterState.ResetAll();
         RoundChatManager.RestoreChatAfterMonster();
     }

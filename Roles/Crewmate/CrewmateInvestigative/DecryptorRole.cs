@@ -154,22 +154,45 @@ public sealed class DecryptorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
     public static void RevealLetter()
     {
-        foreach (var player in PlayerControl.AllPlayerControls)
+        // The decryptor knows their own role, so don't waste a letter on them.
+        var alive = PlayerControl.AllPlayerControls
+            .Where(p => p != null && p != PlayerControl.LocalPlayer && p.Data is not null && !p.Data.IsDead)
+            .ToList();
+
+        if (alive.Count == 0)
+            return;
+
+        var candidates = new List<(PlayerControl Player, List<char> Known, List<char> LetterPool)>();
+        foreach (var player in alive)
         {
-            if (player == null || player.Data.IsDead) continue;
+            if (!SpawnRoleNames.TryGetValue(player.PlayerId, out var roleName))
+                continue;
 
-            if (!SpawnRoleNames.TryGetValue(player.PlayerId, out var roleName)) continue;
+            KnownCharacters.TryGetValue(player.PlayerId, out var known);
+            known ??= [];
 
-            if (!KnownCharacters.TryGetValue(player.PlayerId, out var known))
-            {
-                known = [];
-                KnownCharacters[player.PlayerId] = known;
-            }
+            var letterPool = GetRemainingLetterPool(roleName, known);
+            if (letterPool.Count > 0)
+                candidates.Add((player, known, letterPool));
+        }
 
-            var pool = GetRemainingLetterPool(roleName, known);
-            if (pool.Count == 0) continue;
+        if (candidates.Count == 0)
+            return;
 
-            known.Add(pool[UnityEngine.Random.Range(0, pool.Count)]);
+        // Shuffle eligible players so each subset is selected uniformly at random.
+        for (var i = candidates.Count - 1; i > 0; i--)
+        {
+            var j = UnityEngine.Random.Range(0, i + 1);
+            (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
+        }
+
+        var playersPerLetter = (int)OptionGroupSingleton<DecryptorOptions>.Instance.PlayersPerLetter.Value;
+
+        foreach (var target in candidates.Take(playersPerLetter))
+        {
+            var letter = target.LetterPool[UnityEngine.Random.Range(0, target.LetterPool.Count)];
+            target.Known.Add(letter);
+            KnownCharacters[target.Player.PlayerId] = target.Known;
         }
 
         LettersRevealed++;

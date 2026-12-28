@@ -3,6 +3,7 @@ using MiraAPI.GameOptions.Attributes;
 using MiraAPI.GameOptions.OptionTypes;
 using MiraAPI.Translation;
 using TownOfUs.Modules.Localization;
+using TownOfUs.Roles.Crewmate;
 
 namespace DivaniMods.Options.Roles.Crewmate.CrewmateSupport;
 
@@ -12,11 +13,11 @@ public enum ClockstopperTriggerMode
     TasksCompleted = 1
 }
 
-public sealed class ClockstopperAbilityOptions : AbstractOptionGroup
+public sealed class ClockstopperAbilityOptions : AbstractOptionGroup<TimeLordRole>
 {
     public override string GroupName =>
         MiraLocaleManager.Get("DivaniMods.Role.ClockstopperAbility.Name", "Clockstopper Ability");
-
+    public override Color GroupColor => new Color32(175, 138, 162, 255);
     [ModdedToggleOption("DivaniMods.Options.Clockstopper.Enabled")]
     public bool Enabled { get; set; } = true;
 

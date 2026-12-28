@@ -28,6 +28,9 @@ public class DecryptorOptions : AbstractOptionGroup<DecryptorRole>
             OptionGroupSingleton<DecryptorOptions>.Instance.AlertNeutrals
     };
 
+    public ModdedNumberOption PlayersPerLetter { get; } = new(
+        "DivaniMods.Options.Decryptor.PlayersPerLetter", 4f, 1f, 10f, 1f, MiraNumberSuffixes.None, "0.#");
+
     public ModdedNumberOption ExtraShortTasks { get; } = new(
         "DivaniMods.Options.Decryptor.ExtraShortTasks", 3f, 0f, 5f, 1f, MiraNumberSuffixes.None);
 

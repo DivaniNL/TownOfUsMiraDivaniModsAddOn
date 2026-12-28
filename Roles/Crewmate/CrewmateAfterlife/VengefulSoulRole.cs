@@ -104,7 +104,15 @@ public sealed class VengefulSoulRole(IntPtr cppPtr)
     {
         if (!Caught && Setup)
         {
-            Player.GhostFade();
+            if (Player.AmOwner)
+            {
+                Player.Visible = true;
+            }
+            else
+            {
+                Player.GhostFade();
+            }
+
             Faded = true;
         }
         else if (Faded)

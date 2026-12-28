@@ -25,6 +25,7 @@ public static class MonsterState
     private static readonly Dictionary<byte, byte> eatenBy = [];
     private static readonly Dictionary<byte, NetworkedPlayerInfo> missingStomachVitals = [];
     private static readonly HashSet<byte> pendingDigestSort = [];
+    private static readonly HashSet<byte> digestedVictims = [];
     private static IEnumerator? spectateRoutine;
 
     public static bool IsEaten(byte playerId) => eatenBy.ContainsKey(playerId);
@@ -131,12 +132,24 @@ public static class MonsterState
 
     public static List<byte> PendingDigestSortIds() => pendingDigestSort.ToList();
 
+    public static void QueueAllEatenForDigestSort()
+    {
+        foreach (var victimId in eatenBy.Keys)
+        {
+            pendingDigestSort.Add(victimId);
+            digestedVictims.Add(victimId);
+        }
+    }
+
     public static void ClearPendingDigestSort(byte victimId) => pendingDigestSort.Remove(victimId);
+
+    public static bool WasDigestedVictim(byte victimId) => digestedVictims.Contains(victimId);
+
+    public static void ConsumeDigestedVictim(byte victimId) => digestedVictims.Remove(victimId);
 
     private static void ClearVictimHideState(byte victimId)
     {
         MonsterDevourAnimation.RemoveHidingVictim(victimId);
-        pendingDigestSort.Remove(victimId);
         if (missingStomachVitals.Remove(victimId, out var playerInfo))
         {
             VitalsBodyPatches.RemoveMissingPlayer(playerInfo);
@@ -193,24 +206,27 @@ public static class MonsterState
                         shouldPlaySound = true;
                     }
 
-                    victim.Visible = true;
-                    victim.moveable = true;
-                    var collider = victim.GetComponent<Collider2D>();
-                    if (collider != null) collider.enabled = true;
+                    victim.Visible = false;
 
                     if (Monster != null)
                     {
+                        digestedVictims.Add(victimId);
                         if (ShouldHandleDigest(Monster))
                             Monster.RpcSpecialMurder(victim,true,true,true,false,false,false,false,true,"Monster");
                     }
                     else
+                    {
                         victim.Die(DeathReason.Kill, false);
-
-                    pendingDigestSort.Add(victimId);
+                        victim.Visible = true;
+                        victim.moveable = true;
+                        var collider = victim.GetComponent<Collider2D>();
+                        if (collider != null) collider.enabled = true;
+                    }
 
                     if (victim.AmOwner) EndSpectating();
                 }
 
+                pendingDigestSort.Add(victimId);
                 ClearVictimHideState(victimId);
                 eatenBy.Remove(victimId);
             }
@@ -218,6 +234,11 @@ public static class MonsterState
         finally
         {
             IsDigesting = false;
+        }
+
+        if (MeetingHud.Instance != null && pendingDigestSort.Count > 0)
+        {
+            DivaniMods.Patches.MonsterPatches.EnsureDigestSortStarted(MeetingHud.Instance);
         }
 
         if (shouldPlaySound)
@@ -256,6 +277,7 @@ public static class MonsterState
             }
 
             ClearVictimHideState(victimId);
+            pendingDigestSort.Remove(victimId);
             eatenBy.Remove(victimId);
         }
 
@@ -300,6 +322,7 @@ public static class MonsterState
                     if (victim.AmOwner) EndSpectating();
                 }
                 ClearVictimHideState(victimId);
+                pendingDigestSort.Remove(victimId);
                 eatenBy.Remove(victimId);
             }
         }
@@ -333,6 +356,7 @@ public static class MonsterState
         stomachs.Clear();
         eatenBy.Clear();
         pendingDigestSort.Clear();
+        digestedVictims.Clear();
         MonsterDevourAnimation.ClearHidingVictims();
     }
 
