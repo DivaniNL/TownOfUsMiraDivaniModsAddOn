@@ -572,15 +572,15 @@
         <string name="DivaniMods.Role.Ritualist">Ritualist</string>
         <string name="DivaniMods.Role.Ritualist.Description">Know the role, then perform the ritual!</string>
         <string name="DivaniMods.Role.Ritualist.MedDescription">Guess players' roles to mark them for elimination.</string>
-        <string name="DivaniMods.Role.Ritualist.LongDescription">Perform a ritual to guess a player's role. Correct guesses mark players for elimination, while incorrect guesses increase your cooldown.</string>
-        <string name="DivaniMods.Role.Ritualist.AdvancedDescription">The Ritualist is an Impostor Killing role that can perform rituals to guess other players' roles. Correct guesses mark players for elimination, while incorrect guesses increase the Ritualist's cooldown. Elimination can happen during meetings or immediately, depending on settings.</string>
+        <string name="DivaniMods.Role.Ritualist.LongDescription">Perform a ritual to guess a player's role. Correct guesses mark players for elimination, while incorrect guesses do nothing.</string>
+        <string name="DivaniMods.Role.Ritualist.AdvancedDescription">The Ritualist is an Impostor Killing role that can perform rituals to guess other players' roles. Correct guesses mark players for elimination, while incorrect guesses take an ability used. Eliminations happen immediately during the round.</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Ritual">Ritual</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Choose a player and guess their role. Correct guesses mark them for elimination; incorrect guesses increase your cooldown.</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate">Eliminate</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate.Description">Eliminate players whose roles you correctly guessed.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.Elimination">[player] was eliminated.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.RitualSuccess">You correctly guessed [player]'s role!</string>
-        <string name="DivaniMods.Role.Ritualist.Notification.RitualFail">You incorrectly guessed [player]'s role. They are not a(n) [role].</string>
+        <string name="DivaniMods.Role.Ritualist.Notification.RitualFail">You incorrectly guessed [player]'s role. They are not the [role].</string>
         <string name="DivaniMods.Role.Ritualist.Notification.BloodSlows">Your blood runs cold... Your next ritual will take longer.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.EliminationsRemaining">eliminations remaining</string>
         <!-- Ritualist Options -->

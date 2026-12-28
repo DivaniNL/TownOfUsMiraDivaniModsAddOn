@@ -27,8 +27,6 @@ public sealed class RitualistRitualButton : TownOfUsRoleButton<RitualistRole>
         OptionGroupSingleton<RitualistOptions>.Instance?.RitualCooldown?.Value ?? 25f;
     public override int MaxUses =>
         (int)(OptionGroupSingleton<RitualistOptions>.Instance?.RitualUses?.Value ?? 3f);
-    public override float EffectDuration =>
-        OptionGroupSingleton<RitualistOptions>.Instance?.RitualDelay?.Value ?? 2.5f;
     public override LoadableAsset<Sprite> Sprite => DivaniAssets.RitualistRitual;
     public override ButtonLocation Location => ButtonLocation.BottomRight;
     public override bool ShouldPauseInVent => true;

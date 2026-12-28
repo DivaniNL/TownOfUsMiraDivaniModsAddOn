@@ -203,6 +203,8 @@ public static class DivaniAssets
     public static LoadableAsset<Sprite> InspectorPublishButton { get; } = ResourceAsset($"{ShortPath}.InspectorPublish.png", 300f);
     public static LoadableAsset<Sprite> InspectorForgeButton { get; } = ResourceAsset($"{ShortPath}.InspectorForge.png", 300f);
 
+    public static LoadableAsset<Sprite> RitualistPlayerSprite { get; } = ResourceAsset($"{ShortPath}.RitualistPlayer.png");
+
     public static readonly AssetBundle Bundle = AssetBundleManager.Load("divanimods-bundle");
     public static LoadableBundleAsset<GameObject> PortalPrefab { get; } = new("Portal.prefab", Bundle);
     public static LoadableBundleAsset<GameObject> ShockShieldPrefab { get; } = new("shockshieldprefab.prefab", Bundle);
