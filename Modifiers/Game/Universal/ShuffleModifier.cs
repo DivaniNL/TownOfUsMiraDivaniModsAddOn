@@ -51,14 +51,21 @@ public string GetAdvancedDescription() =>
         MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.AdvancedDescription")
         + MiscUtils.AppendOptionsText(GetType());
 
-    [HideFromIl2Cpp] public List<CustomButtonWikiDescription> Abilities { get; } =
-    [
-        new(
-            MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle"),
-            MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle.Description"),
-            DivaniAssets.ShuffleButton
-        )
-    ];
+    [HideFromIl2Cpp]
+    public List<CustomButtonWikiDescription> Abilities
+    {
+        get
+        {
+            return
+            [
+                new(
+                    MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle"),
+                    MiraLocaleManager.Get("DivaniMods.Modifier.Shuffle.Ability.Shuffle.Description"),
+                    DivaniAssets.ShuffleButton
+                )
+            ];
+        }
+    }
     
     public override int GetAssignmentChance() =>
         (int)OptionGroupSingleton<UniversalModifierOptions>.Instance.ShuffleChance.Value;

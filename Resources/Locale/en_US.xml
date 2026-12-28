@@ -97,7 +97,7 @@
     <string name="DivaniMods.Role.Sentinel">Sentinel</string>
     <string name="DivaniMods.Role.Sentinel.Description">Monitor and disable rooms!</string>
     <string name="DivaniMods.Role.Sentinel.MedDescription">Place Beacons to monitor room activity and disable abilities in a room</string>
-    <string name="DivaniMods.Role.Sentinel.LongDescription">Place beacons in rooms to track whopasses through them. &#10;During meetings,you can see who passed through each beacon's room. &#10; After the next meeting, open your map and select a beacon to disable abilities for everyone else in that room.</string>
+    <string name="DivaniMods.Role.Sentinel.LongDescription">Place beacons in rooms to track whopasses through them. &#10;During meetings,you can see who passed through each beacon's room. &#10;After the next meeting, open your map and select a beacon to disable abilities for everyone else in that room.</string>
     <string name="DivaniMods.Role.Sentinel.Ability.PlaceBeacon">Place Beacon</string>
     <string name="DivaniMods.Role.Sentinel.Ability.PlaceBeacon.Description">Place a Beacon in a room to monitor its activity</string>
     <string name="DivaniMods.Role.Sentinel.Ability.DisableRoom">Sabotage</string>
@@ -196,7 +196,7 @@
     <string name="DivaniMods.Role.Workhorse.Description">Task. Overwork. Win.</string>
     <string name="DivaniMods.Role.Workhorse.MedDescription">Complete a second task list to help your team and expose your opponents.</string>
     <string name="DivaniMods.Role.Workhorse.LongDescription">Gain an extra set of tasks after completing your original list.
-    Finish these extra tasks to result in a task win.</string>
+Finish these extra tasks to result in a task win.</string>
     <string name="DivaniMods.Role.Workhorse.Notification.SecondList">Your work is not done. A second task list awaits!</string>
     <string name="DivaniMods.Role.Workhorse.Notification.FirstListFinished">The [role] has finished their first task list!</string>
     <string name="DivaniMods.Role.Workhorse.Notification.AlmostDone.Evil">The [role] is almost done! You must stop him, NOW!</string>
@@ -573,9 +573,9 @@
         <string name="DivaniMods.Role.Ritualist.Description">Know the role, then perform the ritual!</string>
         <string name="DivaniMods.Role.Ritualist.MedDescription">Guess players' roles to mark them for elimination.</string>
         <string name="DivaniMods.Role.Ritualist.LongDescription">Perform a ritual to guess a player's role. Correct guesses mark players for elimination, while incorrect guesses do nothing.</string>
-        <string name="DivaniMods.Role.Ritualist.AdvancedDescription">The Ritualist is an Impostor Killing role that can perform rituals to guess other players' roles. Correct guesses mark players for elimination, while incorrect guesses take an ability used. Eliminations happen immediately during the round.</string>
+        <string name="DivaniMods.Role.Ritualist.AdvancedDescription">The Ritualist is an Impostor Killing role that can perform rituals to guess other players' roles. Correct guesses mark players for elimination, while incorrect guesses take an ability use. Eliminations happen immediately during the round.</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Ritual">Ritual</string>
-        <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Choose a player and guess their role. Correct guesses mark them for elimination; incorrect guesses increase your cooldown.</string>
+        <string name="DivaniMods.Role.Ritualist.Ability.Ritual.Description">Choose a player and guess their role. Correct guesses will send an indirect attack to the player.</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate">Eliminate</string>
         <string name="DivaniMods.Role.Ritualist.Ability.Eliminate.Description">Eliminate players whose roles you correctly guessed.</string>
         <string name="DivaniMods.Role.Ritualist.Notification.Elimination">[player] was eliminated.</string>

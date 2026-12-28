@@ -35,14 +35,21 @@ public class SproutModifier : TouGameModifier, IWikiDiscoverable, IButtonModifie
 
     public string GetAdvancedDescription() => GetDescription() + MiscUtils.AppendOptionsText(GetType());
 
-    [HideFromIl2Cpp] public List<CustomButtonWikiDescription> Abilities { get; } =
-    [
-        new(
-            MiraLocaleManager.Get("DivaniMods.Modifier.Sprout.Ability.Collect"),
-            MiraLocaleManager.Get("DivaniMods.Modifier.Sprout.Ability.Collect.Description"),
-            DivaniAssets.SproutCollectButton
-        )
-    ];
+    [HideFromIl2Cpp]
+    public List<CustomButtonWikiDescription> Abilities
+    {
+        get
+        {
+            return
+            [
+                new(
+                    MiraLocaleManager.Get("DivaniMods.Modifier.Sprout.Ability.Collect"),
+                    MiraLocaleManager.Get("DivaniMods.Modifier.Sprout.Ability.Collect.Description"),
+                    DivaniAssets.SproutCollectButton
+                )
+            ];
+        }
+    }
 
     public override int GetAssignmentChance() =>
         (int)OptionGroupSingleton<CrewmateModifierOptions>.Instance.SproutChance.Value;

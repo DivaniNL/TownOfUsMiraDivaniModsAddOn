@@ -38,15 +38,16 @@ public sealed class BookieRole(IntPtr cppPtr)
     [
         new(
             MiraLocaleManager.Get("DivaniMods.Role.Bookie.Ability.Roll"),
-            MiraLocaleManager.Get("DivaniMods.Role.Bookie.Ability.Roll.Description")
-                .Replace("[kills]", ((int)OptionGroupSingleton<BookieOptions>.Instance.KillsPerExtraUse).ToString()),
+            MiraLocaleManager.Get("DivaniMods.Role.Bookie.Ability.Roll.Description"),
+            //    .Replace("[kills]", ((int)OptionGroupSingleton<BookieOptions>.Instance.KillsPerExtraUse).ToString()),
             DivaniAssets.GambleButton
         )
     ];
 
     public string GetAdvancedDescription()
     {
-        var options = OptionGroupSingleton<BookieOptions>.Instance;
+        // uneeded as it is already in options text
+        /*var options = OptionGroupSingleton<BookieOptions>.Instance;
         var cooldown = options.RollCooldown;
         var cooldownText = cooldown > 0f
             ? "\n\n" + MiraLocaleManager.Get("DivaniMods.Role.Bookie.Advanced.Cooldown")
@@ -55,9 +56,9 @@ public sealed class BookieRole(IntPtr cppPtr)
         var usesText = "\n\n" + MiraLocaleManager.Get("DivaniMods.Role.Bookie.Advanced.StartingUses")
             .Replace("<uses>", ((int)options.StartingUses).ToString());
         var killsText = "\n\n" + MiraLocaleManager.Get("DivaniMods.Role.Bookie.Advanced.KillsPerExtraUse")
-            .Replace("<kills>", ((int)options.KillsPerExtraUse).ToString());
+            .Replace("<kills>", ((int)options.KillsPerExtraUse).ToString());*/
 
-        return RoleLongDescription + cooldownText + usesText + killsText + MiscUtils.AppendOptionsText(GetType());
+        return RoleLongDescription +MiscUtils.AppendOptionsText(GetType());
     }
 
     public CustomRoleConfiguration Configuration => new(this)
