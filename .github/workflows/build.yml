@@ -26,7 +26,17 @@ jobs:
         if: matrix.platform == 'Android'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release download 1.7.9-beta2 --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs
+        shell: pwsh
+        run: |
+          $releaseTag = gh release view --repo AU-Avengers/TOU-Mira --json tagName --jq .tagName
+          if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($releaseTag)) {
+            throw "Could not resolve the latest Town of Us Mira release tag."
+          }
+
+          gh release download $releaseTag --repo AU-Avengers/TOU-Mira --pattern TownOfUsMira-Android.dll --dir libs
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not download TownOfUsMira-Android.dll from release $releaseTag."
+          }
 
       - name: Restore dependencies
         run: dotnet restore DivaniMods.csproj -p:DivaniPlatform=${{ matrix.platform }}
