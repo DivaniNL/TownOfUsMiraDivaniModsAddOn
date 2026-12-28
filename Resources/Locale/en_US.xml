@@ -379,6 +379,7 @@
     <string name="DivaniMods.Options.Decryptor.LettersForAlert">Number Of Letters Revealed For Evil Alert</string>
     <string name="DivaniMods.Options.Decryptor.ExtraShortTasks">Extra Short Tasks</string>
     <string name="DivaniMods.Options.Decryptor.ExtraLongTasks">Extra Long Tasks</string>
+    <string name="DivaniMods.Options.Decryptor.PlayersPerLetter">Players Per Letter Reveal</string>
 <!-- Inspector -->
     <string name="DivaniMods.Role.Inspector">Inspector</string>
     <string name="DivaniMods.Role.Inspector.Description">Inspect false claims!</string>
@@ -406,8 +407,7 @@
     <string name="DivaniMods.Role.Inspector.Notification.WillPublish">Information will be published about [player] at the beginning of the next meeting.</string>
     <!-- Inspector Options -->
     <string name="DivaniMods.Options.Inspector.InspectUsesPerMeeting">Inspect Uses Per Meeting</string>
-    <string name="DivaniMods.Options.Inspector.CanInspectSamePersonTwice">Can Inspect Same Person Again In Same Round</string>
-    <string name="DivaniMods.Options.Inspector.CanInspectSameRoleTwice">Can Inspect Same Role Again In Same Round</string>
+    <string name="DivaniMods.Options.Inspector.LockoutOnWrongInspect">Lockout On Wrong Inspect</string>
     <string name="DivaniMods.Options.Inspector.PublishUses">Max Publish Uses</string>
     <string name="DivaniMods.Options.Inspector.InspectableRoles">Inspectable Roles</string>
     <string name="DivaniMods.Options.Inspector.InspectableRolesEnumCrewmate">Crewmate Roles</string>
