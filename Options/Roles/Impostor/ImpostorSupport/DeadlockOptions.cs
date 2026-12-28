@@ -24,11 +24,11 @@ public sealed class DeadlockOptions : AbstractOptionGroup<DeadlockRole>
     [ModdedNumberOption("DivaniMods.Options.Deadlock.LockdownCooldown", 20f, 120f, 5f, MiraNumberSuffixes.Seconds)]
     public float LockdownCooldown { get; set; } = 45f;
 
-    [ModdedNumberOption("DivaniMods.Options.Deadlock.InitialCharges", 0, 5, 1, MiraNumberSuffixes.None, "0")]
-    public int InitialCharges { get; set; } = 1;
+    [ModdedNumberOption("DivaniMods.Options.Deadlock.InitialCharges", 0f, 5f, 1f, MiraNumberSuffixes.None, "0")]
+    public float InitialCharges { get; set; } = 1f;
 
-    [ModdedNumberOption("DivaniMods.Options.Deadlock.ChargesPerKill", 0, 3, 1, MiraNumberSuffixes.None, "0")]
-    public int ChargesPerKill { get; set; } = 1;
+    [ModdedNumberOption("DivaniMods.Options.Deadlock.ChargesPerKill", 0f, 3f, 1f, MiraNumberSuffixes.None, "0")]
+    public float ChargesPerKill { get; set; } = 1f;
 
     public ModdedEnumOption<DeadlockLockdownMode> LockdownEffects { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Deadlock.LockdownEffects"),

@@ -11,11 +11,11 @@ public sealed class OpportunistOptions : AbstractOptionGroup<OpportunistRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Opportunist", "Opportunist");
 
-    [ModdedNumberOption("DivaniMods.Options.Opportunist.VotesNeeded", 2, 20, 1, MiraNumberSuffixes.None, "0")]
-    public int VotesNeeded { get; set; } = 15;
+    [ModdedNumberOption("DivaniMods.Options.Opportunist.VotesNeeded", 2f, 20f, 1f, MiraNumberSuffixes.None, "0")]
+    public float VotesNeeded { get; set; } = 15f;
 
-    [ModdedNumberOption("DivaniMods.Options.Opportunist.MaxVotesPerMeeting", 1, 10, 1, MiraNumberSuffixes.None, "0")]
-    public int MaxVotesPerMeeting { get; set; } = 5;
+    [ModdedNumberOption("DivaniMods.Options.Opportunist.MaxVotesPerMeeting", 1f, 10f, 1f, MiraNumberSuffixes.None, "0")]
+    public float MaxVotesPerMeeting { get; set; } = 5f;
 
     [ModdedToggleOption("DivaniMods.Options.Opportunist.CanUseWildcard")]
     public bool CanUseWildcard { get; set; }

@@ -11,8 +11,8 @@ public sealed class SummonerOptions : AbstractOptionGroup<SummonerRole>
 {
     public override string GroupName => MiraLocaleManager.Get("DivaniMods.Role.Summoner", "Summoner");
 
-    [ModdedNumberOption("DivaniMods.Options.Summoner.KillsRequiredForSummon", 1, 5, 1, MiraNumberSuffixes.None, "0")]
-    public int KillsRequiredForSummon { get; set; } = 3;
+    [ModdedNumberOption("DivaniMods.Options.Summoner.KillsRequiredForSummon", 1f, 5f, 1f, MiraNumberSuffixes.None, "0")]
+    public float KillsRequiredForSummon { get; set; } = 3f;
 
     [ModdedNumberOption("DivaniMods.Options.Summoner.RevenantKillCooldown", 10f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float RevenantKillCooldown { get; set; } = 25f;

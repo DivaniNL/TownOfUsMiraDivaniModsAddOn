@@ -30,11 +30,11 @@ public sealed class DuelistOptions : AbstractOptionGroup<DuelistRole>
     [ModdedNumberOption("DivaniMods.Options.Duelist.DuelSpeed", 1.00f, 1.50f, 0.05f, MiraNumberSuffixes.Multiplier, "0.00")]
     public float DuelSpeed { get; set; } = 1.10f;
 
-    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsToWin", 1, 10, 1, MiraNumberSuffixes.None, "0")]
-    public int DuelsToWin { get; set; } = 4;
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsToWin", 1f, 10f, 1f, MiraNumberSuffixes.None, "0")]
+    public float DuelsToWin { get; set; } = 4f;
 
-    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsLostToDie", 1, 10, 1, MiraNumberSuffixes.None, "0")]
-    public int DuelsLostToDie { get; set; } = 2;
+    [ModdedNumberOption("DivaniMods.Options.Duelist.DuelsLostToDie", 1f, 10f, 1f, MiraNumberSuffixes.None, "0")]
+    public float DuelsLostToDie { get; set; } = 2f;
 
     public ModdedEnumOption<DuelistWinType> WinType { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Duelist.WinType"), DuelistWinType.WinAlone,

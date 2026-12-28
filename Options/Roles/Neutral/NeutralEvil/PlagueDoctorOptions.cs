@@ -14,8 +14,8 @@ public sealed class PlagueDoctorOptions : AbstractOptionGroup<PlagueDoctorRole>
     [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectCooldown", 5f, 60f, 2.5f, MiraNumberSuffixes.Seconds)]
     public float InfectCooldown { get; set; } = 25f;
 
-    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.MaxInfections", 1, 5, 1, MiraNumberSuffixes.None, "0")]
-    public float MaxInfections { get; set; } = 2;
+    [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.MaxInfections", 1f, 5f, 1f, MiraNumberSuffixes.None, "0")]
+    public float MaxInfections { get; set; } = 2f;
 
     [ModdedNumberOption("DivaniMods.Options.PlagueDoctor.InfectDistance", 0.4f, 2f, 0.2f, MiraNumberSuffixes.Multiplier)]
     public float InfectDistance { get; set; } = 1f;
