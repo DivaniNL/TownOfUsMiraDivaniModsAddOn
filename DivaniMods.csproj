@@ -34,11 +34,11 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(DivaniPlatform)' != 'Android'">
-    <PackageReference Include="TownOfUsMira" Version="1.8.0" />
+    <PackageReference Include="TownOfUsMira" Version="1.8.1" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(DivaniPlatform)' == 'Android'">
-    <PackageReference Include="TownOfUsMira" Version="1.8.0" ExcludeAssets="compile;runtime" />
+    <PackageReference Include="TownOfUsMira" Version="1.8.1" ExcludeAssets="compile;runtime" />
     <Reference Include="TownOfUsMira-Android" HintPath="$(TownOfUsAndroidDll)" Private="false" />
   </ItemGroup>
 
