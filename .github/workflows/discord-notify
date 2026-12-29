@@ -1,7 +1,0 @@
-- name: Discord Webhook Action
-  uses: tsickert/discord-webhook@v7.0.0
-  with:
-    webhook-url: ${{ secrets.DISCORD_WEBHOOK }}
-    username: "GitHub"
-    avatar-url: "https://githubassets.com"
-    embed-title: "${{ github.event_name }} on ${{ github.repository }}"
