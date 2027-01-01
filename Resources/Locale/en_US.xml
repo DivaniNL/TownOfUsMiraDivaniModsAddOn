@@ -364,22 +364,17 @@ Finish these extra tasks to result in a task win.</string>
 <!-- Decryptor -->
     <string name="DivaniMods.Role.Decryptor">Decryptor</string>
     <string name="DivaniMods.Role.Decryptor.Description">Decrypt and decieve!</string>
-    <string name="DivaniMods.Role.Decryptor.MedDescription">Complete tasks to reveal the letters of players' roles.</string>
-    <string name="DivaniMods.Role.Decryptor.LongDescription">Complete tasks to reveal letters of the roles that players spawned with, and decrypt the scrambled codes.</string>
-    <string name="DivaniMods.Role.Decryptor.AdvancedDescription">The Decryptor is a Crewmate Investigative role that can complete tasks to slowly reveal the letters in players' original roles. If settings allow, evils may be alerted of the Decryptor's presence. The Decryptor only decrypts the roles players spawned into the game with, not necessarily what they currently are.</string>
+    <string name="DivaniMods.Role.Decryptor.MedDescription">Guess letters to work out players' roles.</string>
+    <string name="DivaniMods.Role.Decryptor.LongDescription">Guess letters in meetings to work out the roles players spawned with.</string>
+    <string name="DivaniMods.Role.Decryptor.AdvancedDescription">The Decryptor is a Crewmate Investigative role that plays hangman with players' original roles. In a meeting, click a player and type a letter. Too many wrong letters locks that player. Tasks earn extra guesses.</string>
     <string name="DivaniMods.Role.Decryptor.Notification.RevealedLetter">You have revealed a letter of everyone's role!</string>
-    <string name="DivaniMods.Role.Decryptor.Notification.EvilsAlert">The Decryptor is finding out your true identity, stop them!</string>
-    <string name="DivaniMods.Role.Decryptor.Notification.EvilsAlertEgo">The [icon][egotist] Decryptor is finding out about everyone's identities, help them overthrow the crew!</string>
-    <string name="DivaniMods.Role.Decryptor.Notification.CrewAlertEgo">The [icon][egotist] Decryptor is finding out about everyone's identities, stop them before they overthrow the crew!</string>
-    <string name="DivaniMods.Role.Decryptor.Notification.ExposedAlert">Others now know of your presence!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.TargetAlert">The Decryptor is finding out your true role!</string>
     <!-- Decryptor Options -->
-    <string name="DivaniMods.Options.Decryptor.TasksPerLetter">Number Of Tasks For Letter Reveal</string>
-    <string name="DivaniMods.Options.Decryptor.AlertImpostors">Alert Impostors Of Decryptor</string>
-    <string name="DivaniMods.Options.Decryptor.AlertNeutrals">Alert Neutrals Of Decryptor</string>
-    <string name="DivaniMods.Options.Decryptor.LettersForAlert">Number Of Letters Revealed For Evil Alert</string>
+    <string name="DivaniMods.Options.Decryptor.TasksPerLetter">Tasks Per Bonus Letter Guess</string>
+    <string name="DivaniMods.Options.Decryptor.DisableVowelGuessing">Disable Vowel Guessing</string>
+    <string name="DivaniMods.Options.Decryptor.LettersForAlert">Correct Letters Before Target Alert</string>
     <string name="DivaniMods.Options.Decryptor.ExtraShortTasks">Extra Short Tasks</string>
     <string name="DivaniMods.Options.Decryptor.ExtraLongTasks">Extra Long Tasks</string>
-    <string name="DivaniMods.Options.Decryptor.PlayersPerLetter">Players Per Letter Reveal</string>
 <!-- Inspector -->
     <string name="DivaniMods.Role.Inspector">Inspector</string>
     <string name="DivaniMods.Role.Inspector.Description">Inspect false claims!</string>
@@ -1227,4 +1222,12 @@ Finish these extra tasks to result in a task win.</string>
     <string name="TownOfUsMira.Role.UndertakerDrag">Drag</string>
     <string name="TownOfUsMira.Role.UndertakerDrop">Drop</string>
     <string name="TownOfUsMira.Role.VeteranAlert">Alert</string>
+    <string name="DivaniMods.Options.Decryptor.GuessesPerMeeting">Letter Guesses Per Meeting</string>
+    <string name="DivaniMods.Options.Decryptor.MaxWrongLetters">Wrong Letters Before Lockout</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.SelectPlayer">Type a letter for [player]. Guesses left: [left]</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.Hit">[letter] is in [player]'s role!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.Miss">[letter] is not in [player]'s role.</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.Solved">You cracked [player]'s role!</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.Locked">Too many wrong letters. [player]'s code is locked.</string>
+    <string name="DivaniMods.Role.Decryptor.Notification.VowelBlocked">You can't guess vowels.</string>
 </resources>

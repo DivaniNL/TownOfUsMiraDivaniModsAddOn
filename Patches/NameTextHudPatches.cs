@@ -38,16 +38,10 @@ public static class NameTextHudPatches
                 return;
 
 
-            playerName += "\n";
-
-            if (!DecryptorRole.KnownCharacters.TryGetValue(player.PlayerId, out var customText))
+            var pattern = DecryptorRole.GetPattern(player.PlayerId);
+            if (pattern != null)
             {
-                customText = [];
-            }
-
-            foreach (var letter in customText)
-            {
-                playerName += $"<size=80%>{DivaniColors.Decryptor.ToTextColor()} -<color=#FFFFFF>{letter}</color>- </color></size>";
+                playerName += $"\n<size=80%>{DivaniColors.Decryptor.ToTextColor()}{pattern}</color></size>";
             }
         }
 

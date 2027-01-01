@@ -41,7 +41,7 @@ public static class DecryptorEvents
 
         if (DecryptorRole.TasksTowardCompletion >= (int)OptionGroupSingleton<DecryptorOptions>.Instance.TasksPerLetter.Value)
         {
-            DecryptorRole.RevealLetter();
+            DecryptorRole.AddBonusGuess();
 
             DecryptorRole.TasksTowardCompletion = 0;
         }
