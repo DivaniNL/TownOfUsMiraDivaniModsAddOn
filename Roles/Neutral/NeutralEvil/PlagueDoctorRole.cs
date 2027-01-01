@@ -28,7 +28,7 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Neutral.NeutralEvil;
-
+// TODO Fix Plague Doctor not winning when all is infected for some reason
 public sealed class PlagueDoctorRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant, INeutralEvilWinOutcomeRole
 {

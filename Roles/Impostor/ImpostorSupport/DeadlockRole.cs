@@ -12,7 +12,7 @@ using UnityEngine;
 using DivaniMods.Interfaces;
 
 namespace DivaniMods.Roles.Impostor.ImpostorSupport;
-
+// TODO fix Lockdown duration always being 10 seconds
 public sealed class DeadlockRole(IntPtr cppPtr)
     : ImpostorRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant
 {

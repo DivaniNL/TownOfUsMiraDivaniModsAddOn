@@ -30,7 +30,7 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Crewmate.CrewmateInvestigative;
-
+// TODO inspector can still use meeting abilities when devoured by monster
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 #pragma warning restore CA1001 // Types that own disposable fields should be disposable

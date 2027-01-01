@@ -30,19 +30,15 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Crewmate.CrewmateSupport;
+// TODO fix mole switching vents resets the vent timer
 
+// TODO add more options for when others can vent in mole vents. see discord idea box for more info on idea
 public sealed class MoleRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
     [HideFromIl2Cpp] public List<Vent> Vents { get; set; } = [];
-
-    // Vents queued by the Mole during a round, placed after the next meeting (owner-side only).
     [HideFromIl2Cpp] public List<Vector3> PendingVents { get; set; } = [];
-
-    // Mole vent id -> remaining rounds before it collapses (only tracked when duration > 0).
     [HideFromIl2Cpp] public static Dictionary<int, int> VentRounds { get; set; } = [];
-
-    // Local-only: seconds left before the local player gets kicked out of the mole vent network.
     [HideFromIl2Cpp] public static float VentTimeLeft { get; set; }
 
     public string RoleName => MiraLocaleManager.Get("DivaniMods.Role.Mole", "Mole");
@@ -103,9 +99,6 @@ public sealed class MoleRole(IntPtr cppPtr)
         var minimum = (int)OptionGroupSingleton<GameMechanicOptions>.Instance.PlayerCountWhenVentsDisable.Value;
         return aliveCount <= minimum;
     }
-
-    // Roles that can vent on their own (impostors, Engineer, custom venters) keep vanilla vent rules
-    // inside mole vents: no mole vent button, no vent time limit.
     public static bool IsNativeVenter(RoleBehaviour? role)
     {
         if (role == null || role is MoleRole)
@@ -231,7 +224,6 @@ public sealed class MoleRole(IntPtr cppPtr)
         }
     }
 
-    // Called on every client at the start of each non-intro round: age vents, collapse expired ones.
     public static void ProcessRoundEnd()
     {
         if ((int)OptionGroupSingleton<MoleOptions>.Instance.VentRoundDuration <= 0)

@@ -25,7 +25,7 @@ using DivaniMods.Assets;
 using MiraAPI.Utilities.Assets;
 
 namespace DivaniMods.Roles.Neutral.NeutralEvil;
-
+// TODO fix opportunist votes not registering?
 public sealed class OpportunistRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, IGuessable, IProgressTally, INeutralEvilWinOutcomeRole
 {

@@ -79,7 +79,6 @@ graphify-out/
 .agents/*
 graphify-out/*
 skills-lock.json
-# Personal TODO scratchpads
 lockdown timer*.txt
 todo.txt
 TODO.txt
