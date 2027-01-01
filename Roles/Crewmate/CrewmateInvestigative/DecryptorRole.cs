@@ -75,6 +75,7 @@ public sealed class DecryptorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
     public static int TasksTowardCompletion {get; set;}
     private static readonly Dictionary<byte, int> LettersRevealedPerTarget = [];
+    private static TouchScreenKeyboard? keyboard;
 
     [HideFromIl2Cpp]
     public StringBuilder SetTabText()
