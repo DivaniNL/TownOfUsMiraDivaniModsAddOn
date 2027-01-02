@@ -10,6 +10,7 @@ using Reactor;
 using Reactor.Networking;
 using Reactor.Networking.Attributes;
 using Reactor.Utilities;
+using DivaniMods.Achievements;
 using DivaniMods.Assets;
 using DivaniMods.Modules.Localization;
 using DivaniMods.Patches;
@@ -46,6 +47,7 @@ public partial class DivaniModsPlugin : BasePlugin, IMiraPlugin
         Instance = this;
         ReactorCredits.Register("Divani Mods", Version, IsDevBuild, ReactorCredits.AlwaysShow);
         DivaniLocale.Register();
+        DivaniAchievementManager.Initialize();
 
         Harmony.PatchAll();
         FragileTownOfUsButtonPatch.Initialize(Harmony);
