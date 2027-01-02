@@ -23,6 +23,7 @@ using UnityEngine;
 namespace DivaniMods.Patches;
 
 [HarmonyPatch]
+[RegisterEventContainer]
 public static class OpportunistPatch
 {
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.CoStartGame))]
@@ -32,15 +33,126 @@ public static class OpportunistPatch
         OpportunistRole.ClearAndReload();
     }
 
-    [RegisterEvent]
-    public static void OnMeetingStart(StartMeetingEvent _)
+    private static bool TryGetOpportunist(byte playerId, out OpportunistRole opp)
     {
+        if (OpportunistRole.ActiveOpportunists.TryGetValue(playerId, out opp!) && opp != null)
+        {
+            return true;
+        }
+
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (player != null && player.PlayerId == playerId && player.Data?.Role is OpportunistRole activeOpp)
+            {
+                OpportunistRole.ActiveOpportunists[playerId] = activeOpp;
+                opp = activeOpp;
+                return true;
+            }
+        }
+
+        opp = null!;
+        return false;
+    }
+
+    private static void EnsureActiveOpportunistsLoaded()
+    {
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (player != null && player.Data?.Role is OpportunistRole activeOpp)
+            {
+                OpportunistRole.ActiveOpportunists[player.PlayerId] = activeOpp;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
+    [HarmonyPostfix]
+    public static void OnMeetingStartPostfix()
+    {
+        EnsureActiveOpportunistsLoaded();
         foreach (var opp in OpportunistRole.ActiveOpportunists.Values)
         {
             opp.CurrentMeetingTargetId = null;
             opp.VotedThisMeeting = false;
             opp.WildcardActiveThisMeeting = false;
             opp.PendingWildcardSkip = false;
+        }
+    }
+
+    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.VotingComplete))]
+    [HarmonyPostfix]
+    public static void OnVotingCompletePostfix(MeetingHud __instance, Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<MeetingHud.VoterState> states)
+    {
+        if (states == null || states.Length == 0)
+        {
+            return;
+        }
+
+        if (AmongUsClient.Instance == null || !AmongUsClient.Instance.AmHost)
+        {
+            return;
+        }
+
+        EnsureActiveOpportunistsLoaded();
+
+        foreach (var opp in OpportunistRole.ActiveOpportunists.Values)
+        {
+            if (opp.MetThreshold || opp.Player == null)
+            {
+                continue;
+            }
+
+            var oppId = opp.Player.PlayerId;
+            var votesAdded = 0;
+
+            if (opp.WildcardActiveThisMeeting && OpportunistSkipped(states, oppId))
+            {
+                votesAdded += CountSkipVotes(states, oppId);
+                votesAdded += CountSkipVotes(KnightedEvents.ExtraKnightVotes, oppId);
+            }
+            else
+            {
+                if (opp.WildcardActiveThisMeeting && PlayerControl.LocalPlayer != null)
+                {
+                    RpcRefundOpportunistWildcard(PlayerControl.LocalPlayer, oppId);
+                }
+
+                byte? rawTarget = null;
+                foreach (var state in states)
+                {
+                    if (state.VoterId == oppId && !state.SkippedVote && state.VotedForId < 250)
+                    {
+                        rawTarget = state.VotedForId;
+                        break;
+                    }
+                }
+
+                if (!rawTarget.HasValue)
+                {
+                    continue;
+                }
+
+                var oppTarget = ApplyActiveSwaps(rawTarget.Value);
+
+                votesAdded += CountVotesOnTarget(states, oppId, oppTarget);
+                votesAdded += CountVotesOnTarget(KnightedEvents.ExtraKnightVotes, oppId, oppTarget);
+            }
+
+            var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
+            votesAdded = System.Math.Min(votesAdded, maxPerMeeting);
+
+            if (votesAdded == 0)
+            {
+                continue;
+            }
+
+            opp.VotesCollected += votesAdded;
+            DivaniModsPlugin.Instance.Log.LogInfo($"[Opportunist] opp={oppId} collected +{votesAdded} (total={opp.VotesCollected})");
+
+            if (PlayerControl.LocalPlayer != null)
+            {
+                RpcSyncOpportunistVotes(PlayerControl.LocalPlayer, oppId, opp.VotesCollected);
+            }
         }
     }
 
@@ -53,7 +165,7 @@ public static class OpportunistPatch
             return;
         }
 
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(local.PlayerId, out var opp))
+        if (!TryGetOpportunist(local.PlayerId, out var opp))
         {
             return;
         }
@@ -78,7 +190,7 @@ public static class OpportunistPatch
     [MethodRpc((uint)DivaniRpcCalls.OpportunistWildcard)]
     public static void RpcOpportunistWildcard(PlayerControl sender, byte opportunistId)
     {
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(opportunistId, out var opp))
+        if (!TryGetOpportunist(opportunistId, out var opp))
         {
             return;
         }
@@ -88,120 +200,10 @@ public static class OpportunistPatch
     }
 
 
-    [RegisterEvent]
-    public static void OnHandleVote(HandleVoteEvent evt)
-    {
-        if (evt.Player == null)
-        {
-            return;
-        }
-
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(evt.Player.PlayerId, out var opp))
-        {
-            if (evt.Player.Data?.Role is OpportunistRole activeOpp)
-            {
-                OpportunistRole.ActiveOpportunists[evt.Player.PlayerId] = activeOpp;
-                opp = activeOpp;
-            }
-            else
-            {
-                return;
-            }
-        }
-
-        var targetId = evt.TargetPlayerInfo?.PlayerId ?? evt.TargetId;
-        if (targetId == byte.MaxValue)
-        {
-            return;
-        }
-
-        if (opp.VotedThisMeeting)
-        {
-            return;
-        }
-
-        opp.VotedThisMeeting = true;
-        opp.CurrentMeetingTargetId = targetId;
-    }
-
-
-    [RegisterEvent(200)]
-    public static void OnProcessVotes(ProcessVotesEvent @event)
-    {
-        if (@event?.Votes == null)
-        {
-            return;
-        }
-
-        foreach (var opp in OpportunistRole.ActiveOpportunists.Values)
-        {
-            if (opp.MetThreshold || opp.Player == null)
-            {
-                continue;
-            }
-
-            var oppId = opp.Player.PlayerId;
-            var votesAdded = 0;
-
-            var isHost = AmongUsClient.Instance != null && AmongUsClient.Instance.AmHost;
-
-            if (opp.WildcardActiveThisMeeting && OpportunistSkipped(@event.Votes, oppId))
-            {
-                votesAdded += CountSkipVotes(@event.Votes, oppId);
-                votesAdded += CountSkipVotes(KnightedEvents.ExtraKnightVotes, oppId);
-            }
-            else
-            {
-                if (opp.WildcardActiveThisMeeting && isHost && PlayerControl.LocalPlayer != null)
-                {
-                    RpcRefundOpportunistWildcard(PlayerControl.LocalPlayer, oppId);
-                }
-
-                var rawTarget = opp.CurrentMeetingTargetId;
-                if (!rawTarget.HasValue)
-                {
-                    foreach (var vote in @event.Votes)
-                    {
-                        if (vote.Voter == oppId && vote.Suspect != byte.MaxValue && vote.Suspect != SkipVoteId)
-                        {
-                            rawTarget = vote.Suspect;
-                            break;
-                        }
-                    }
-                }
-
-                if (!rawTarget.HasValue)
-                {
-                    continue;
-                }
-
-                var oppTarget = ApplyActiveSwaps(rawTarget.Value);
-
-                votesAdded += CountVotesOnTarget(@event.Votes, oppId, oppTarget);
-                votesAdded += CountVotesOnTarget(KnightedEvents.ExtraKnightVotes, oppId, oppTarget);
-            }
-
-            var maxPerMeeting = (int)OptionGroupSingleton<OpportunistOptions>.Instance.MaxVotesPerMeeting;
-            votesAdded = System.Math.Min(votesAdded, maxPerMeeting);
-
-            if (votesAdded == 0)
-            {
-                continue;
-            }
-
-            opp.VotesCollected += votesAdded;
-
-            if (isHost && PlayerControl.LocalPlayer != null)
-            {
-                RpcSyncOpportunistVotes(PlayerControl.LocalPlayer, oppId, opp.VotesCollected);
-            }
-        }
-    }
-
     [MethodRpc((uint)DivaniRpcCalls.OpportunistVotesSync)]
     public static void RpcSyncOpportunistVotes(PlayerControl sender, byte opportunistId, int votesCollected)
     {
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(opportunistId, out var opp))
+        if (!TryGetOpportunist(opportunistId, out var opp))
         {
             return;
         }
@@ -209,6 +211,30 @@ public static class OpportunistPatch
         opp.VotesCollected = votesCollected;
     }
 
+    private static int CountVotesOnTarget(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<MeetingHud.VoterState> states, byte oppId, byte target)
+    {
+        var count = 0;
+        foreach (var state in states)
+        {
+            if (state.VoterId == oppId)
+            {
+                continue;
+            }
+
+            if (state.SkippedVote || state.VotedForId >= 250)
+            {
+                continue;
+            }
+
+            if (state.VotedForId != target)
+            {
+                continue;
+            }
+
+            count++;
+        }
+        return count;
+    }
 
     private static int CountVotesOnTarget(System.Collections.Generic.IEnumerable<CustomVote> votes, byte oppId, byte target)
     {
@@ -220,7 +246,7 @@ public static class OpportunistPatch
                 continue;
             }
 
-            if (vote.Suspect == byte.MaxValue)
+            if (vote.Suspect >= 250)
             {
                 continue;
             }
@@ -238,11 +264,11 @@ public static class OpportunistPatch
 
     private const byte SkipVoteId = 253;
 
-    private static bool OpportunistSkipped(System.Collections.Generic.IEnumerable<CustomVote> votes, byte oppId)
+    private static bool OpportunistSkipped(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<MeetingHud.VoterState> states, byte oppId)
     {
-        foreach (var vote in votes)
+        foreach (var state in states)
         {
-            if (vote.Voter == oppId && vote.Suspect == SkipVoteId)
+            if (state.VoterId == oppId && (state.SkippedVote || state.VotedForId == SkipVoteId))
             {
                 return true;
             }
@@ -253,13 +279,33 @@ public static class OpportunistPatch
     [MethodRpc((uint)DivaniRpcCalls.OpportunistWildcardRefund)]
     public static void RpcRefundOpportunistWildcard(PlayerControl sender, byte opportunistId)
     {
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(opportunistId, out var opp))
+        if (!TryGetOpportunist(opportunistId, out var opp))
         {
             return;
         }
 
         opp.WildcardActiveThisMeeting = false;
         opp.WildcardUsed = false;
+    }
+
+    private static int CountSkipVotes(Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<MeetingHud.VoterState> states, byte oppId)
+    {
+        var count = 0;
+        foreach (var state in states)
+        {
+            if (state.VoterId == oppId)
+            {
+                continue;
+            }
+
+            if (!state.SkippedVote && state.VotedForId != SkipVoteId)
+            {
+                continue;
+            }
+
+            count++;
+        }
+        return count;
     }
 
     private static int CountSkipVotes(System.Collections.Generic.IEnumerable<CustomVote> votes, byte oppId)
@@ -319,10 +365,25 @@ public static class OpportunistPatch
         return playerId;
     }
 
+    [HarmonyPatch(typeof(ExileController), nameof(ExileController.WrapUp))]
+    [HarmonyPostfix]
+    public static void OnExileWrapUpPostfix()
+    {
+        TryLockInWin();
+
+        foreach (var opp in OpportunistRole.ActiveOpportunists.Values)
+        {
+            opp.CurrentMeetingTargetId = null;
+            opp.VotedThisMeeting = false;
+            opp.WildcardActiveThisMeeting = false;
+            opp.PendingWildcardSkip = false;
+            opp.WildcardButton = null;
+        }
+    }
+
     [RegisterEvent]
     public static void OnEjection(EjectionEvent _)
     {
-
         TryLockInWin();
     }
 
@@ -381,7 +442,7 @@ public static class OpportunistPatch
     [MethodRpc((uint)DivaniRpcCalls.OpportunistWin)]
     public static void RpcSyncOpportunistWin(PlayerControl sender, byte opportunistId, int votesCollected)
     {
-        if (!OpportunistRole.ActiveOpportunists.TryGetValue(opportunistId, out var opp))
+        if (!TryGetOpportunist(opportunistId, out var opp))
         {
             return;
         }
