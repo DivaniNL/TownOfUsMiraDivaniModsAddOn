@@ -14,6 +14,7 @@ using Reactor.Utilities;
 using DivaniMods.Assets;
 using DivaniMods.Interfaces;
 using DivaniMods.Modifiers.Crewmate.CrewmateInvestigative;
+using DivaniMods.Modules.Monster;
 using DivaniMods.Options.Roles.Crewmate.CrewmateInvestigative;
 using TownOfUs.Buttons;
 using TownOfUs.Extensions;
@@ -30,7 +31,7 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Crewmate.CrewmateInvestigative;
-// TODO inspector can still use meeting abilities when devoured by monster
+
 #pragma warning disable CA1001 // Types that own disposable fields should be disposable
 public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 #pragma warning restore CA1001 // Types that own disposable fields should be disposable
@@ -138,7 +139,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
         RoundInspects = 0;
         InspectLockedThisMeeting = false;
         var meeting = MeetingHud.Instance;
-        if (Player.AmOwner && meeting != null && !Player.HasDied())
+        if (Player.AmOwner && meeting != null && !IsInspectorUnavailable())
         {
             inspectMenu?.GenButtons(meeting, true);
             publishMenu?.GenButtons(meeting, true);
@@ -146,6 +147,14 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
         }
 
         RefreshButtons();
+    }
+
+    [HideFromIl2Cpp]
+    private bool IsInspectorUnavailable()
+    {
+        return Player == null || Player.HasDied() ||
+               MonsterState.IsEaten(Player.PlayerId) ||
+               MonsterState.WasDigestedVictim(Player.PlayerId);
     }
 
     [HideFromIl2Cpp]
@@ -321,7 +330,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     [HideFromIl2Cpp]
     public bool IsInspectExempt(PlayerVoteArea voteArea)
     {
-        if (Player.HasModifier<JailedModifier>())
+        if (IsInspectorUnavailable() || Player.HasModifier<JailedModifier>())
         {
             return true;
         }
@@ -355,7 +364,8 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
         var target = voteArea.GetPlayer();
 
-        if (target == null || target.HasDied())
+        if (target == null || target.HasDied() || MonsterState.IsEaten(target.PlayerId) ||
+            MonsterState.WasDigestedVictim(target.PlayerId))
         {
             return true;
         }
@@ -378,7 +388,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     {
         if (!Player.HasModifier<AllianceGameModifier>()) return true;
 
-        if (Player.HasModifier<JailedModifier>())
+        if (IsInspectorUnavailable() || Player.HasModifier<JailedModifier>())
         {
             return true;
         }
@@ -395,7 +405,8 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
         var target = voteArea.GetPlayer();
 
-        if (target == null || target.HasDied())
+        if (target == null || target.HasDied() || MonsterState.IsEaten(target.PlayerId) ||
+            MonsterState.WasDigestedVictim(target.PlayerId))
         {
             return true;
         }
@@ -411,7 +422,7 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
     [HideFromIl2Cpp]
     public bool IsPublishExempt(PlayerVoteArea voteArea)
     {
-        if (Player.HasModifier<JailedModifier>())
+        if (IsInspectorUnavailable() || Player.HasModifier<JailedModifier>())
         {
             return true;
         }
@@ -428,7 +439,8 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
         var target = voteArea.GetPlayer();
 
-        if (target == null || target.HasDied())
+        if (target == null || target.HasDied() || MonsterState.IsEaten(target.PlayerId) ||
+            MonsterState.WasDigestedVictim(target.PlayerId))
         {
             return true;
         }
@@ -536,6 +548,14 @@ public sealed class InspectorRole(IntPtr cppPtr) : CrewmateRole(cppPtr), IDivani
 
         var meeting = MeetingHud.Instance;
         if (meeting == null) yield break;
+
+        if (IsInspectorUnavailable())
+        {
+            publishMenu?.HideButtons();
+            inspectMenu?.HideButtons();
+            forgeMenu?.HideButtons();
+            yield break;
+        }
 
         publishMenu?.GenButtons(meeting, true);
         inspectMenu?.GenButtons(meeting, true);
