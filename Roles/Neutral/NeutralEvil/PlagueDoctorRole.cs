@@ -28,7 +28,7 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Neutral.NeutralEvil;
-// TODO Fix Plague Doctor not winning when all is infected for some reason
+
 public sealed class PlagueDoctorRole(IntPtr cppPtr)
     : NeutralRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable, ICrewVariant, INeutralEvilWinOutcomeRole
 {
@@ -305,8 +305,8 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
     private static bool HasInfectedAllLivingPlayers(PlayerControl player)
     {
         var livingPlayers = PlayerControl.AllPlayerControls.ToArray()
-            .Where(p => p != null && p.Data != null && !p.HasDied() && p != player &&
-                        p.Data.Role is not PlagueDoctorRole)
+            .Where(p => p != null && p.Data != null && !p.HasDied() && !p.Data.Disconnected &&
+                        p != player && !IsPlagueDoctor(p))
             .ToList();
 
         return livingPlayers.Count > 0 && livingPlayers.All(IsInfected);
@@ -510,7 +510,7 @@ public sealed class PlagueDoctorRole(IntPtr cppPtr)
 
     public override bool DidWin(GameOverReason gameOverReason)
     {
-        return ReachedWinCondition && PlagueDoctorPlayer != null && Player == PlagueDoctorPlayer;
+        return ReachedWinCondition && (PlagueDoctorPlayer == null || Player == PlagueDoctorPlayer);
     }
 
     public static void TryShowInfectionWarning()

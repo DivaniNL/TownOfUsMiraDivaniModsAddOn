@@ -11,6 +11,7 @@ using TownOfUs.Events;
 using TownOfUs.Modifiers;
 using DivaniMods.Options;
 using DivaniMods.Roles.Neutral.NeutralEvil;
+using DivaniMods.Utilities;
 using UnityEngine;
 using TownOfUs.Modules;
 
@@ -136,6 +137,13 @@ public static class PlagueDoctorPatch
         else
         {
             ClearStatusText();
+        }
+
+        if (PlagueDoctorRole.PlagueDoctorPlayer?.Data?.Role is PlagueDoctorRole pdRole &&
+            pdRole.EffectiveWinOutcome != NeutralEvilWinOutcome.EndsGame &&
+            pdRole.ReachedWinCondition)
+        {
+            NeutralEvilWinOutcomeUtils.TryResolveQuietWin(pdRole, pdRole);
         }
 
         if (Time.time - _lastWarningCheck >= 1f)
