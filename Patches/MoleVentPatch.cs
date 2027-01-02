@@ -10,18 +10,42 @@ namespace DivaniMods.Patches;
 
 public static class MoleVentTimeLimitPatch
 {
+    private static float _lastUpdateTime;
+    private static bool _hasLastUpdateTime;
+    private static float _switchingVentUntil;
+
+    public static bool IsSwitchingVent() => Time.time < _switchingVentUntil;
+
+    public static void MarkSwitchingVent()
+    {
+        _switchingVentUntil = Time.time + 0.5f;
+    }
+
+    public static void ClearSwitchingState()
+    {
+        _switchingVentUntil = 0f;
+        _hasLastUpdateTime = false;
+    }
+
     public static void UpdateVentTimer()
     {
         var player = PlayerControl.LocalPlayer;
         if (player == null || player.Data == null || ShipStatus.Instance == null)
         {
+            _hasLastUpdateTime = false;
             return;
         }
 
         if (MoleRole.IsNativeVenter(player.Data.Role))
         {
+            _hasLastUpdateTime = false;
             return;
         }
+
+        var now = Time.time;
+        var elapsed = _hasLastUpdateTime ? Mathf.Clamp(now - _lastUpdateTime, 0f, 1f) : 0f;
+        _lastUpdateTime = now;
+        _hasLastUpdateTime = true;
 
         var limit = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit;
         var button = CustomButtonSingleton<MoleVentButton>.Instance;
@@ -29,6 +53,11 @@ public static class MoleVentTimeLimitPatch
 
         if (!player.inVent || vent == null || !vent.name.StartsWith("MoleVent", StringComparison.Ordinal))
         {
+            if (IsSwitchingVent())
+            {
+                return;
+            }
+
             MoleRole.VentTimeLeft = limit;
 
             if (button != null && button.EffectActive)
@@ -40,7 +69,7 @@ public static class MoleVentTimeLimitPatch
             return;
         }
 
-        MoleRole.VentTimeLeft -= Time.deltaTime;
+        MoleRole.VentTimeLeft -= elapsed;
 
         if (button != null)
         {
@@ -53,6 +82,7 @@ public static class MoleVentTimeLimitPatch
             return;
         }
 
+        ClearSwitchingState();
         MoleRole.VentTimeLeft = limit;
 
         vent.SetButtons(false);
@@ -62,6 +92,19 @@ public static class MoleVentTimeLimitPatch
         {
             button.EffectActive = false;
             button.SetTimer(button.Cooldown);
+        }
+    }
+}
+
+[HarmonyPatch(typeof(Vent), nameof(Vent.TryMoveToVent))]
+public static class MoleVentMoveToVentPatch
+{
+    [HarmonyPrefix]
+    public static void Prefix(Vent __instance)
+    {
+        if (__instance != null && __instance.name.StartsWith("MoleVent", StringComparison.Ordinal))
+        {
+            MoleVentTimeLimitPatch.MarkSwitchingVent();
         }
     }
 }

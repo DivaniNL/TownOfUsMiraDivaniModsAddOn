@@ -79,11 +79,6 @@ public static class MoleEvents
     [RegisterEvent]
     public static void PlayerCanUseEventHandler(PlayerCanUseEvent @event)
     {
-        if (OptionGroupSingleton<MoleOptions>.Instance.VentVisibility == MoleVentVisibility.Immediate)
-        {
-            return;
-        }
-
         if (!@event.IsVent)
         {
             return;
@@ -97,7 +92,18 @@ public static class MoleEvents
         }
 
         var localPlayer = PlayerControl.LocalPlayer;
-        if (vent.name.Contains("MoleVent") && localPlayer != null && localPlayer.Data?.Role is not MoleRole &&
+        if (!vent.name.Contains("MoleVent") || localPlayer == null || localPlayer.Data?.Role is MoleRole)
+        {
+            return;
+        }
+
+        if (!MoleRole.OthersCanUseMoleVentsNow())
+        {
+            @event.Cancel();
+            return;
+        }
+
+        if (OptionGroupSingleton<MoleOptions>.Instance.VentVisibility != MoleVentVisibility.Immediate &&
             !vent.myRend.enabled)
         {
             @event.Cancel();

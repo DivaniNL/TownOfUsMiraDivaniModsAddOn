@@ -30,9 +30,7 @@ using TownOfUs.Utilities;
 using UnityEngine;
 
 namespace DivaniMods.Roles.Crewmate.CrewmateSupport;
-// TODO fix mole switching vents resets the vent timer
 
-// TODO add more options for when others can vent in mole vents. see discord idea box for more info on idea
 public sealed class MoleRole(IntPtr cppPtr)
     : CrewmateRole(cppPtr), IDivaniRole, IWikiDiscoverable, IDoomable
 {
@@ -131,6 +129,30 @@ public sealed class MoleRole(IntPtr cppPtr)
                PlumberRole.VentsBlocked.Any(x => x.Key == ventId);
     }
 
+    public static bool AnyMoleAlive()
+    {
+        foreach (var p in PlayerControl.AllPlayerControls)
+        {
+            if (p != null && p.Data != null && !p.HasDied() && p.Data.Role is MoleRole)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public static bool OthersCanUseMoleVentsNow()
+    {
+        return OptionGroupSingleton<MoleOptions>.Instance.VentAvailability.Value switch
+        {
+            MoleVentAvailability.Always => true,
+            MoleVentAvailability.MoleAlive => AnyMoleAlive(),
+            MoleVentAvailability.MoleDead => !AnyMoleAlive(),
+            _ => true,
+        };
+    }
+
     public static bool CanUseMoleVents(PlayerControl player)
     {
         if (player.HasModifier<CursedModifier>())
@@ -141,6 +163,11 @@ public sealed class MoleRole(IntPtr cppPtr)
         if (player.Data?.Role is MoleRole)
         {
             return true;
+        }
+
+        if (!OthersCanUseMoleVentsNow())
+        {
+            return false;
         }
 
         return OptionGroupSingleton<MoleOptions>.Instance.VentUsage.Value switch
@@ -311,6 +338,7 @@ public sealed class MoleRole(IntPtr cppPtr)
     {
         VentRounds.Clear();
         VentTimeLeft = OptionGroupSingleton<MoleOptions>.Instance.VentTimeLimit;
+        Patches.MoleVentTimeLimitPatch.ClearSwitchingState();
 
         foreach (var mole in CustomRoleUtils.GetActiveRolesOfType<MoleRole>())
         {

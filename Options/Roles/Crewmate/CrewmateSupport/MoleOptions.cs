@@ -14,6 +14,13 @@ public enum MoleVentUsage
     Mole
 }
 
+public enum MoleVentAvailability
+{
+    Always,
+    MoleAlive,
+    MoleDead
+}
+
 public enum MoleVentVisibility
 {
     Immediate,
@@ -50,6 +57,14 @@ public sealed class MoleOptions : AbstractOptionGroup<MoleRole>
         MiraLocaleManager.Get("DivaniMods.Options.Mole.VentUsage"), MoleVentUsage.Anyone,
         allowedValues: null,
         values: ["DivaniMods.Options.Mole.VentUsage.Crewmates", "DivaniMods.Options.Mole.VentUsage.Anyone", "DivaniMods.Options.Mole.VentUsage.Mole"]);
+
+    public ModdedEnumOption<MoleVentAvailability> VentAvailability { get; set; } = new(
+        MiraLocaleManager.Get("DivaniMods.Options.Mole.VentAvailability"), MoleVentAvailability.Always,
+        allowedValues: null,
+        values: ["DivaniMods.Options.Mole.VentAvailability.Always", "DivaniMods.Options.Mole.VentAvailability.MoleAlive", "DivaniMods.Options.Mole.VentAvailability.MoleDead"])
+    {
+        Visible = () => OptionGroupSingleton<MoleOptions>.Instance.VentUsage.Value is not MoleVentUsage.Mole
+    };
 
     public ModdedEnumOption<MoleVentVisibility> VentVisibility { get; set; } = new(
         MiraLocaleManager.Get("DivaniMods.Options.Mole.VentVisibility"), MoleVentVisibility.Immediate,

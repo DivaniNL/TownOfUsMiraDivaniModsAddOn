@@ -46,6 +46,11 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
             return false;
         }
 
+        if (!MoleRole.OthersCanUseMoleVentsNow())
+        {
+            return false;
+        }
+
         return OptionGroupSingleton<MoleOptions>.Instance.VentUsage.Value switch
         {
             MoleVentUsage.Anyone => true,
@@ -73,6 +78,11 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
         Vent? closest = null;
         var bestDistance = float.MaxValue;
         var isMole = player.Data?.Role is MoleRole;
+
+        if (!isMole && !player.inVent && !MoleRole.OthersCanUseMoleVentsNow())
+        {
+            return null;
+        }
 
         foreach (var vent in ShipStatus.Instance.AllVents)
         {
@@ -129,6 +139,11 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
             return false;
         }
 
+        if (!player.inVent && player.Data.Role is not MoleRole && !MoleRole.OthersCanUseMoleVentsNow())
+        {
+            return false;
+        }
+
         var newTarget = GetTarget();
         if (newTarget != Target)
         {
@@ -164,11 +179,15 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
         {
             if (Target != null)
             {
+                var wasSwitching = Patches.MoleVentTimeLimitPatch.IsSwitchingVent();
                 player.MyPhysics.RpcEnterVent(Target.Id);
                 Target.SetButtons(true);
-                MoleRole.VentTimeLeft = EffectDuration;
+                if (!wasSwitching)
+                {
+                    MoleRole.VentTimeLeft = EffectDuration;
+                }
                 EffectActive = true;
-                Timer = EffectDuration;
+                Timer = MoleRole.VentTimeLeft;
             }
 
             return;
@@ -180,6 +199,7 @@ public sealed class MoleVentButton : TownOfUsTargetButton<Vent>
             player.MyPhysics.RpcExitVent(Vent.currentVent.Id);
         }
 
+        Patches.MoleVentTimeLimitPatch.ClearSwitchingState();
         MoleRole.VentTimeLeft = EffectDuration;
         EffectActive = false;
         Timer = Cooldown;
