@@ -26,7 +26,7 @@ namespace DivaniMods.Patches;
 public static class OpportunistPatch
 {
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.CoStartGame))]
-    [HarmonyPostfix]
+    [HarmonyPrefix]
     public static void ResetOnGameStart()
     {
         OpportunistRole.ClearAndReload();
@@ -91,12 +91,26 @@ public static class OpportunistPatch
     [RegisterEvent]
     public static void OnHandleVote(HandleVoteEvent evt)
     {
-        if (evt.Player == null || evt.TargetPlayerInfo == null)
+        if (evt.Player == null)
         {
             return;
         }
 
         if (!OpportunistRole.ActiveOpportunists.TryGetValue(evt.Player.PlayerId, out var opp))
+        {
+            if (evt.Player.Data?.Role is OpportunistRole activeOpp)
+            {
+                OpportunistRole.ActiveOpportunists[evt.Player.PlayerId] = activeOpp;
+                opp = activeOpp;
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        var targetId = evt.TargetPlayerInfo?.PlayerId ?? evt.TargetId;
+        if (targetId == byte.MaxValue)
         {
             return;
         }
@@ -107,7 +121,7 @@ public static class OpportunistPatch
         }
 
         opp.VotedThisMeeting = true;
-        opp.CurrentMeetingTargetId = evt.TargetPlayerInfo.PlayerId;
+        opp.CurrentMeetingTargetId = targetId;
     }
 
 
@@ -143,12 +157,25 @@ public static class OpportunistPatch
                     RpcRefundOpportunistWildcard(PlayerControl.LocalPlayer, oppId);
                 }
 
-                if (!opp.VotedThisMeeting || !opp.CurrentMeetingTargetId.HasValue)
+                var rawTarget = opp.CurrentMeetingTargetId;
+                if (!rawTarget.HasValue)
+                {
+                    foreach (var vote in @event.Votes)
+                    {
+                        if (vote.Voter == oppId && vote.Suspect != byte.MaxValue && vote.Suspect != SkipVoteId)
+                        {
+                            rawTarget = vote.Suspect;
+                            break;
+                        }
+                    }
+                }
+
+                if (!rawTarget.HasValue)
                 {
                     continue;
                 }
 
-                var oppTarget = ApplyActiveSwaps(opp.CurrentMeetingTargetId.Value);
+                var oppTarget = ApplyActiveSwaps(rawTarget.Value);
 
                 votesAdded += CountVotesOnTarget(@event.Votes, oppId, oppTarget);
                 votesAdded += CountVotesOnTarget(KnightedEvents.ExtraKnightVotes, oppId, oppTarget);
